@@ -1,10 +1,21 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { Container } from '@/components/Container'
-import { LegacyFooter, LegacyHeader } from '@/components/legacy/LegacyShell'
-import { assessmentButton } from '@/components/AssessmentCta'
-import { AssessmentReportPreview } from '@/components/AssessmentReportPreview'
+
 import { PageSchema } from '@/components/PageSchema'
+import {
+  Card,
+  CardRow,
+  Checklist,
+  CtaBand,
+  PageOpening,
+  Placeholder,
+  Section,
+  SectionHeading,
+  SiteButton,
+  SiteShell,
+  SnapshotRequestForm,
+  SnapshotSample,
+  TwoColumnSplit,
+} from '@/components/site'
 import { assessmentEntry } from '@/lib/assessment-entry'
 
 const description = 'Explore what your business may be worth, what buyers look for and your next steps with a complimentary business value assessment.'
@@ -18,73 +29,141 @@ export function generateMetadata(): Metadata {
   }
 }
 
-const steps = [
-  'Tell us about your business and your goals.',
-  'Get a personalized preliminary report based on the information available.',
-  'If you choose, discuss the results confidentially with an experienced advisor.',
-]
-const questions = [
-  ['Is this a formal valuation?', 'No. It is a preliminary assessment based on information you provide and relevant evidence where available. It is not an appraisal or a guarantee of sale price.'],
-  ['What if I don’t know all the answers?', 'You can indicate what you don’t know. We’ll explain what additional information would help.'],
-  ['Do I have to be ready to sell?', 'No. The assessment helps you explore your options, including improving the business before a future sale.'],
-  ['Do I have to speak with an advisor?', 'No. You can choose whether to request a confidential conversation after receiving your preliminary report.'],
-]
+const replyTime = <Placeholder>reply time</Placeholder>
 
 export default function AssessmentPage() {
-  const entry = assessmentEntry()
-  return <>
-    <LegacyHeader />
-    <main id="main-content" tabIndex={-1}>
+  // If the online snapshot tool is switched on, “Start your snapshot” opens it;
+  // otherwise it goes to the request form on this page.
+  const start = assessmentEntry() ?? '#start'
+
+  return (
+    <SiteShell>
       <PageSchema path="/business-value-assessment" name="Free Business Value Assessment" description={description} />
-      <section className="bg-tidal-navy py-12 text-white sm:py-20">
-        <Container>
-          <p className="text-sm font-semibold uppercase tracking-widest text-tidal-teal">Complimentary Business Value Assessment</p>
-          <h1 className="mt-5 max-w-4xl font-display text-5xl leading-tight sm:text-7xl">Understand what your business may be worth.</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-white/85">Get a clearer picture of your business today, what could make it more attractive to buyers, and the options available to you — whether you’re ready to sell or just starting to think about it.</p>
-          <div className="mt-7">
-            {entry ? <a href={entry} data-assessment-placement="entry" className={assessmentButton + ' bg-white text-tidal-navy'}>Start My Free Assessment</a> : <>
-              <p className="max-w-2xl text-white/85">The online assessment isn’t available yet. The preview below shows what a report could cover. No information is collected and no report is generated here.</p>
-              <Link href="/contact" className={assessmentButton + ' mt-4 border border-white/60 text-white'}>Start a Confidential Conversation</Link>
-            </>}
+
+      <PageOpening
+        eyebrow="Free Business Value Snapshot"
+        title="What is your business worth today, and what could raise it?"
+        lead={
+          <>
+            Answer a few short questions and Jeff will send you a value range, what a buyer would notice and the levers most likely to raise your price, personally, within {replyTime}. Want more? Ask for a detailed report and we’ll review it with you on a call.
+          </>
+        }
+        actions={
+          <div className="flex flex-col gap-3">
+            <SiteButton href={start} className="self-start">Start your snapshot</SiteButton>
+            <p className="text-small text-muted">Free and confidential. Not a formal appraisal.</p>
           </div>
-        </Container>
-      </section>
-      {!entry && (
-        <section className="bg-white py-12 sm:py-16" aria-labelledby="report-preview">
-          <Container>
-            <div className="grid items-start gap-8 lg:grid-cols-2">
-              <div>
-                <h2 id="report-preview" className="font-display text-4xl">Preview an example report</h2>
-                <p className="mt-4 max-w-xl leading-7 text-tidal-body">This sample is illustrative. The Business Value Assessment is a starting point for discussing what may affect business value and sale readiness. It is not a formal appraisal or a guarantee of sale price.</p>
-                <Link href="/resources/what-is-my-business-worth" className="mt-5 inline-block font-semibold underline underline-offset-4">Read the Business Valuation Guide</Link>
+        }
+        aside={<SnapshotSample />}
+      />
+
+      <Section labelledBy="levels-heading">
+        <div className="flex flex-col gap-10">
+          <SectionHeading
+            id="levels-heading"
+            title="Two levels of detail"
+            lead="Start with the snapshot. When you want the full picture, ask for the detailed report and we’ll go through it with you."
+          />
+          <CardRow columns={2}>
+            <Card
+              tone="cedar"
+              eyebrow="Step 1 · Sent to you by Jeff · Free"
+              title="Business Value Snapshot"
+              titleSize="large"
+              action={<SiteButton href={start}>Start your snapshot</SiteButton>}
+            >
+              <p>Jeff prepares it from your answers and sends it to you by email. No call needed.</p>
+              <div className="pt-1 text-ink">
+                <Checklist
+                  items={[
+                    'A value range, with the earnings and comparable sales behind it',
+                    'What a buyer would notice, good and bad',
+                    'Your top three levers, ranked',
+                    'A suggested next step',
+                  ]}
+                />
               </div>
-              <AssessmentReportPreview />
-            </div>
-          </Container>
-        </section>
-      )}
-      <section className="bg-tidal-warm-white py-14 sm:py-20">
-        <Container>
-          <h2 className="font-display text-4xl">How it works</h2>
-          <ol className="mt-7 grid gap-4 sm:grid-cols-3">{steps.map((step, i) => <li key={step} className="border border-tidal-navy/15 bg-white p-6"><span className="font-semibold text-tidal-teal-dark">0{i + 1}</span><p className="mt-3 leading-7">{step}</p></li>)}</ol>
-          <h2 className="mt-12 font-display text-4xl">What you’ll learn</h2>
-          <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-tidal-body">
-            <li>Potential current value when the information and relevant market evidence support a range.</li>
-            <li>Key assumptions, missing information, strengths and concerns a buyer may notice.</li>
-            <li>What to do next: sell, prepare for a sale, or build more value. Where evidence supports it, explore how changes could affect future value.</li>
-          </ul>
-        </Container>
-      </section>
-      <section className="bg-tidal-sand py-14 sm:py-20">
-        <Container>
-          <h2 className="font-display text-4xl">Common questions</h2>
-          <dl className="mt-6 max-w-3xl space-y-5">
-            {questions.map(([question, answer]) => <div key={question}><dt className="font-semibold">{question}</dt><dd className="mt-1 leading-7 text-tidal-body">{answer}</dd></div>)}
-            {!entry && <div><dt className="font-semibold">Does this preview collect information?</dt><dd className="mt-1 leading-7 text-tidal-body">The preview does not ask you for any business information. See our <Link href="/privacy" className="underline underline-offset-4">website privacy policy</Link>.</dd></div>}
-          </dl>
-        </Container>
-      </section>
-    </main>
-    <LegacyFooter />
-  </>
+            </Card>
+            <Card
+              tone="ink"
+              eyebrow="Step 2 · On request · Reviewed with you on a call · Free"
+              title="Business Value & Options Report"
+              titleSize="large"
+            >
+              <p>Ask for it when you get your snapshot. We prepare a detailed report and walk you through it in a consultation call, by phone, video or at your shop.</p>
+              <div className="pt-1 text-white">
+                <Checklist
+                  dark
+                  items={[
+                    'Everything in the snapshot, checked against your actual numbers',
+                    'Add-backs and owner earnings reviewed, so the range holds up',
+                    'Buyer risks in detail, and how to address each one',
+                    'How different offers would compare: cash at closing, earn-outs, seller financing',
+                    'What improvements could add to value, and your recommended path',
+                  ]}
+                />
+              </div>
+              <p className="text-small">Available after you receive your snapshot.</p>
+            </Card>
+          </CardRow>
+        </div>
+      </Section>
+
+      <Section id="start" labelledBy="start-heading" className="scroll-mt-4">
+        <div className="flex flex-col gap-10">
+          <SectionHeading
+            id="start-heading"
+            title="Three short steps"
+            lead="“Not sure” is always an answer. If your numbers don’t support a range yet, the snapshot tells you what’s missing instead of guessing."
+          />
+          <SnapshotRequestForm replyTime={replyTime} />
+        </div>
+      </Section>
+
+      <Section tone="cedar" labelledBy="contents-heading">
+        <div className="flex flex-col gap-10">
+          <h2 id="contents-heading" className="font-heading text-h2 font-bold">What’s in your snapshot</h2>
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              ['A value range', 'With the earnings, period and comparable sales behind it.'],
+              ['What a buyer would notice', 'Strengths that support the price and risks that could lower it.'],
+              ['Your top levers', 'Up to three, ranked, with why each matters now.'],
+              ['A suggested next step', 'Sell now, prepare first or plan ahead, based on your timing.'],
+              ['What improvements could add', 'When your numbers support it, a scenario showing how the levers could change value.'],
+            ].map(([title, text]) => (
+              <Card key={title} tone="rule" title={title}>
+                <p>{text}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="privacy-heading">
+        <TwoColumnSplit
+          align="start"
+          first={
+            <>
+              <h2 id="privacy-heading" className="font-heading text-h2-sm font-bold">Your information stays yours</h2>
+              <p className="text-body">Your answers are confidential. Only Tidal Point sees them, and we use them to prepare your snapshot. We won’t call you unless you ask us to.</p>
+            </>
+          }
+          second={
+            <>
+              <h2 className="font-heading text-h2-sm font-bold">What happens next is up to you</h2>
+              <p className="text-body">Keep the snapshot for reference, or ask for the detailed Business Value &amp; Options Report, and we’ll prepare it and review it with you on a call.</p>
+            </>
+          }
+        />
+      </Section>
+
+      <CtaBand
+        title="Ready to see your number?"
+        lead="A few short questions. Free and confidential."
+        action={{ label: 'Start your snapshot', href: start }}
+        secondary={{ label: 'Prefer to talk? Contact us', href: '/contact' }}
+        showPhone={false}
+      />
+    </SiteShell>
+  )
 }

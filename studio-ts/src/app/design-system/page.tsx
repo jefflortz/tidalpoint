@@ -13,11 +13,16 @@ import {
   PageOpening,
   PhotoBlock,
   Placeholder,
+  PriceList,
   ProcessSteps,
+  QuoteBox,
   Section,
   SectionHeading,
   SiteButton,
   SiteShell,
+  SnapshotRequestForm,
+  SnapshotSample,
+  TimelineLanes,
   TwoColumnSplit,
   ValueChart,
   phone,
@@ -437,14 +442,11 @@ export default function DesignSystemPage() {
 
       {/* Quote with placeholder */}
       <Section tone="white" spacing="none" className="pb-16">
-        <div className="flex flex-col gap-2.5 rounded-[10px] bg-cedar px-7 py-8 sm:px-9">
-          <p className="font-heading text-2xl leading-snug font-semibold">
-            “<Placeholder>A short quote from a client or referral partner.</Placeholder>”
-          </p>
-          <p className="text-small text-muted">
-            <Placeholder>Name, Title, Company, Town</Placeholder>
-          </p>
-        </div>
+        <BlockLabel>Client quote box</BlockLabel>
+        <QuoteBox
+          quote={<Placeholder>A short quote from a client or referral partner.</Placeholder>}
+          attribution={<Placeholder>Name, Title, Company, Town</Placeholder>}
+        />
       </Section>
 
       {/* Insights strip */}
@@ -500,8 +502,95 @@ export default function DesignSystemPage() {
               </p>
             </>
           }
-          second={<ContactForm />}
+          second={<ContactForm demo />}
         />
+      </Section>
+
+      {/* Phase 2 blocks */}
+      <Section tone="ink" labelledBy="ds-sample">
+        <BlockLabel dark>Sample snapshot card (always labeled “Fictional example”)</BlockLabel>
+        <TwoColumnSplit
+          ratio="wide-first"
+          first={
+            <SectionHeading
+              id="ds-sample"
+              dark
+              eyebrow="Free Business Value Snapshot"
+              title="Start with your number, and your levers."
+            />
+          }
+          second={<SnapshotSample className="lg:ml-auto lg:max-w-[28.75rem]" />}
+        />
+      </Section>
+
+      <Section tone="white" labelledBy="ds-lanes">
+        <BlockLabel>Timeline lanes</BlockLabel>
+        <div className="flex flex-col gap-10">
+          <SectionHeading id="ds-lanes" title="Same levers, different timelines" />
+          <TimelineLanes
+            lanes={[
+              {
+                label: 'Selling in 1–2 years',
+                stages: [
+                  { title: 'Value snapshot', description: 'Your range and levers', tone: 'tint' },
+                  { title: 'Prepare', description: 'Fix discounts in weeks', tone: 'sage' },
+                  { title: 'Go to market', description: 'Upside packaged, buyers competing', tone: 'marsh', span: 2 },
+                  { title: 'Close', description: 'Diligence to closing', tone: 'ink' },
+                ],
+              },
+              {
+                label: 'Selling in 3–5 years',
+                stages: [
+                  { title: 'Value snapshot', description: 'Your range and levers', tone: 'tint' },
+                  { title: 'Value plan', description: 'Pick the levers worth pulling', tone: 'sage' },
+                  { title: 'Build value with an advisor', description: 'Regular working sessions, re-valued every year', tone: 'blush', span: 3 },
+                  { title: 'Sell', description: 'With Tidal Point', tone: 'ink' },
+                ],
+              },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section tone="cedar" labelledBy="ds-vertical">
+        <BlockLabel>Process steps (vertical, with tags) and price list</BlockLabel>
+        <TwoColumnSplit
+          align="start"
+          first={
+            <>
+              <h2 id="ds-vertical" className="font-heading text-h2-sm font-bold">How an engagement works</h2>
+              <ProcessSteps
+                layout="vertical"
+                steps={[
+                  { title: 'Value snapshot', tag: 'Free', description: 'Your range today and the levers with the most potential.' },
+                  { title: 'Value plan', tag: <Placeholder>2 working sessions</Placeholder>, description: 'A three-year plan built around three to five levers.' },
+                  { title: 'Sell with Tidal Point', tag: 'When you’re ready', description: 'Your progress and the remaining plan go into the sale package.' },
+                ]}
+              />
+            </>
+          }
+          second={
+            <PriceList
+              items={[
+                { label: 'Value snapshot', price: 'Free', free: true },
+                { label: 'Value plan', price: <Placeholder>FIXED FEE</Placeholder> },
+                { label: 'Ongoing advisory', price: <Placeholder>MONTHLY FEE</Placeholder> },
+              ]}
+            />
+          }
+        />
+      </Section>
+
+      <Section tone="white" labelledBy="ds-snapshot-form">
+        <BlockLabel>Value snapshot request form</BlockLabel>
+        <div className="flex flex-col gap-10">
+          <SectionHeading
+            id="ds-snapshot-form"
+            title="Three short steps"
+            lead="“Not sure” is always an answer."
+          />
+          <SnapshotRequestForm demo replyTime={<Placeholder>reply time</Placeholder>} />
+        </div>
       </Section>
 
       <CtaBand

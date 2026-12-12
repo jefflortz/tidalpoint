@@ -1,5 +1,28 @@
-export const sellFaq = [
-  ['What should I share in the first conversation?', 'The initial confidential conversation is complimentary. Start with your goals, timing, and a high-level description of the business. Please don’t send financial statements, employee records, or customer lists through the inquiry form. Ask us how to share sensitive information if it’s needed later.'],
-  ['How do you determine what my business may be worth?', 'We begin with the financial and operating factors that influence buyer interest. Any formal valuation scope and limitations will be stated clearly.'],
-  ['What if I am not ready to sell yet?', 'The Build Business Value program is designed for owners who want to improve readiness and reduce risk before entering a sale process.'],
-] as const
+// “Questions sellers ask first” on /sell-your-business (mockup wording).
+// Questions whose answer is still a placeholder are left out of the FAQ schema
+// until Jeff fills them in.
+export const sellFaq = {
+  fixFirst: {
+    question: 'Do I have to fix everything before I sell?',
+    answer:
+      'No. We focus on the few fixes that matter most to buyers and can be done quickly. Everything else goes into the value creation plan for the buyer, and it can still add to your price.',
+  },
+  // Answer contains the reply-time placeholder, so it is written on the page.
+  worth: {
+    question: 'What’s my business worth?',
+  },
+  timeline: {
+    question: 'How long does a sale take?',
+  },
+  later: {
+    question: 'What if I’m three to five years from selling?',
+    answer:
+      'Then you have time to pull bigger levers. A Tidal Point value creation advisor can work with you until you’re ready, and we’ll sell the business when you are.',
+  },
+} as const
+
+/** Question and answer pairs for the FAQPage schema (only finished answers). */
+export const sellFaqSchemaItems: Array<[string, string]> = [
+  [sellFaq.fixFirst.question, sellFaq.fixFirst.answer],
+  [sellFaq.later.question, sellFaq.later.answer],
+]

@@ -73,7 +73,10 @@ export function SiteButton(props: LinkButtonProps | NativeButtonProps) {
 
 /** The site-wide main and secondary actions (build brief: “Buttons and links”). */
 export const primaryAction = { label: 'Talk to us about selling', href: '/contact' }
-export const planningAction = { label: 'Talk to us about planning ahead', href: '/contact' }
+export const planningAction = {
+  label: 'Talk to us about planning ahead',
+  href: '/contact?journey=build',
+}
 export const snapshotAction = {
   label: 'Get your free value snapshot',
   href: '/business-value-assessment',

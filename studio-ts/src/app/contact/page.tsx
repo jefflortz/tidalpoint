@@ -1,41 +1,68 @@
 import { type Metadata } from 'next'
-import Link from 'next/link'
 
-import { Container } from '@/components/Container'
-import { JourneyLeadForm } from '@/components/JourneyLeadForm'
 import { PageSchema } from '@/components/PageSchema'
-import { RootLayout } from '@/components/RootLayout'
+import {
+  ContactForm,
+  Eyebrow,
+  Placeholder,
+  ProcessSteps,
+  SiteButton,
+  SiteContainer,
+  SiteShell,
+  phone,
+  snapshotAction,
+} from '@/components/site'
 
-type Journey = 'sell' | 'build' | 'valuation'
 const description = 'Start a confidential conversation about selling your business, building business value or understanding what your business may be worth.'
 
 export const metadata: Metadata = { title: 'Start a Confidential Conversation', description, alternates: { canonical: '/contact' } }
 
 export default async function Contact({ searchParams }: { searchParams: Promise<{ journey?: string }> }) {
-  const requested = (await searchParams).journey
-  const journey: Journey = requested === 'build' || requested === 'valuation' ? requested : 'sell'
+  // “Talk to us about planning ahead” links here with ?journey=build.
+  const interest = (await searchParams).journey === 'build' ? 'build' : 'sell'
+
   return (
-    <RootLayout>
+    <SiteShell>
       <PageSchema path="/contact" name="Contact Tidal Point Partners" description={description} type="ContactPage" />
-      <section className="bg-tidal-warm-white py-12 sm:py-20 lg:py-24">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tidal-teal-dark">A confidential first step</p>
-              <h1 className="mt-5 font-display text-5xl leading-[1] text-tidal-navy sm:text-6xl">Tell us where you are. We&apos;ll help you think through what comes next.</h1>
-              <p className="mt-7 text-lg leading-8 text-tidal-body">Choose the journey that best fits today. We will listen, ask practical questions and determine whether there is a responsible path forward.</p>
-              <div className="mt-10 border-t border-tidal-navy/15 pt-7 text-sm leading-7 text-tidal-body">
-                <p className="font-semibold text-tidal-navy">Tidal Point Partners</p><p>Plymouth, Massachusetts</p>
-                <p className="mt-4"><Link className="font-semibold text-tidal-navy underline underline-offset-4" href="mailto:info@tidalpointpartners.com">info@tidalpointpartners.com</Link><br /><Link className="font-semibold text-tidal-navy underline underline-offset-4" href="tel:+17742034525">(774) 203-4525</Link></p>
-              </div>
+      <section className="bg-cedar text-ink">
+        <SiteContainer className="grid grid-cols-1 gap-12 pt-14 pb-16 sm:pt-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:pt-[4.5rem] lg:pb-24">
+          <div className="flex min-w-0 flex-col gap-6">
+            <Eyebrow>Talk to us</Eyebrow>
+            <h1 className="font-heading text-display font-bold text-balance">Let’s talk about your business.</h1>
+            <p className="text-lead text-body">
+              Selling soon or a few years out, start with a confidential conversation. It’s free, and there’s no obligation.
+            </p>
+            <div className="flex flex-col gap-4 rounded-[10px] bg-white p-6 sm:p-7">
+              <h2 className="font-heading text-h3 font-bold">What happens next</h2>
+              <ProcessSteps
+                layout="list"
+                steps={[
+                  { title: <>Jeff replies <Placeholder>within one business day</Placeholder> to set a time.</> },
+                  { title: 'A conversation about your goals, timing and business, by phone, video or at your shop.' },
+                  { title: 'If it makes sense, a value review and a recommended path. You decide.' },
+                ]}
+                className="[&_p]:font-normal"
+              />
             </div>
-            <div className="border border-tidal-navy/15 bg-white p-6 sm:p-9 lg:col-span-7">
-              <p className="mb-5 text-sm leading-6 text-tidal-body">Tell us what you’d like to discuss. Please don’t include sensitive business or personal information in this form. Read our <Link href="/privacy" className="underline underline-offset-4">Privacy Policy</Link> for more information.</p>
-              <JourneyLeadForm initialJourney={journey} />
-            </div>
+            <p className="text-body">
+              Prefer the phone?{' '}
+              <a href={phone.href} className="font-bold text-ink underline-offset-4 hover:underline">
+                {phone.display}
+              </a>
+            </p>
+            <p className="text-body">
+              Prefer to start with numbers?{' '}
+              <SiteButton href={snapshotAction.href} variant="text" className="font-semibold">
+                Get your free value snapshot
+              </SiteButton>
+            </p>
           </div>
-        </Container>
+          <div className="min-w-0">
+            <h2 className="sr-only">Send us a message</h2>
+            <ContactForm interest={interest} />
+          </div>
+        </SiteContainer>
       </section>
-    </RootLayout>
+    </SiteShell>
   )
 }

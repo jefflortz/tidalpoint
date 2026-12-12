@@ -49,7 +49,7 @@ function useContactIntentTracking() {
         return
       }
 
-      let contactLink = target.closest('a[href="/contact"]')
+      let contactLink = target.closest('a[href^="/contact"]')
       if (contactLink) {
         window.gtag('event', 'contact_cta_click', {
           ...pageContext(),

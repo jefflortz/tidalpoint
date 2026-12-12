@@ -1,66 +1,76 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import clsx from 'clsx'
 
-const revenueOptions = [
-  'Under $1M',
-  '$1M–$2M',
-  '$2M–$5M',
-  '$5M–$10M',
-  '$10M+',
-  'Prefer not to say',
-]
+import { contactTimingOptions, revenueOptions, type Interest } from '@/lib/leads'
+import { Field, FormStatus, Honeypot, SentMessage, SubmitButton, fieldClass, formCard } from './FormParts'
+import { phone } from './Button'
+import { useLeadSubmit } from './useLeadSubmit'
 
-const timingOptions = ['Within 12 months', 'In 1–2 years', 'In 3–5 years', 'Not sure yet']
-
-const fieldClass =
-  'w-full rounded-md border border-muted/70 bg-white px-3.5 py-3 text-base text-ink focus:border-salt-marsh focus:outline-2 focus:outline-offset-0 focus:outline-salt-marsh'
-
-function Field({
-  id,
-  label,
-  optional = false,
-  children,
-}: {
-  id: string
-  label: string
-  optional?: boolean
-  children: React.ReactNode
-}) {
-  return (
-    <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-semibold text-ink">
-        {label}
-        {optional && <span className="font-normal text-muted"> (optional)</span>}
-      </label>
-      {children}
-    </div>
-  )
-}
+const value = (data: FormData, name: string) => String(data.get(name) ?? '')
 
 /**
- * The “Talk to us” form, laid out as in the mockup.
- * Phase 1: layout only. It is connected to HubSpot in phase 2, so for now a
- * submit shows a preview notice and sends nothing.
+ * The “Talk to us” form (mockup: Contact). Sends to HubSpot through /api/lead.
+ * `interest` records whether the owner came from the selling or the planning-ahead path.
  */
-export function ContactForm({ className }: { className?: string }) {
+export function ContactForm({
+  interest = 'sell',
+  demo = false,
+  className,
+}: {
+  interest?: Interest
+  /** Building-blocks preview only: shows the form without sending anything. */
+  demo?: boolean
+  className?: string
+}) {
   const id = useId()
-  const [notice, setNotice] = useState(false)
   const f = (name: string) => `${id}-${name}`
+  const { state, submit } = useLeadSubmit({
+    event: interest === 'build' ? 'build_inquiry_submit' : 'sell_inquiry_submit',
+    journey: interest,
+    formName: 'talk_to_us',
+  }, demo)
+
+  if (state.status === 'sent') {
+    return (
+      <div className={clsx(formCard, className)}>
+        <SentMessage title="Thank you. Your message is on its way to Jeff.">
+          <p>
+            He’ll reply to set a time to talk. If it’s urgent, call{' '}
+            <a href={phone.href} className="font-semibold text-salt-marsh underline underline-offset-4">
+              {phone.display}
+            </a>
+            .
+          </p>
+        </SentMessage>
+      </div>
+    )
+  }
 
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault()
-        setNotice(true)
+        const data = new FormData(event.currentTarget)
+        submit({
+          form: 'talk',
+          interest,
+          website: value(data, 'website'),
+          name: value(data, 'name'),
+          email: value(data, 'email'),
+          phone: value(data, 'phone'),
+          company: value(data, 'company'),
+          town: value(data, 'town'),
+          revenue: value(data, 'revenue'),
+          timing: value(data, 'timing'),
+          message: value(data, 'message'),
+        })
       }}
-      className={clsx(
-        'flex flex-col gap-[1.125rem] rounded-[10px] bg-white p-6 shadow-[0_1px_2px_rgba(31,42,46,0.06),0_16px_40px_rgba(31,42,46,0.08)] sm:p-9',
-        className,
-      )}
+      className={clsx(formCard, className)}
     >
       <p className="text-sm text-muted">Name and email are required. Everything else is optional.</p>
+      <Honeypot />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field id={f('name')} label="Name">
           <input id={f('name')} name="name" type="text" autoComplete="name" required className={fieldClass} />
@@ -83,9 +93,7 @@ export function ContactForm({ className }: { className?: string }) {
         </Field>
         <Field id={f('revenue')} label="Approximate annual revenue">
           <select id={f('revenue')} name="revenue" defaultValue="" className={fieldClass}>
-            <option value="" disabled>
-              Select
-            </option>
+            <option value="">Select</option>
             {revenueOptions.map((option) => (
               <option key={option}>{option}</option>
             ))}
@@ -94,30 +102,25 @@ export function ContactForm({ className }: { className?: string }) {
       </div>
       <Field id={f('timing')} label="When might you sell?">
         <select id={f('timing')} name="timing" defaultValue="" className={fieldClass}>
-          <option value="" disabled>
-            Select
-          </option>
-          {timingOptions.map((option) => (
+          <option value="">Select</option>
+          {contactTimingOptions.map((option) => (
             <option key={option}>{option}</option>
           ))}
         </select>
       </Field>
       <Field id={f('message')} label="What’s on your mind?" optional>
-        <textarea id={f('message')} name="message" rows={4} className={clsx(fieldClass, 'resize-y')} />
+        <textarea id={f('message')} name="message" rows={4} maxLength={2000} className={clsx(fieldClass, 'resize-y')} />
       </Field>
       <p className="text-sm text-muted">
         Please don’t include financial statements or other sensitive details here. Everything you
-        share is kept confidential.
+        share is kept confidential. See our{' '}
+        <a href="/privacy" className="text-salt-marsh underline underline-offset-4 hover:text-ink">
+          privacy policy
+        </a>
+        .
       </p>
-      <button
-        type="submit"
-        className="inline-flex min-h-11 items-center justify-center self-start rounded-md bg-salt-marsh px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-salt-marsh"
-      >
-        Send
-      </button>
-      <p role="status" className={clsx('text-sm text-salt-marsh', !notice && 'sr-only')}>
-        {notice && 'Preview only: this form is not connected yet, so nothing was sent.'}
-      </p>
+      <SubmitButton sending={state.status === 'sending'}>Send</SubmitButton>
+      <FormStatus state={state} />
     </form>
   )
 }

@@ -1,12 +1,19 @@
 import clsx from 'clsx'
 
-export type Step = { title: React.ReactNode; description?: React.ReactNode }
+export type Step = {
+  title: React.ReactNode
+  description?: React.ReactNode
+  /** Small cranberry note beside the title, e.g. “Free” or “Every year” (vertical layout). */
+  tag?: React.ReactNode
+}
 
 /**
  * Numbered process steps.
  * - `timeline`: circles joined by a line across the page (“From first conversation
  *   to closing”); stacks vertically on phones with the line running down.
  * - `list`: compact numbered list (“What happens next”, sale package items).
+ * - `vertical`: circles joined by a line running down, with a tag beside each
+ *   title (“How an engagement works”).
  */
 export function ProcessSteps({
   steps,
@@ -19,7 +26,7 @@ export function ProcessSteps({
   steps: Step[]
   /** Heading level for timeline step titles (h3 under an h2 by default). */
   headingAs?: 'h2' | 'h3' | 'h4'
-  layout?: 'timeline' | 'list'
+  layout?: 'timeline' | 'list' | 'vertical'
   /** `padded` shows 01, 02… */
   numbering?: 'plain' | 'padded'
   dark?: boolean
@@ -53,6 +60,43 @@ export function ProcessSteps({
             </div>
           </li>
         ))}
+      </ol>
+    )
+  }
+
+  if (layout === 'vertical') {
+    return (
+      <ol className={clsx('flex flex-col', className)}>
+        {steps.map((step, index) => {
+          const last = index === steps.length - 1
+          return (
+            <li key={index} className="flex gap-5 sm:gap-6">
+              <div aria-hidden="true" className="flex shrink-0 flex-col items-center">
+                <span
+                  className={clsx(
+                    'flex size-10 items-center justify-center rounded-full font-heading font-bold text-white',
+                    last ? 'bg-salt-marsh' : 'bg-ink',
+                  )}
+                >
+                  {label(index)}
+                </span>
+                {!last && <span className="w-0.5 flex-1 bg-line" />}
+              </div>
+              <div className={clsx('flex flex-col gap-1 pt-1.5', !last && 'pb-8')}>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <StepHeading className="font-heading text-[1.375rem] leading-tight font-bold">
+                    <span className="sr-only">Step {index + 1}: </span>
+                    {step.title}
+                  </StepHeading>
+                  {step.tag && (
+                    <p className="text-sm font-semibold text-cranberry">{step.tag}</p>
+                  )}
+                </div>
+                {step.description && <p className="max-w-[40rem] text-body">{step.description}</p>}
+              </div>
+            </li>
+          )
+        })}
       </ol>
     )
   }
