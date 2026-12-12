@@ -96,7 +96,7 @@ export function SnapshotRequestForm({
         const data = new FormData(event.currentTarget)
         submit({
           form: 'snapshot',
-          website: value(data, 'website'),
+          website: value(data, 'tpp_hp'),
           timing: value(data, 'timing'),
           earnings: value(data, 'earnings'),
           earningsUnsure: unsure,

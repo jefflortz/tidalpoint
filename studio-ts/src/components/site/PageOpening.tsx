@@ -64,7 +64,7 @@ export function OpeningCard({
   children?: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-4 rounded-[10px] bg-white p-7 shadow-[0_1px_2px_rgba(31,42,46,0.06),0_16px_40px_rgba(31,42,46,0.10)]">
+    <div className="flex flex-col gap-4 rounded-[10px] bg-white p-7 shadow-card">
       <p className="font-heading text-xl leading-snug font-bold">{title}</p>
       {items && <Checklist items={items} />}
       {children}

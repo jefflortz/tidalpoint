@@ -2,39 +2,16 @@
 
 import { useEffect, useState } from 'react'
 
-import { attributionFields, type Attribution, type LeadPayload } from '@/lib/leads'
-
-const firstTouchKey = 'tpp_first_touch'
-
-/** First-visit attribution (UTM tags, ad click id, landing page, referrer), kept for the session. */
-function readAttribution(): Attribution {
-  try {
-    const stored = sessionStorage.getItem(firstTouchKey)
-    if (stored) return JSON.parse(stored)
-    const params = new URLSearchParams(window.location.search)
-    const captured: Attribution = {
-      landing_page: window.location.href,
-      referrer: document.referrer,
-      legacy_referral:
-        params.get('legacy_referral') || (document.referrer.includes('legacy') ? 'referral' : ''),
-    }
-    for (const key of attributionFields) {
-      const value = params.get(key)
-      if (value) captured[key] = value
-    }
-    sessionStorage.setItem(firstTouchKey, JSON.stringify(captured))
-    return captured
-  } catch {
-    return {}
-  }
-}
+import { readAttribution } from '@/lib/attribution'
+import type { Attribution, LeadPayload } from '@/lib/leads'
 
 function hubspotCookie() {
   return document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/)?.[1]
 }
 
 export type SubmitState =
-  | { status: 'idle' | 'sending' | 'sent' | 'not_configured' }
+  | { status: 'idle' | 'sending' | 'sent' }
+  | { status: 'not_configured'; live?: boolean }
   | { status: 'error'; message: string }
 
 /**
@@ -50,7 +27,7 @@ export function useLeadSubmit(
   const [attribution, setAttribution] = useState<Attribution>({})
 
   useEffect(() => {
-    // Read once on load, so the first page visited is the one recorded.
+    // Recorded on the first page of the visit (see Analytics); read it back here.
     const captured = readAttribution()
     queueMicrotask(() => setAttribution(captured))
   }, [])
@@ -76,7 +53,7 @@ export function useLeadSubmit(
       const result = await response.json().catch(() => ({}))
       if (response.ok) {
         setState({ status: 'sent' })
-        if (typeof window.gtag === 'function') {
+        if (!result.trapped && typeof window.gtag === 'function') {
           const parameters = {
             journey: conversion.journey,
             form_name: conversion.formName,
@@ -88,7 +65,7 @@ export function useLeadSubmit(
         return
       }
       if (result.error === 'not_configured') {
-        setState({ status: 'not_configured' })
+        setState({ status: 'not_configured', live: result.live === true })
         return
       }
       setState({

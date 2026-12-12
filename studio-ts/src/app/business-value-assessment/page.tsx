@@ -32,9 +32,9 @@ export function generateMetadata(): Metadata {
 const replyTime = <Placeholder>reply time</Placeholder>
 
 export default function AssessmentPage() {
-  // If the online snapshot tool is switched on, “Start your snapshot” opens it;
-  // otherwise it goes to the request form on this page.
-  const start = assessmentEntry() ?? '#start'
+  // Snapshots are requests Jeff answers personally, so “Start your snapshot”
+  // always goes to the request form on this page.
+  const start = '#start'
 
   return (
     <SiteShell>

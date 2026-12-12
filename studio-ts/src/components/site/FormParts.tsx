@@ -33,8 +33,8 @@ export function Honeypot() {
   return (
     <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
       <label>
-        Website
-        <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+        Leave this empty
+        <input type="text" name="tpp_hp" tabIndex={-1} autoComplete="off" defaultValue="" />
       </label>
     </div>
   )
@@ -58,11 +58,13 @@ export function FormStatus({ state }: { state: SubmitState }) {
     state.status === 'error'
       ? state.message
       : state.status === 'not_configured'
-        ? 'Preview only: this form isn’t connected to HubSpot yet, so nothing was sent.'
+        ? state.live
+          ? 'Sorry, your message didn’t go through. Please call us at (774) 203-4525.'
+          : 'Preview only: this form isn’t connected to HubSpot yet, so nothing was sent.'
         : ''
   return (
     <p
-      role={state.status === 'error' ? 'alert' : 'status'}
+      role={state.status === 'error' || state.status === 'not_configured' ? 'alert' : 'status'}
       className={clsx('text-sm', state.status === 'error' ? 'text-cranberry' : 'text-salt-marsh', !message && 'sr-only')}
     >
       {message}
@@ -81,4 +83,4 @@ export function SentMessage({ title, children }: { title: string; children: Reac
 }
 
 export const formCard =
-  'relative flex flex-col gap-[1.125rem] rounded-[10px] bg-white p-6 shadow-[0_1px_2px_rgba(31,42,46,0.06),0_16px_40px_rgba(31,42,46,0.08)] sm:p-9'
+  'relative flex flex-col gap-[1.125rem] rounded-[10px] bg-white p-6 shadow-card sm:p-9'

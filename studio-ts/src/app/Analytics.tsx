@@ -3,6 +3,8 @@
 import { useEffect } from 'react'
 import Script from 'next/script'
 
+import { readAttribution } from '@/lib/attribution'
+
 const GA_MEASUREMENT_ID = 'G-D29KDZN4XQ'
 const HUBSPOT_CONTACT_FORM_ID = '412db353-adac-4559-809d-d4b9572d4ca0'
 
@@ -95,6 +97,10 @@ function useContactIntentTracking() {
 
 export function Analytics() {
   useContactIntentTracking()
+  // Record where this visit started, whichever page it lands on.
+  useEffect(() => {
+    readAttribution()
+  }, [])
 
   return (
     <Script id="ga4-init" strategy="afterInteractive">

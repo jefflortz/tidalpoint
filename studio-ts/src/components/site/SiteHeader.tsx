@@ -144,7 +144,7 @@ export function SiteHeader() {
         <div
           id={menuId}
           hidden={!open}
-          className="absolute inset-x-0 top-full border-b border-line bg-white shadow-[0_16px_40px_rgba(31,42,46,0.10)] xl:hidden"
+          className="absolute inset-x-0 top-full border-b border-line bg-white shadow-menu xl:hidden"
         >
           <SiteContainer className="py-4">
             <nav aria-label="Main">

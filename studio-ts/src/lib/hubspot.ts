@@ -19,6 +19,19 @@ export function hubspotFormId(form: LeadPayload['form']) {
 const clean = (value: unknown, max = 200) =>
   typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : ''
 
+/** Like clean(), but keeps line breaks (for the message box). */
+const cleanText = (value: unknown, max: number) =>
+  typeof value === 'string'
+    ? value
+        .replace(/\r\n?/g, '\n')
+        .split('\n')
+        .map((line) => line.replace(/[ \t\f\v]+/g, ' ').trim())
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()
+        .slice(0, max)
+    : ''
+
 const oneOf = (value: unknown, options: readonly string[]) => {
   const text = clean(value)
   return options.includes(text) ? text : ''
@@ -50,7 +63,7 @@ export function leadFields(input: LeadPayload): LeadCheck {
     fields.city = clean(input.town, 80)
     fields.tpp_revenue_range = oneOf(input.revenue, revenueOptions)
     fields.tpp_sale_timing = oneOf(input.timing, contactTimingOptions)
-    fields.message = clean(input.message, 2000)
+    fields.message = cleanText(input.message, 2000)
     fields.tpp_inquiry_type = input.interest === 'build' ? inquiryTypes.build : inquiryTypes.sell
   } else {
     fields.tpp_sale_timing = oneOf(input.timing, snapshotTimingOptions)
