@@ -5,6 +5,10 @@ const ratios = {
   // Home page photo band in the mockups.
   wide: 'aspect-[4/3] sm:aspect-[21/9] lg:aspect-[21/8]',
   landscape: 'aspect-[4/3]',
+  // Article and featured-article photos (16:10), region cards (16:9), article banner.
+  article: 'aspect-[16/10]',
+  video: 'aspect-video',
+  banner: 'aspect-[16/10] sm:aspect-[2/1]',
   portrait: 'aspect-[4/5]',
   square: 'aspect-square',
 }

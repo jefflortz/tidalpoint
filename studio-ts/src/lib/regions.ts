@@ -1,0 +1,151 @@
+// The four regions (mockups: Locations, Location). Each page keeps its Sanity
+// address. The South Coast wording is the mockup's; the other three regions follow
+// the same pattern, with Claude's drafts marked as placeholders until Jeff approves them.
+
+export type RegionText = { draft: boolean; text: string }
+
+export type Region = {
+  slug: string
+  /** Card and breadcrumb name. */
+  name: string
+  /** Towns on the Locations hub card (mockup wording). */
+  hubTowns: string
+  /** Towns on the region page. Leave out to use the list in Sanity. */
+  towns?: string[]
+  townsTitle?: string
+  photo: string
+  title: string
+  intro: RegionText
+  buyersTitle: string
+  buyers: RegionText
+  removeDiscounts: RegionText
+  insightsTitle: string
+  ctaTitle: string
+  /** Search title and description, kept from the reviewed regional guides until phase 5. */
+  seoTitle: string
+  seoDescription: string
+}
+
+const draft = (text: string): RegionText => ({ draft: true, text })
+const approved = (text: string): RegionText => ({ draft: false, text })
+
+/** Same for every region (mockup: Location). */
+export const sharedLevers = {
+  sellUpside: 'Show the growth a new owner can capture in the regional market.',
+  competition: 'Reach local competitors, regional acquirers and qualified individual buyers.',
+}
+
+export const regionCtaLead =
+  'A confidential conversation, at your shop or by phone. Free, with no obligation.'
+
+/** In the mockup's order. */
+export const regions: Region[] = [
+  {
+    slug: 'south-coast-massachusetts',
+    name: 'South Coast',
+    hubTowns: 'Fall River, New Bedford, Dartmouth, Westport, Wareham',
+    towns: [
+      'Fall River',
+      'New Bedford',
+      'Dartmouth',
+      'Westport',
+      'Fairhaven',
+      'Somerset',
+      'Swansea',
+      'Acushnet',
+      'Marion',
+      'Mattapoisett',
+      'Wareham',
+    ],
+    photo: 'brick mill buildings in Fall River or New Bedford',
+    title: 'Selling a business on the South Coast',
+    intro: approved(
+      'From Fall River and New Bedford to Dartmouth, Westport and Wareham, the region’s industrial suppliers, field-service firms and trades businesses have buyers who know the area. We help you reach them, and get paid for what your business can become.',
+    ),
+    buyersTitle: 'What South Coast buyers look for',
+    buyers: approved(
+      'For an industrial supplier or field-service firm, the next owner needs to understand the condition of the equipment and who knows how to keep the work moving. Document both while experienced team members can still show how the job is done.',
+    ),
+    removeDiscounts: approved(
+      'Equipment records, key-person know-how and customer contracts, sorted before buyers ask.',
+    ),
+    insightsTitle: 'Insights for South Coast owners',
+    ctaTitle: 'Selling a South Coast business?',
+    seoTitle: 'Prepare a South Coast Massachusetts Business for Sale',
+    seoDescription:
+      'Explore sale readiness and value creation for South Coast businesses, with an operator’s view of equipment, key people, and customer concentration.',
+  },
+  {
+    slug: 'plymouth-south-shore',
+    name: 'Plymouth & the South Shore',
+    hubTowns: 'Plymouth, Kingston, Duxbury, Marshfield, Hingham',
+    photo: 'a main street on the South Shore',
+    title: 'Selling a business in Plymouth and on the South Shore',
+    intro: draft(
+      'From Plymouth and Kingston to Duxbury, Marshfield and Hingham, the South Shore’s trades and service businesses have buyers who know the area. We help you reach them, and get paid for what your business can become.',
+    ),
+    buyersTitle: 'What South Shore buyers look for',
+    // From the reviewed regional guide copy.
+    buyers: approved(
+      'In a trades or service business, the owner often handles quoting, dispatch, and the customer relationships that matter most. Start by checking what would keep working if you stepped away for a month.',
+    ),
+    removeDiscounts: draft(
+      'Quoting, dispatch and key customer relationships moved off the owner and written down before buyers ask.',
+    ),
+    insightsTitle: 'Insights for South Shore owners',
+    ctaTitle: 'Selling a South Shore business?',
+    seoTitle: 'Prepare to Sell or Build Business Value in Plymouth & the South Shore',
+    seoDescription:
+      'Explore sale readiness for a Plymouth or South Shore trades or service business, from owner dependence to the strength of recurring customer work.',
+  },
+  {
+    slug: 'cape-cod',
+    name: 'Cape Cod',
+    hubTowns: 'Bourne, Falmouth, Barnstable, Yarmouth, Mashpee',
+    photo: 'a year-round Cape business at work',
+    title: 'Selling a business on Cape Cod',
+    intro: draft(
+      'From Bourne and Falmouth to Barnstable, Yarmouth and Mashpee, year-round Cape businesses have buyers who know the area. We help you reach them, and get paid for what your business can become.',
+    ),
+    buyersTitle: 'What Cape Cod buyers look for',
+    // From the reviewed regional guide copy.
+    buyers: approved(
+      'For a Cape business with a busy season, a full-year profit figure only tells part of the story. Put monthly earnings, off-season cash needs, and plans for retaining key staff side by side.',
+    ),
+    removeDiscounts: draft(
+      'Seasonal earnings, off-season cash needs and plans for key staff, laid out before buyers ask.',
+    ),
+    insightsTitle: 'Insights for Cape Cod owners',
+    ctaTitle: 'Selling a Cape Cod business?',
+    seoTitle: 'Business Sale Readiness & Value Creation on Cape Cod',
+    seoDescription:
+      'Prepare a Cape Cod business for a future sale by making seasonal earnings, staffing, and year-round cash needs easier to understand.',
+  },
+  {
+    slug: 'southeastern-new-england',
+    name: 'Southeastern New England',
+    hubTowns: 'Rhode Island, Bristol County and beyond',
+    townsTitle: 'Areas we serve',
+    photo: 'a light manufacturing floor in the region',
+    title: 'Selling a business in Southeastern New England',
+    intro: draft(
+      'We’re based in Plymouth and work with owners across Southeastern Massachusetts, Bristol County and Rhode Island. Wherever your business is in the region, we help you reach the buyers who know it, and get paid for what your business can become.',
+    ),
+    buyersTitle: 'What buyers in the region look for',
+    buyers: draft(
+      'Wherever the business is, buyers look for earnings they can check, a team that keeps the work moving without the owner, and customers who will stay after the sale. Pull those records together before you go to market.',
+    ),
+    removeDiscounts: draft(
+      'Financial records, key-person know-how and customer relationships, sorted before buyers ask.',
+    ),
+    insightsTitle: 'Insights for owners in the region',
+    ctaTitle: 'Selling a business in Southeastern New England?',
+    seoTitle: 'Business Exit Planning & Value Creation in Southeastern New England',
+    seoDescription:
+      'Compare the steps for building business value, preparing for a future sale, and starting a sale conversation in Southeastern New England.',
+  },
+]
+
+export function getRegion(slug: string) {
+  return regions.find((region) => region.slug === slug)
+}

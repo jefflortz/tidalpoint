@@ -1,5 +1,12 @@
 import type { InsightLink } from '@/components/site'
-import { getArticles } from '@/sanity/content'
+import { getArticles, type ArticleSummary } from '@/sanity/content'
+import { topicFor } from '@/lib/topics'
+
+export const toInsightLink = (article: ArticleSummary): InsightLink => ({
+  category: topicFor(article.category).label,
+  title: article.title,
+  href: article.href,
+})
 
 /**
  * Three real articles for an insights strip: featured ones first, then the newest.
@@ -11,11 +18,7 @@ export async function getInsightLinks(count = 3): Promise<InsightLink[]> {
     return [...articles]
       .sort((a, b) => Number(b.featured) - Number(a.featured))
       .slice(0, count)
-      .map((article) => ({
-        category: article.category || 'Insights',
-        title: article.title,
-        href: article.href,
-      }))
+      .map(toInsightLink)
   } catch (error) {
     console.error('Could not load insights', error)
     return []

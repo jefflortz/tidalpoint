@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 400 })
   }
-  if (input?.form !== 'talk' && input?.form !== 'snapshot') {
+  if (!['talk', 'snapshot', 'newsletter'].includes(input?.form)) {
     return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 400 })
   }
 

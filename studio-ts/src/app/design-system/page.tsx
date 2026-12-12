@@ -25,6 +25,15 @@ import {
   TimelineLanes,
   TwoColumnSplit,
   ValueChart,
+  ArticleGrid,
+  FeaturedArticle,
+  LocationHero,
+  LocationTrail,
+  NewsletterSignup,
+  RegionCards,
+  SnapshotPrompt,
+  TopicTabs,
+  TownsBox,
   phone,
   planningAction,
   primaryAction,
@@ -151,7 +160,7 @@ export default function DesignSystemPage() {
           <SiteButton href={snapshotAction.href} variant="text">
             Get your free Business Value Snapshot
           </SiteButton>{' '}
-          and see your range and your biggest levers in a few minutes.
+          and see your range and your biggest levers.
         </p>
       </PageOpening>
 
@@ -590,6 +599,84 @@ export default function DesignSystemPage() {
             lead="“Not sure” is always an answer."
           />
           <SnapshotRequestForm demo replyTime={<Placeholder>reply time</Placeholder>} />
+        </div>
+      </Section>
+
+      {/* Phase 3: insights, articles and locations */}
+      <Section tone="cedar" labelledBy="ds-topics">
+        <BlockLabel>Topic tabs, featured article and article cards</BlockLabel>
+        <div className="flex flex-col gap-10">
+          <SectionHeading id="ds-topics" title="Insights" size="small" />
+          <TopicTabs
+            label="Example topic tabs"
+            tabs={[
+              { label: 'All', href: '/design-system', current: true },
+              { label: 'Selling', href: '/design-system?topic=selling', current: false },
+              { label: 'Value creation', href: '/design-system?topic=value-creation', current: false },
+            ]}
+          />
+          <FeaturedArticle
+            headingLevel="h3"
+            article={{
+              href: '/articles',
+              topic: 'Value creation',
+              title: 'Owner dependence: the hidden discount on your sale price',
+              description:
+                'Buyers pay less for a business that runs through its owner. Here’s how they spot it, what it costs you, and what to change first.',
+            }}
+          />
+          <ArticleGrid
+            headingLevel="h3"
+            articles={[
+              { href: '/articles#a', topic: 'Selling', title: 'What happens between the offer and the closing', description: 'The six to twelve weeks after you accept an offer decide whether the deal closes on your terms.' },
+              { href: '/articles#b', topic: 'Valuation', title: 'How buyers price a $1–5M business', description: 'Earnings times a multiple, and what moves each one.' },
+              { href: '/articles#c', topic: 'Local markets', title: 'Selling a business on the South Coast', description: 'What buyers look for in South Coast industrial and field-service businesses.' },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section tone="white" labelledBy="ds-prompt">
+        <BlockLabel>Article snapshot prompt and newsletter sign-up</BlockLabel>
+        <div className="flex flex-col gap-10">
+          <h2 id="ds-prompt" className="sr-only">Article snapshot prompt</h2>
+          <SnapshotPrompt
+            title="How much does your business depend on you?"
+            lead="Your free value snapshot shows it, and what it may be costing you."
+            action={snapshotAction}
+          />
+          <div className="rounded-[10px] bg-cedar p-8">
+            <NewsletterSignup demo />
+          </div>
+        </div>
+      </Section>
+
+      <LocationHero
+        titleAs="h2"
+        trail={<LocationTrail region="South Coast" />}
+        title="Selling a business on the South Coast"
+        lead={<p>Location page opening: a dark band over the region photo.</p>}
+        photo={{ placeholder: 'brick mill buildings in Fall River or New Bedford' }}
+        actions={
+          <SiteButton href="/contact" variant="light">
+            Talk to us about selling
+          </SiteButton>
+        }
+      />
+
+      <Section tone="cedar" labelledBy="ds-regions">
+        <BlockLabel>Region cards and towns box</BlockLabel>
+        <div className="flex flex-col gap-10">
+          <SectionHeading id="ds-regions" title="Where we work" size="small" />
+          <RegionCards
+            regions={[
+              { href: '/locations', name: 'South Coast', towns: 'Fall River, New Bedford, Dartmouth, Westport, Wareham', photo: { placeholder: 'brick mill buildings in Fall River or New Bedford' } },
+              { href: '/locations#cape', name: 'Cape Cod', towns: 'Bourne, Falmouth, Barnstable, Yarmouth, Mashpee', photo: { placeholder: 'a year-round Cape business at work' } },
+            ]}
+          />
+          <div className="max-w-[26rem] rounded-[10px] bg-white">
+            <TownsBox headingLevel="h3" towns={['Fall River', 'New Bedford', 'Dartmouth', 'Westport', 'Wareham']} />
+          </div>
         </div>
       </Section>
 

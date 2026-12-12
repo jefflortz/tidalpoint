@@ -1,7 +1,7 @@
-// Shared definitions for the two website forms (build brief, phase 2).
+// Shared definitions for the website forms (build brief, phases 2 and 3).
 // Used by the browser forms and by the /api/lead route that passes them to HubSpot.
 
-export type LeadForm = 'talk' | 'snapshot'
+export type LeadForm = 'talk' | 'snapshot' | 'newsletter'
 export type Interest = 'sell' | 'build'
 
 export const revenueOptions = [
@@ -40,6 +40,7 @@ export const inquiryTypes = {
   sell: 'Selling',
   build: 'Planning ahead',
   snapshot: 'Value snapshot request',
+  newsletter: 'Insights by email',
 } as const
 
 export const attributionFields = [
@@ -61,7 +62,8 @@ export type LeadPayload = {
   interest?: Interest
   /** Spam trap: a hidden field people never fill in. */
   website?: string
-  name: string
+  /** Required on every form except the newsletter sign-up. */
+  name?: string
   email: string
   phone?: string
   company?: string

@@ -1,193 +1,125 @@
 import { type Metadata } from 'next'
-import {draftMode} from 'next/headers'
-import Image from 'next/image'
-import Link from 'next/link'
+import { draftMode } from 'next/headers'
 
-import { Container } from '@/components/Container'
-import { FadeIn, FadeInStagger } from '@/components/FadeIn'
-import { RootLayout } from '@/components/RootLayout'
 import { PageSchema } from '@/components/PageSchema'
-import { formatDate } from '@/lib/formatDate'
-import { getArticles } from '@/sanity/content'
+import {
+  ArticleGrid,
+  CtaBand,
+  Eyebrow,
+  FeaturedArticle,
+  NewsletterSignup,
+  Section,
+  SiteContainer,
+  SiteShell,
+  TopicTabs,
+  primaryAction,
+  snapshotAction,
+  type ArticleCardData,
+} from '@/components/site'
+import { topicBySlug, topicFor, topics } from '@/lib/topics'
+import { getArticles, type ArticleSummary } from '@/sanity/content'
+
+const title = 'Practical advice for owners thinking about selling, now or later'
+const description =
+  'Practical advice for owners of privately held businesses in Southern New England thinking about selling, now or later: selling, valuation and building value.'
 
 export const metadata: Metadata = {
-  title: 'Articles & Insights',
-  description:
-    'Practical thinking for owners and leadership teams navigating pivotal moments in the life of a business.',
+  title: 'Insights for Business Owners',
+  description,
+  // Topic views (?topic=…) are the same page filtered; they all point here.
   alternates: { canonical: '/articles' },
   openGraph: {
-    title: 'Articles & Insights - Tidal Point Partners',
-    description:
-      'Practical thinking for owners and leadership teams navigating pivotal moments in the life of a business.',
+    title: 'Insights for Business Owners | Tidal Point Partners',
+    description,
     url: '/articles',
     type: 'website',
   },
 }
 
-function ArticlesCTA() {
-  return (
-    <section className="mt-24 bg-tidal-navy py-20 sm:mt-32 sm:py-24">
-      <Container>
-        <FadeIn className="text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] text-tidal-teal uppercase">
-            Experienced perspective
-          </p>
-          <h2 className="mx-auto mt-4 max-w-2xl font-display text-4xl font-semibold tracking-[-0.02em] text-tidal-warm-white sm:text-5xl">
-            Something here sound familiar?
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-white/70">
-            Bring what is on your mind. We will tell you honestly whether we can help.
-          </p>
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex border border-white/35 px-6 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white hover:text-tidal-navy"
-          >
-            Start a conversation <span className="ml-3" aria-hidden="true">&rarr;</span>
-          </Link>
-        </FadeIn>
-      </Container>
-    </section>
-  )
+function toCard(article: ArticleSummary): ArticleCardData {
+  const topic = topicFor(article.category).label
+  return {
+    href: article.href,
+    title: article.title,
+    topic: article.draft ? `Draft · ${topic}` : topic,
+    description: article.description,
+    image: article.featuredImage,
+    imageAlt: article.featuredImageAlt,
+  }
 }
 
-export default async function Articles() {
-  const {isEnabled: previewing} = await draftMode()
-  const articles = await getArticles({previewing})
-  // getArticles returns published articles ordered by publishedAt descending,
-  // so the newest article should always lead the Insights page.
-  const featuredArticle = articles[0]
-  const remainingArticles = articles.filter((article) => article._id !== featuredArticle?._id)
+export default async function Articles({
+  searchParams,
+}: {
+  searchParams: Promise<{ topic?: string | string[] }>
+}) {
+  const { isEnabled: previewing } = await draftMode()
+  const [articles, query] = await Promise.all([getArticles({ previewing }), searchParams])
+
+  // Tabs only for topics that have articles, so no tab leads to an empty list.
+  const used = new Set(articles.map((article) => topicFor(article.category).slug))
+  const available = topics.filter((topic) => used.has(topic.slug))
+  const requested = topicBySlug(Array.isArray(query.topic) ? query.topic[0] : query.topic)
+  const current = requested && used.has(requested.slug) ? requested : undefined
+
+  const shown = current
+    ? articles.filter((article) => topicFor(article.category).slug === current.slug)
+    : articles
+  // Newest first; an article marked “featured” in Sanity leads.
+  const featured = shown.find((article) => article.featured) ?? shown[0]
+  const rest = shown.filter((article) => article !== featured)
+
+  const tabs = [
+    { label: 'All', href: '/articles', current: !current },
+    ...available.map((topic) => ({
+      label: topic.label,
+      href: `/articles?topic=${topic.slug}`,
+      current: current?.slug === topic.slug,
+    })),
+  ]
 
   return (
-    <RootLayout>
-      <PageSchema
-        path="/articles"
-        name="Articles & Insights"
-        description="Practical thinking for owners and leadership teams navigating pivotal moments in the life of a business."
-        type="CollectionPage"
-      />
-      <section className="bg-tidal-warm-white pt-6 sm:pt-8 lg:pt-10">
-        <Container>
-          <FadeIn className="border-b border-tidal-navy/15 pb-10 sm:pb-12">
-            <p className="text-xs font-semibold tracking-[0.2em] text-tidal-teal uppercase">
-              From the field
-            </p>
-            <div className="mt-4 grid gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-16">
-              <h1 className="max-w-[14ch] font-display text-5xl leading-[0.98] font-semibold tracking-[-0.035em] text-tidal-navy sm:text-6xl">
-                Practical thinking for business operators.
-              </h1>
-              <p className="max-w-xl text-base leading-7 text-tidal-body lg:pb-1">
-                Observations from the operating seat for owners and leadership
-                teams navigating growth, complexity, and consequential decisions.
-              </p>
+    <SiteShell>
+      <PageSchema path="/articles" name="Insights" description={description} type="CollectionPage" />
+
+      <section className="bg-cedar">
+        <SiteContainer className="flex flex-col gap-[1.125rem] pt-14 pb-12 sm:pt-16 lg:pt-[4.5rem] lg:pb-14">
+          <Eyebrow>Insights</Eyebrow>
+          <h1 className="max-w-[53.75rem] font-heading text-display font-bold text-balance">{title}</h1>
+          {tabs.length > 1 && (
+            <div className="pt-2">
+              <TopicTabs tabs={tabs} label="Filter insights by topic" />
             </div>
-          </FadeIn>
-        </Container>
+          )}
+        </SiteContainer>
       </section>
 
-      <section className="bg-tidal-warm-white py-10 sm:py-12 lg:py-14">
-        <Container>
-          {featuredArticle && (
-            <FadeIn>
-              <article className="group grid overflow-hidden bg-white ring-1 ring-tidal-navy/10 lg:grid-cols-12">
-                <Link
-                  href={featuredArticle.href}
-                  className="relative block aspect-video overflow-hidden bg-tidal-navy lg:col-span-7 lg:self-center"
-                  aria-label={`Read ${featuredArticle.title}`}
-                >
-                  <Image
-                    src={featuredArticle.featuredImage}
-                    alt={featuredArticle.featuredImageAlt}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 58vw, 100vw"
-                    className="object-cover transition duration-700 ease-out group-hover:scale-[1.015]"
-                  />
-                </Link>
+      <Section labelledBy="articles-heading" spacing="none">
+        <div className="flex flex-col gap-14 pt-14 pb-20 sm:pt-16 lg:pb-24">
+          <h2 id="articles-heading" className="sr-only">
+            {current ? `${current.label} articles` : 'All articles'}
+          </h2>
+          {/* Announce the filtered list to screen readers after a tab is chosen. */}
+          <p className="sr-only" role="status">
+            {shown.length} {shown.length === 1 ? 'article' : 'articles'}
+            {current ? ` about ${current.label.toLowerCase()}` : ''}
+          </p>
+          {featured && <FeaturedArticle article={toCard(featured)} headingLevel="h3" />}
+          {rest.length > 0 && <ArticleGrid articles={rest.map(toCard)} headingLevel="h3" />}
+          {shown.length === 0 && <p className="text-body">New articles are on the way.</p>}
+        </div>
+      </Section>
 
-                <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-5 lg:p-12">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3 text-xs font-semibold tracking-[0.16em] uppercase">
-                      {featuredArticle.category && (
-                        <span className="text-tidal-teal">{featuredArticle.category}</span>
-                      )}
-                      <span className="text-tidal-light">{formatDate(featuredArticle.date)}</span>
-                    </div>
-                    <h2 className="mt-5 max-w-[18ch] font-display text-4xl leading-[1.03] font-semibold tracking-[-0.025em] text-tidal-navy sm:text-5xl">
-                      <Link href={featuredArticle.href} className="transition group-hover:text-tidal-teal">
-                        {featuredArticle.title}
-                      </Link>
-                    </h2>
-                    <p className="mt-5 max-w-xl text-base leading-7 text-tidal-body">
-                      {featuredArticle.description}
-                    </p>
-                  </div>
-                  <Link
-                    href={featuredArticle.href}
-                    className="mt-8 inline-flex items-center border-t border-tidal-navy/15 pt-6 text-sm font-semibold text-tidal-navy transition group-hover:text-tidal-teal"
-                  >
-                    Read the featured article <span className="ml-3" aria-hidden="true">&rarr;</span>
-                  </Link>
-                </div>
-              </article>
-            </FadeIn>
-          )}
+      <Section tone="cedar" spacing="compact">
+        <NewsletterSignup />
+      </Section>
 
-          {remainingArticles.length > 0 && (
-            <FadeInStagger className="mt-12 grid gap-x-8 gap-y-12 border-t border-tidal-navy/15 pt-10 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:pt-12">
-              {remainingArticles.map((article) => (
-                <FadeIn key={article.href}>
-                  <article className="group flex h-full flex-col">
-                    <Link
-                      href={article.href}
-                      className="relative block aspect-video overflow-hidden bg-tidal-navy"
-                      aria-label={`Read ${article.title}`}
-                    >
-                      <Image
-                        src={article.featuredImage}
-                        alt={article.featuredImageAlt}
-                        fill
-                        sizes="(min-width: 1024px) 31vw, (min-width: 768px) 48vw, 100vw"
-                        className="object-cover transition duration-700 ease-out group-hover:scale-[1.025]"
-                      />
-                    </Link>
-
-                    <div className="flex flex-1 flex-col pt-6">
-                    <div className="flex flex-wrap items-center gap-3 text-xs font-semibold tracking-[0.16em] uppercase">
-                      {article.category && (
-                        <span className="text-tidal-teal">{article.category}</span>
-                      )}
-                      {article.draft && (
-                        <span className="rounded-full bg-tidal-navy px-2 py-1 text-[0.65rem] text-white">
-                          Draft
-                        </span>
-                      )}
-                      <span className="text-tidal-light">{formatDate(article.date)}</span>
-                    </div>
-                      <h2 className="mt-4 max-w-[20ch] font-display text-3xl leading-[1.05] font-semibold tracking-[-0.02em] text-tidal-navy">
-                      <Link href={article.href} className="transition hover:text-tidal-teal">
-                        {article.title}
-                      </Link>
-                    </h2>
-                      <p className="mt-4 text-[0.95rem] leading-7 text-tidal-body">
-                      {article.description}
-                    </p>
-                    <Link
-                      href={article.href}
-                        className="mt-auto inline-flex items-center pt-6 text-sm font-semibold text-tidal-navy transition group-hover:text-tidal-teal"
-                    >
-                      Read the article <span className="ml-3" aria-hidden="true">&rarr;</span>
-                    </Link>
-                    </div>
-                  </article>
-                </FadeIn>
-              ))}
-            </FadeInStagger>
-          )}
-        </Container>
-      </section>
-
-      <ArticlesCTA />
-    </RootLayout>
+      <CtaBand
+        title="Curious what your business is worth?"
+        lead="A few short questions. Free and confidential."
+        action={snapshotAction}
+        secondary={{ ...primaryAction, label: 'Or talk to us about selling' }}
+      />
+    </SiteShell>
   )
 }

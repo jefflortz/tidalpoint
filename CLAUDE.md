@@ -59,7 +59,7 @@ The old `tidal-*` colors and the Cormorant display font belong to the pre-redesi
 
 Build pages from the shared blocks in `studio-ts/src/components/site/` (exported from `index.ts`). Preview them all at `/design-system` (hidden from search, not available on production).
 
-Header, footer, page opening (with optional side card), section heading (with optional lead line), two-column split, card row, comparison table, numbered process steps, value chart, FAQ list, insights strip, photo block, closing call-to-action band, contact form, value snapshot request form, sample snapshot card (fictional example), timeline lanes, price list ("How you pay"), client quote box, and a placeholder marker.
+Header, footer, page opening (with optional side card), section heading (with optional lead line), two-column split, card row, comparison table, numbered process steps, value chart, FAQ list, insights strip, photo block, closing call-to-action band, contact form, value snapshot request form, sample snapshot card (fictional example), timeline lanes, price list ("How you pay"), client quote box, placeholder marker, article layout (header, reading column, notes) and article body, insights topic tabs, featured article and article cards, in-article snapshot prompt, newsletter sign-up, location page opening, towns box, and region cards.
 
 If a page needs something these don't cover, extend a block or add a new one here rather than styling one-off markup on the page.
 
@@ -87,6 +87,8 @@ If a page needs something these don't cover, extend a block or add a new one her
 - Images: licensed stock with a commercial license only, never "Editorial use only." Until Jeff supplies files, use `PhotoBlock` placeholders of the same size and shape.
 - Logo files are in `studio-ts/public/`. Jeff's headshot appears once, on the About page.
 - Keep existing articles and their addresses.
+- Insights topics are Selling, Valuation, Value creation and Local markets (`src/lib/topics.ts`). An article whose Sanity category has one of those names is filed there; any other category counts as Value creation. A topic tab appears once it has an article.
+- Region page wording lives in `src/lib/regions.ts`. Wording marked `draft` shows as a placeholder until Jeff approves it.
 
 ## Search ranking safeguards
 

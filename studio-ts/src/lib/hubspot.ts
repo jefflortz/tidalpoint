@@ -14,13 +14,18 @@ export const HUBSPOT_PORTAL_ID = '46259123'
 const defaultFormIds = {
   talk: '07370bd6-8871-4297-958a-65562a5c068c', // TPP Website: Talk to us
   snapshot: '02e80257-0c68-4f60-9006-3a96a46de9ab', // TPP Website: Value snapshot request
+  newsletter: 'c4988a8e-4f0a-44a4-8115-ca7e17481cc2', // TPP Website: Insights by email
 }
 
-/** Vercel settings HUBSPOT_TALK_FORM_ID / HUBSPOT_SNAPSHOT_FORM_ID can point a form elsewhere. */
+const formIdOverrides = {
+  talk: 'HUBSPOT_TALK_FORM_ID',
+  snapshot: 'HUBSPOT_SNAPSHOT_FORM_ID',
+  newsletter: 'HUBSPOT_NEWSLETTER_FORM_ID',
+} as const
+
+/** Vercel settings HUBSPOT_TALK_FORM_ID, HUBSPOT_SNAPSHOT_FORM_ID and HUBSPOT_NEWSLETTER_FORM_ID can point a form elsewhere. */
 export function hubspotFormId(form: LeadPayload['form']) {
-  const override =
-    form === 'talk' ? process.env.HUBSPOT_TALK_FORM_ID : process.env.HUBSPOT_SNAPSHOT_FORM_ID
-  const id = override || defaultFormIds[form]
+  const id = process.env[formIdOverrides[form]] || defaultFormIds[form]
   return /^[0-9a-f-]{36}$/i.test(id) ? id : null
 }
 
@@ -53,7 +58,7 @@ export type LeadCheck =
 export function leadFields(input: LeadPayload): LeadCheck {
   const name = clean(input.name, 120)
   const email = clean(input.email, 254)
-  if (!name) return { ok: false, error: 'Please enter your name.' }
+  if (!name && input.form !== 'newsletter') return { ok: false, error: 'Please enter your name.' }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { ok: false, error: 'Please enter a valid email address.' }
   }
@@ -73,6 +78,8 @@ export function leadFields(input: LeadPayload): LeadCheck {
     fields.tpp_sale_timing = oneOf(input.timing, contactTimingOptions)
     fields.message = cleanText(input.message, 2000)
     fields.tpp_inquiry_type = input.interest === 'build' ? inquiryTypes.build : inquiryTypes.sell
+  } else if (input.form === 'newsletter') {
+    fields.tpp_inquiry_type = inquiryTypes.newsletter
   } else {
     fields.tpp_sale_timing = oneOf(input.timing, snapshotTimingOptions)
     fields.tpp_owner_earnings = input.earningsUnsure ? 'Not sure' : clean(input.earnings, 40)

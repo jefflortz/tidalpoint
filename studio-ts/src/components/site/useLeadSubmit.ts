@@ -19,7 +19,13 @@ export type SubmitState =
  * fires only after HubSpot has accepted the submission.
  */
 export function useLeadSubmit(
-  conversion: { event: string; journey: string; formName: string },
+  conversion: {
+    event: string
+    journey: string
+    formName: string
+    /** Also send GA's generate_lead event (default). Off for the newsletter sign-up. */
+    lead?: boolean
+  },
   /** Building-blocks preview: never send anything. */
   demo = false,
 ) {
@@ -60,7 +66,7 @@ export function useLeadSubmit(
             page_path: window.location.pathname,
           }
           window.gtag('event', conversion.event, parameters)
-          window.gtag('event', 'generate_lead', parameters)
+          if (conversion.lead !== false) window.gtag('event', 'generate_lead', parameters)
         }
         return
       }
