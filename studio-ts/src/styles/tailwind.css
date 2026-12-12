@@ -84,6 +84,13 @@
   --text-small--line-height: 1.5;
   --text-article: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); /* 17 → 19px article text */
   --text-article--line-height: 1.7;
+  --text-article-title: clamp(2.125rem, 1.5rem + 2.2vw, 3rem); /* 34 → 48px article h1 */
+  --text-article-title--line-height: 1.1;
+  --text-article-title--letter-spacing: -0.015em;
+  --text-article-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.3125rem); /* 19 → 21px */
+  --text-article-lead--line-height: 1.5;
+  --text-article-h2: clamp(1.625rem, 1.45rem + 0.6vw, 1.875rem); /* 26 → 30px */
+  --text-article-h2--line-height: 1.2;
   --text-quote: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem); /* 22 → 26px pull quote */
   --text-quote--line-height: 1.35;
   --text-caption: 0.8125rem; /* 13px */

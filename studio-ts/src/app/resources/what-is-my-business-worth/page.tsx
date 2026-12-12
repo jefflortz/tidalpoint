@@ -40,7 +40,7 @@ const factors = [
   ['Market and deal structure', 'Industry conditions, buyer type and transaction terms can change the result.'],
 ]
 
-const h2 = 'mt-4 font-heading text-[clamp(1.625rem,1.45rem+0.6vw,1.875rem)] leading-tight font-bold'
+const h2 = 'mt-4 font-heading text-article-h2 font-bold'
 
 export default function WhatIsMyBusinessWorth() {
   return (
@@ -73,7 +73,10 @@ export default function WhatIsMyBusinessWorth() {
             ))}
           </dl>
 
-          <h2 className={h2}>Indicative discussion is not a formal appraisal.</h2>
+          <div className="flex flex-col gap-2">
+            <p className="text-small font-semibold text-cranberry">A useful starting point</p>
+            <h2 className={h2.replace('mt-4 ', '')}>Indicative discussion is not a formal appraisal.</h2>
+          </div>
           <p>
             An indicative range depends on the information you provide and the availability of relevant evidence.
             An estimate is not a formal appraisal or a guaranteed sale price. It should not be represented as a
@@ -87,22 +90,24 @@ export default function WhatIsMyBusinessWorth() {
 
           <div className="grid gap-5 pt-2 sm:grid-cols-2">
             <section aria-labelledby="ready-heading" className="flex flex-col gap-2 rounded-[10px] bg-cedar p-6">
+              <p className="text-small font-semibold text-cranberry">Ready to sell</p>
               <h3 id="ready-heading" className="font-heading text-h3 font-bold">
-                Ready to sell
+                Discuss business value in the context of a confidential sale.
               </h3>
               <p className="text-copy text-body">
-                Discuss business value in the context of a confidential sale. Explore buyer interest, readiness
-                and the path to market.
+                Explore buyer interest, readiness and the path to market with operator-led business sale
+                representation.
               </p>
               <p className="mt-auto pt-2 text-copy">
                 <SiteButton href="/sell-your-business" variant="text">
-                  How we raise your price <span aria-hidden="true">→</span>
+                  Explore selling your business <span aria-hidden="true">→</span>
                 </SiteButton>
               </p>
             </section>
             <section aria-labelledby="ahead-heading" className="flex flex-col gap-2 rounded-[10px] bg-cedar p-6">
+              <p className="text-small font-semibold text-cranberry">Planning ahead</p>
               <h3 id="ahead-heading" className="font-heading text-h3 font-bold">
-                Planning ahead
+                Identify the changes that could make your business stronger.
               </h3>
               <p className="text-copy text-body">
                 Assess value drivers and risks, create a focused 12-month roadmap and prepare for a future sale
@@ -110,7 +115,7 @@ export default function WhatIsMyBusinessWorth() {
               </p>
               <p className="mt-auto pt-2 text-copy">
                 <SiteButton href="/build-business-value" variant="text">
-                  Planning ahead <span aria-hidden="true">→</span>
+                  Explore building business value <span aria-hidden="true">→</span>
                 </SiteButton>
               </p>
             </section>

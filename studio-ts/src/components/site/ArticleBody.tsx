@@ -11,7 +11,7 @@ const components: PortableTextComponents = {
   block: {
     normal: ({ children }) => <p>{children}</p>,
     h2: ({ children }) => (
-      <h2 className="mt-4 font-heading text-[clamp(1.625rem,1.45rem+0.6vw,1.875rem)] leading-tight font-bold text-ink">
+      <h2 className="mt-4 font-heading text-article-h2 font-bold text-ink">
         {children}
       </h2>
     ),
@@ -36,7 +36,8 @@ const components: PortableTextComponents = {
     strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
     em: ({ children }) => <em>{children}</em>,
     link: ({ children, value }) => {
-      const href: string = value?.href ?? '#'
+      const href: string | undefined = value?.href
+      if (!href) return <>{children}</>
       if (href.startsWith('/')) {
         return (
           <Link href={href} className={linkClass}>
@@ -75,7 +76,7 @@ const components: PortableTextComponents = {
     callout: ({ value }) => (
       <aside className="my-2 flex flex-col gap-2 border-l-4 border-cranberry py-1 pl-6">
         {value.eyebrow && <p className="text-small font-semibold text-cranberry">{value.eyebrow}</p>}
-        <p className="font-heading text-quote font-bold text-ink">{value.body}</p>
+        <p className="font-heading text-quote font-bold whitespace-pre-line text-ink">{value.body}</p>
       </aside>
     ),
     // Questions to consider: the mockup's cedar “Key takeaways” box.
@@ -86,8 +87,8 @@ const components: PortableTextComponents = {
           <p className="font-heading text-xl font-bold text-ink">{value.title || 'Questions to consider'}</p>
           {questions.length > 0 && (
             <ol className="flex list-decimal flex-col gap-2 pl-6 text-copy text-body marker:font-semibold marker:text-cranberry">
-              {questions.map((question) => (
-                <li key={question} className="pl-1">
+              {questions.map((question, index) => (
+                <li key={index} className="pl-1">
                   {question}
                 </li>
               ))}

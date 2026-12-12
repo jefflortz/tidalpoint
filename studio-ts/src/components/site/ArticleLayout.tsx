@@ -34,7 +34,7 @@ export function ArticleHeader({
             <li className="text-muted">
               <span aria-hidden="true">/ </span>
               {topic.href ? (
-                <Link href={topic.href} className="rounded-sm hover:text-ink hover:underline">
+                <Link href={topic.href} className={articleTextLink}>
                   {topic.label}
                 </Link>
               ) : (
@@ -43,11 +43,11 @@ export function ArticleHeader({
             </li>
           </ol>
         </nav>
-        <h1 className="font-heading text-[clamp(2.125rem,1.5rem+2.2vw,3rem)] leading-[1.1] font-bold tracking-[-0.015em] text-balance">
+        <h1 className="font-heading text-article-title font-bold text-balance">
           {title}
         </h1>
         {lead && (
-          <p className="text-[clamp(1.1875rem,1.1rem+0.4vw,1.3125rem)] leading-normal text-body">{lead}</p>
+          <p className="text-article-lead text-body">{lead}</p>
         )}
         {byline && <p className="text-small text-muted">{byline}</p>}
       </header>

@@ -50,7 +50,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: article.seoTitle ?? article.title,
     description: article.metaDescription ?? article.description,
     alternates: { canonical },
-    robots: article.noIndex ? { index: false, follow: false } : undefined,
+    // Only set when the article opts out; otherwise the layout's preview noindex applies.
+    ...(article.noIndex ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: article.socialTitle ?? article.title,
       description: article.socialDescription ?? article.description,
@@ -79,8 +80,12 @@ function ArticleSchema({ article, topic }: { article: ArticleDocument; topic: st
       author: {
         '@type': 'Person',
         name: article.author.name,
-        jobTitle: 'Founder',
-        url: `${siteUrl}/about`,
+        ...(article.author.name === 'Jeff Lortz'
+          ? { jobTitle: 'Founder', url: `${siteUrl}/about` }
+          : {
+              jobTitle: article.author.role,
+              ...(article.author.profileUrl ? { url: new URL(article.author.profileUrl, siteUrl).href } : {}),
+            }),
         worksFor: { '@id': `${siteUrl}/#organization` },
       },
       publisher: { '@id': `${siteUrl}/#organization` },

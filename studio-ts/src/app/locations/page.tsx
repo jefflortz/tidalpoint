@@ -1,5 +1,6 @@
 import { type Metadata } from 'next'
 
+import { PageSchema } from '@/components/PageSchema'
 import {
   CtaBand,
   PageOpening,
@@ -42,6 +43,7 @@ export default async function LocationsPage() {
 
   return (
     <SiteShell>
+      <PageSchema path="/locations" name="Where we work" description={description} type="CollectionPage" />
       <PageOpening
         eyebrow="Where we work"
         title="Selling a business in Southern New England"

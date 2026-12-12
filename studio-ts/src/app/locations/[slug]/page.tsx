@@ -40,7 +40,8 @@ export async function generateMetadata({
     title: region.seoTitle,
     description: region.seoDescription,
     alternates: { canonical },
-    robots: page.noIndex ? { index: false, follow: false } : undefined,
+    // Only set when the page opts out; otherwise the layout's preview noindex applies.
+    ...(page.noIndex ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: region.seoTitle,
       description: region.seoDescription,

@@ -79,7 +79,8 @@ export function leadFields(input: LeadPayload): LeadCheck {
     fields.message = cleanText(input.message, 2000)
     fields.tpp_inquiry_type = input.interest === 'build' ? inquiryTypes.build : inquiryTypes.sell
   } else if (input.form === 'newsletter') {
-    fields.tpp_inquiry_type = inquiryTypes.newsletter
+    // Email only. The inquiry type is left alone so a seller who later
+    // subscribes keeps “Selling” or “Value snapshot request”.
   } else {
     fields.tpp_sale_timing = oneOf(input.timing, snapshotTimingOptions)
     fields.tpp_owner_earnings = input.earningsUnsure ? 'Not sure' : clean(input.earnings, 40)

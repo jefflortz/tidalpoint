@@ -40,7 +40,6 @@ export const inquiryTypes = {
   sell: 'Selling',
   build: 'Planning ahead',
   snapshot: 'Value snapshot request',
-  newsletter: 'Insights by email',
 } as const
 
 export const attributionFields = [
