@@ -5,11 +5,12 @@ import { Container } from '@/components/Container'
 import { FadeIn, FadeInStagger } from '@/components/FadeIn'
 import { RootLayout } from '@/components/RootLayout'
 import { getIndexableLocationSummaries } from '@/sanity/content'
+import { getRegionalGuide } from './editorial'
 
 export const metadata: Metadata = {
-  title: 'Operating Partner Locations',
+  title: 'Regional Business Sale Readiness & Value Creation Guides',
   description:
-    'Explore Tidal Point Partners’ regional Operating Partner support for established privately held businesses across Southeastern New England.',
+    'Explore regional guides on sale readiness and value creation for privately held businesses.',
   alternates: { canonical: '/locations' },
 }
 
@@ -22,15 +23,14 @@ export default async function LocationsPage() {
         <Container>
           <FadeIn className="max-w-5xl">
             <p className="text-xs font-semibold tracking-[0.18em] text-tidal-teal uppercase">
-              Where we work
+              Regional business guides
             </p>
             <h1 className="lg:text-8xl mt-6 font-display text-5xl leading-[0.98] font-medium tracking-tight text-white sm:text-7xl">
-              Operating partnership, close to the business.
+              Business advice grounded in local operating experience.
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-8 text-white/72">
-              Tidal Point works with owners and leadership teams across
-              Southeastern New England, bringing experienced judgment and
-              sustained follow-through to pivotal business moments.
+              Explore how local operating conditions shape the decisions owners
+              make when preparing for a sale or building business value.
             </p>
           </FadeIn>
         </Container>
@@ -61,7 +61,7 @@ export default async function LocationsPage() {
                 className={`border-b border-tidal-navy/12 py-10 sm:py-12 ${index % 2 === 0 ? 'lg:pr-12' : 'lg:border-l lg:pl-12'}`}
               >
                 <p className="text-[0.68rem] font-semibold tracking-[0.16em] text-tidal-teal uppercase">
-                  Operating Partner support
+                  Business sale and value creation advisory
                 </p>
                 <h2 className="mt-4 font-display text-3xl leading-tight font-medium text-tidal-navy sm:text-4xl">
                   <Link
@@ -72,7 +72,7 @@ export default async function LocationsPage() {
                   </Link>
                 </h2>
                 <p className="mt-5 max-w-xl text-base leading-7 text-tidal-body">
-                  {location.heroIntroduction}
+                  {getRegionalGuide(location.slug)?.lead ?? location.heroIntroduction}
                 </p>
                 <Link
                   href={`/locations/${location.slug}`}

@@ -71,13 +71,13 @@ function Hero() {
       <Container>
         <FadeIn>
           <Link
-            href="/about#operating-partners"
+            href="/about"
             className="group inline-flex items-center gap-3 text-xs font-semibold tracking-[0.16em] text-tidal-teal uppercase transition hover:text-tidal-navy"
           >
             <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">
               &larr;
             </span>
-            Operating Partners
+            About Tidal Point
           </Link>
         </FadeIn>
 
@@ -223,8 +223,9 @@ function Experience() {
               Where experience creates leverage.
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-8 text-tidal-body">
-              These are contexts Jeff has led through—not a menu of packaged
-              services.
+              These are areas Jeff has worked in during his operating career.
+              They describe his personal experience, not a record of Tidal Point
+              Partners client engagements or transactions.
             </p>
           </FadeIn>
 

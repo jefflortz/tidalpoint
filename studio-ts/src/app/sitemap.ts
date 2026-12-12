@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 
+import { assessmentEntry } from '@/lib/assessment-entry'
 import { getArticles, getIndexableLocationPages } from '@/sanity/content'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -11,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ])
 
   return [
+    ...(assessmentEntry() ? [{ url: `${baseUrl}/business-value-assessment` }] : []),
     {
       url: `${baseUrl}/`,
       lastModified: releaseOneLastModified,

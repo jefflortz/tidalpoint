@@ -13,6 +13,7 @@ const companyLinks = [
   { title: 'About', href: '/about' },
   { title: 'Locations', href: '/locations' },
   { title: 'Insights', href: '/articles' },
+  { title: 'Free Business Value Assessment', href: '/business-value-assessment' },
   { title: 'Contact', href: '/contact' },
 ]
 
@@ -71,14 +72,14 @@ export function Footer() {
                 Business Value Creation &amp; M&amp;A Advisory for owners of privately held businesses.
               </p>
               <p className="mt-4 text-xs text-white/70">
-                A DBA of Agile Operators, LLC
+                A DBA of Agile Operator, LLC
               </p>
               <p className="mt-1 text-xs text-white/70">
                 <Link
                   href="/locations/southeastern-new-england"
                   className="transition hover:text-white"
                 >
-                  Serving Southeastern New England
+                  Southeastern New England business guide
                 </Link>
               </p>
               <p className="mt-1 text-xs text-white/70">Plymouth, MA</p>
@@ -121,7 +122,7 @@ export function Footer() {
                 unoptimized
               />
               <p className="text-sm text-white/70">
-                &copy; {new Date().getFullYear()} Agile Operators, LLC. All
+                &copy; {new Date().getFullYear()} Agile Operator, LLC. All
                 rights reserved.
               </p>
             </div>

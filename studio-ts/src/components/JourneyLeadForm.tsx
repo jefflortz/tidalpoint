@@ -76,7 +76,7 @@ export function JourneyLeadForm({ initialJourney = 'sell' }: { initialJourney?: 
       {attributionFields.map((name) => <input key={name} type="hidden" name={name} defaultValue="" />)}
       <label className="flex gap-3 text-sm leading-6 text-tidal-body"><input required type="checkbox" className="mt-1 h-4 w-4" />I agree that Tidal Point Partners may use this information to respond to my inquiry.</label>
       <button type="submit" className="min-h-12 rounded-sm bg-tidal-navy px-7 py-4 font-semibold text-white transition hover:bg-tidal-navy/90">Start a Confidential Conversation</button>
-      <p className="text-xs leading-5 text-tidal-light">Protected-preview fallback: submissions are validated locally and are not sent to production HubSpot.</p>
+      <p className="text-xs leading-5 text-tidal-body">Protected-preview fallback: submissions are validated locally and are not sent to production HubSpot.</p>
     </form>
   )
 }

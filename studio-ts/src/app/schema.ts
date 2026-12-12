@@ -34,10 +34,6 @@ export function getOrganizationSchema() {
           addressRegion: 'MA',
           addressCountry: 'US',
         },
-        areaServed: {
-          '@type': 'AdministrativeArea',
-          name: 'New England',
-        },
         email: 'info@tidalpointpartners.com',
         telephone: '+1-774-203-4525',
         sameAs: [
@@ -57,7 +53,7 @@ export function getHomePageSchema() {
     '@type': 'WebPage',
     '@id': 'https://tidalpointpartners.com/#webpage',
     url: 'https://tidalpointpartners.com/',
-    name: 'Get More From the Business You’ve Built',
+    name: 'Get More For the Business You’ve Built',
     description:
       'Business Value Creation and M&A Advisory helping owners build value, prepare for a future sale and find the right buyer.',
     isPartOf: {
@@ -69,9 +65,9 @@ export function getHomePageSchema() {
     primaryImageOfPage: {
       '@type': 'ImageObject',
       '@id': 'https://tidalpointpartners.com/#primaryimage',
-      url: 'https://tidalpointpartners.com/tidal-point-home-featured.jpg',
-      width: 1200,
-      height: 675,
+      url: 'https://tidalpointpartners.com/images/prototype/owner-operator-hero.png',
+      width: 1536,
+      height: 1024,
     },
     inLanguage: 'en-US',
   }
@@ -123,8 +119,6 @@ export function getPersonSchema() {
     },
     email: 'info@tidalpointpartners.com',
     image: 'https://tidalpointpartners.com/images/people/jeff-lortz-home.jpg',
-    sameAs: [
-      // Add a real LinkedIn profile URL here once confirmed.
-    ],
+    sameAs: ['https://www.linkedin.com/in/saas-ceo'],
   }
 }

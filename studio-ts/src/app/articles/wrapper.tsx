@@ -5,6 +5,7 @@ import { ArticleShareActions } from '@/components/ArticleShareActions'
 import { Container } from '@/components/Container'
 import { FadeIn } from '@/components/FadeIn'
 import { MDXComponents } from '@/components/MDXComponents'
+import { AssessmentCta } from '@/components/AssessmentCta'
 import { RootLayout } from '@/components/RootLayout'
 import { formatDate } from '@/lib/formatDate'
 import { type ArticleDocument, type ArticleSummary } from '@/sanity/content'
@@ -128,7 +129,7 @@ function ArticleClosing({
             )}
 
             <div className="bg-white px-7 py-10 ring-1 ring-tidal-navy/10 lg:col-span-5 lg:px-10">
-              <p className="text-[0.68rem] font-semibold tracking-[0.18em] text-tidal-teal uppercase">
+              <p className="text-[0.68rem] font-semibold tracking-[0.18em] text-tidal-teal-dark uppercase">
                 Respond privately
               </p>
               <h3 className="mt-4 font-display text-3xl leading-tight font-medium text-tidal-navy">
@@ -160,7 +161,7 @@ function ArticleClosing({
               href="/services"
               className="mt-5 inline-flex text-sm font-semibold text-white/75 underline decoration-tidal-teal/70 underline-offset-4 transition hover:text-white"
             >
-              See how an Operating Partner works
+              Explore business sale and value creation advisory
             </Link>
           </div>
           <Link
@@ -184,6 +185,8 @@ export default async function ArticleWrapper({
   moreArticles: ArticleSummary[]
   children: React.ReactNode
 }) {
+  const showAssessment = article.href === '/articles/why-your-business-still-runs-through-you'
+    || article.href === '/articles/how-to-set-decision-rights-without-losing-control'
   const hasLongTitle = article.title.length > 58
 
   return (
@@ -265,6 +268,7 @@ export default async function ArticleWrapper({
         </Container>
       </article>
 
+      {showAssessment && <section className="bg-tidal-sand py-10"><Container><p className="mb-4 font-display text-3xl">See what owner dependence could mean for your business value.</p><AssessmentCta placement="article-owner-dependence" /></Container></section>}
       <ArticleClosing article={article} moreArticles={moreArticles} />
     </RootLayout>
   )

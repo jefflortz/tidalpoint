@@ -7,6 +7,7 @@ import { Container } from '@/components/Container'
 import { FadeIn, FadeInStagger } from '@/components/FadeIn'
 import { RootLayout } from '@/components/RootLayout'
 import { formatDate } from '@/lib/formatDate'
+import { getRegionalGuide } from '../editorial'
 import {
   getIndexableLocationSummaries,
   getLocationPage,
@@ -28,15 +29,18 @@ export async function generateMetadata({
   const page = await getLocationPage(slug)
   if (!page) return {}
   const canonical = page.canonicalUrl ?? `/locations/${slug}`
+  const guide = getRegionalGuide(slug)
+  const title = guide?.title ?? page.seoTitle ?? page.heroTitle
+  const description = guide?.description ?? page.metaDescription ?? page.heroIntroduction
 
   return {
-    title: page.seoTitle ?? page.heroTitle,
-    description: page.metaDescription ?? page.heroIntroduction,
+    title,
+    description,
     alternates: { canonical },
     robots: page.noIndex ? { index: false, follow: false } : undefined,
     openGraph: {
-      title: page.seoTitle ?? page.heroTitle,
-      description: page.metaDescription ?? page.heroIntroduction,
+      title,
+      description,
       url: canonical,
       type: 'website',
       images: page.socialImage ? [page.socialImage] : undefined,
@@ -46,18 +50,19 @@ export async function generateMetadata({
 
 function LocationSchema({ page }: { page: LocationPageDocument }) {
   const url = `https://tidalpointpartners.com/locations/${page.slug}`
+  const guide = getRegionalGuide(page.slug)
   const schema: Array<Record<string, unknown>> = [
     {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
       '@id': `${url}#webpage`,
       url,
-      name: page.seoTitle ?? page.heroTitle,
-      description: page.metaDescription ?? page.heroIntroduction,
+      name: guide?.title ?? page.seoTitle ?? page.heroTitle,
+      description: guide?.description ?? page.metaDescription ?? page.heroIntroduction,
       about: {
         '@id': 'https://tidalpointpartners.com/#organization',
       },
-      spatialCoverage: page.areasServed?.map((name) => ({
+      ...(!guide && { spatialCoverage: page.areasServed?.map((name) => ({
         '@type': 'Place',
         name,
       })),
@@ -75,7 +80,7 @@ function LocationSchema({ page }: { page: LocationPageDocument }) {
           audienceType:
             'Owners and leadership teams of established privately held businesses',
         },
-      },
+      } }),
       inLanguage: 'en-US',
     },
     {
@@ -99,7 +104,7 @@ function LocationSchema({ page }: { page: LocationPageDocument }) {
     },
   ]
 
-  if (page.faqs?.length) {
+  if (!guide && page.faqs?.length) {
     schema.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -123,6 +128,7 @@ function LocationSchema({ page }: { page: LocationPageDocument }) {
 }
 
 function Hero({ page }: { page: LocationPageDocument }) {
+  const guide = getRegionalGuide(page.slug)
   return (
     <section className="relative isolate overflow-hidden bg-tidal-navy py-20 sm:py-28 lg:py-36">
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-70">
@@ -154,18 +160,18 @@ function Hero({ page }: { page: LocationPageDocument }) {
         <FadeIn className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="lg:col-span-7 lg:pt-1">
             <p className="text-xs font-semibold tracking-[0.18em] text-tidal-teal uppercase">
-              {page.heroEyebrow ?? page.regionName}
+              {guide ? page.regionName : page.heroEyebrow ?? page.regionName}
             </p>
             <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[0.98] font-medium tracking-tight text-white sm:text-7xl lg:text-[4.85rem]">
-              {page.heroTitle}
+              {guide?.title ?? page.heroTitle}
             </h1>
           </div>
           <div className="lg:col-span-5 lg:pt-1">
             <div className="border-l border-white/20 pl-6 sm:pl-8">
               <p className="text-lg leading-8 text-white/72">
-                {page.heroIntroduction}
+                {guide?.lead ?? page.heroIntroduction}
               </p>
-              {page.audienceFit?.length ? (
+              {!guide && page.audienceFit?.length ? (
                 <div className="mt-7 border-y border-white/15 py-6">
                   <p className="text-[0.68rem] font-semibold tracking-[0.16em] text-tidal-teal uppercase">
                     A strong fit when
@@ -184,11 +190,12 @@ function Hero({ page }: { page: LocationPageDocument }) {
                 href="/contact"
                 className="mt-8 inline-flex border border-white/35 px-6 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white hover:text-tidal-navy"
               >
-                Start a conversation{' '}
+                {guide ? 'Request a Confidential Conversation' : 'Start a conversation'}{' '}
                 <span className="ml-3" aria-hidden="true">
                   &rarr;
                 </span>
               </Link>
+              {guide && <Link href="/business-value-assessment" className="mt-4 block w-fit text-sm font-semibold text-white underline underline-offset-4">Explore the Business Value Assessment</Link>}
             </div>
           </div>
         </FadeIn>
@@ -272,12 +279,12 @@ function OtherRegions({
         <FadeIn className="flex flex-col gap-5 border-b border-tidal-navy/15 pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] text-tidal-teal uppercase">
-              {isRegionalHub ? 'Local market perspectives' : 'Regional reach'}
+              Local market perspectives
             </p>
             <h2 className="mt-4 font-display text-4xl font-medium tracking-tight text-tidal-navy sm:text-5xl">
               {isRegionalHub
                 ? 'Distinct markets within one connected region.'
-                : 'Other regions we serve.'}
+                : 'More regional business guides.'}
             </h2>
             {isRegionalHub ? (
               <p className="mt-5 max-w-2xl text-base leading-7 text-tidal-body">
@@ -314,7 +321,7 @@ function OtherRegions({
                 </Link>
               </h3>
               <p className="mt-4 line-clamp-3 text-sm leading-6 text-tidal-body">
-                {location.heroIntroduction}
+                {getRegionalGuide(location.slug)?.lead ?? location.heroIntroduction}
               </p>
               <Link
                 href={`/locations/${location.slug}`}
@@ -796,11 +803,31 @@ export default async function LocationPage({
   if (!page) notFound()
   const locations = await getIndexableLocationSummaries()
   const isRegionalHub = page.slug === 'southeastern-new-england'
+  const guide = getRegionalGuide(slug)
 
   return (
     <RootLayout>
       <LocationSchema page={page} />
       <Hero page={page} />
+      {guide ? (
+        <>
+          <section className="bg-tidal-warm-white py-16 sm:py-24">
+            <Container>
+              <FadeIn className="max-w-3xl">
+                <h2 className="font-display text-4xl text-tidal-navy">What to look at before a sale</h2>
+                <p className="mt-5 text-lg leading-8 text-tidal-body">{guide.saleLens}</p>
+                <div className="mt-7 flex flex-wrap gap-6 font-semibold text-tidal-navy">
+                  <Link className="underline underline-offset-4" href="/sell-your-business">Sell Your Business</Link>
+                  <Link className="underline underline-offset-4" href="/build-business-value">Build Business Value</Link>
+                </div>
+              </FadeIn>
+            </Container>
+          </section>
+          <RegionalResources page={page} />
+          <RelatedPerspectives page={page} />
+          <OtherRegions page={page} locations={locations} />
+        </>
+      ) : <>
       <RegionalContext page={page} />
       {isRegionalHub ? (
         <>
@@ -823,6 +850,7 @@ export default async function LocationPage({
         </>
       )}
       <ClosingCTA page={page} />
+      </>}
     </RootLayout>
   )
 }

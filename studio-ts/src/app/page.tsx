@@ -5,10 +5,10 @@ import { getHomePageSchema } from './schema'
 
 export const metadata: Metadata = {
   title: { absolute: 'Business Value Creation & M&A Advisory | Tidal Point Partners' },
-  description: 'Build value before a future sale or work with an operator-led business broker to actively identify prospective buyers across New England.',
+  description: 'Explore what your business may be worth, prepare for a future sale, or talk with Tidal Point Partners about selling. Start with a complimentary assessment.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Get More From the Business You’ve Built | Tidal Point Partners',
+    title: 'Get More For the Business You’ve Built | Tidal Point Partners',
     description: 'Build Value. Realize Value. Practical business value creation and M&A advisory for owners of privately held businesses.',
     url: '/', type: 'website',
     images: [{ url: '/images/prototype/owner-operator-hero.png', width: 1536, height: 1024, alt: 'Owner-operator at an established service business' }],
