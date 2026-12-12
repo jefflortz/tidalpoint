@@ -31,6 +31,7 @@ export function SiteHeader() {
   const setOpen = (value: boolean) => setOpenOn(value ? pathname : null)
   const menuId = useId()
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
 
   // Escape closes the menu and returns focus to the toggle.
   useEffect(() => {
@@ -41,8 +42,18 @@ export function SiteHeader() {
         buttonRef.current?.focus()
       }
     }
+    // A click or tap outside the header, or tabbing past the menu, closes it.
+    function onOutside(event: Event) {
+      if (!headerRef.current?.contains(event.target as Node)) setOpenOn(null)
+    }
     document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onOutside)
+    document.addEventListener('focusin', onOutside)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onOutside)
+      document.removeEventListener('focusin', onOutside)
+    }
   }, [open])
 
   return (
@@ -53,7 +64,7 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <header className="relative z-30 border-b border-line bg-white">
+      <header ref={headerRef} className="relative z-30 border-b border-line bg-white">
         <SiteContainer className="flex min-h-[4.75rem] items-center justify-between gap-4 py-3">
           <Link
             href="/"

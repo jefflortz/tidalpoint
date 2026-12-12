@@ -34,6 +34,7 @@ export function SectionHeading({
   title,
   lead,
   dark = false,
+  size = 'default',
   action,
   className,
 }: {
@@ -43,13 +44,18 @@ export function SectionHeading({
   title: React.ReactNode
   lead?: React.ReactNode
   dark?: boolean
+  /** `small` (36px) for secondary sections such as the insights strip. */
+  size?: 'default' | 'small'
   action?: React.ReactNode
   className?: string
 }) {
   const text = (
     <div className="flex max-w-[47.5rem] flex-col gap-3">
       {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
-      <Heading id={id} className="font-heading text-h2 font-bold text-balance">
+      <Heading
+        id={id}
+        className={clsx('font-heading font-bold text-balance', size === 'small' ? 'text-h2-sm' : 'text-h2')}
+      >
         {title}
       </Heading>
       {lead && (

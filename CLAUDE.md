@@ -46,9 +46,12 @@ Defined once as Tailwind settings in `studio-ts/src/styles/tailwind.css`. Use th
 | Body text | #45504F | `body` | Paragraphs on light backgrounds |
 | Muted text | #5B6461 | `muted` | Captions, notes |
 | Lines | #D9D6D0 | `line` | Dividers and borders |
+| Soft white | #D8DEDA | `on-dark` | Paragraphs on ink and salt marsh sections (from the mockups) |
 | Headings | Libre Franklin, weight 700 | `font-heading` | All headings |
 | Body | Inter, 17px, line height 1.6 | `font-sans text-copy` | All other text |
 | Page width | 1200px content, 32px side padding | `SiteContainer` / `max-w-site` | Every section |
+
+Three supporting colors come from the mockups: `chart-base` (#A8B5A9, the first bar of the value chart), `photo-slot` (#DCD8D0, photo placeholders) and `placeholder` (#F6E1DC, behind bracketed placeholder text).
 
 The old `tidal-*` colors and the Cormorant display font belong to the pre-redesign pages only. Remove them once the last old page is rebuilt.
 
@@ -79,7 +82,7 @@ If a page needs something these don't cover, extend a block or add a new one her
 ## Content rules
 
 - Use the mockup wording as written. Do not invent facts, figures, client quotes or results.
-- Text in square brackets in the mockups (fees, typical sale timeline, advisor names, local market notes, reply time, client quotes) is shown with the `Placeholder` component. Nothing in brackets goes live: before launch, Jeff fills each one in or the section is hidden.
+- Text in square brackets in the mockups (fees, typical sale timeline, advisor names, local market notes, reply time, client quotes) is shown with the `Placeholder` component. Nothing in brackets goes live: before launch, Jeff fills each one in or the section is hidden. As a safety net, a production build fails if any page still renders a `Placeholder`.
 - The fictional HVAC example ($420K owner earnings × 2.6–3.2 = $1.09M–$1.34M) stays labeled "Fictional example" everywhere it appears.
 - Images: licensed stock with a commercial license only, never "Editorial use only." Until Jeff supplies files, use `PhotoBlock` placeholders of the same size and shape.
 - Logo files are in `studio-ts/public/`. Jeff's headshot appears once, on the About page.

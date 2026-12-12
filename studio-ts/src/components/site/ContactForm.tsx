@@ -60,6 +60,7 @@ export function ContactForm({ className }: { className?: string }) {
         className,
       )}
     >
+      <p className="text-sm text-muted">Name and email are required. Everything else is optional.</p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field id={f('name')} label="Name">
           <input id={f('name')} name="name" type="text" autoComplete="name" required className={fieldClass} />

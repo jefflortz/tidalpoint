@@ -97,6 +97,59 @@ export default function DesignSystemPage() {
         }
       />
 
+      {/* Page opening without a side card, with content under it (home layout).
+          Uses h2 here only because this preview page already has its h1. */}
+      <div className="border-t border-line bg-cedar">
+        <div className="mx-auto max-w-site px-6 pt-8 sm:px-8">
+          <BlockLabel>Page opening (home layout, no side card)</BlockLabel>
+        </div>
+      </div>
+      <PageOpening
+        titleAs="h2"
+        className="-mt-px"
+        eyebrow="Business brokerage · Southeastern New England"
+        title="Get paid for what your business can become, not just what it earned last year."
+        lead="Tidal Point is a business brokerage built around one goal: the highest price your business can support. Whether you’re selling soon or a few years out, we find the value levers in your business and put them to work."
+      >
+        <CardRow columns={2}>
+          <Card
+            tone="ink"
+            eyebrow="Selling in the next year or two"
+            title="Sell for more, on your timeline"
+            titleSize="large"
+            action={
+              <SiteButton href={primaryAction.href} variant="light">
+                {primaryAction.label}
+              </SiteButton>
+            }
+          >
+            <p>
+              We fix what buyers would discount, show them the upside already in your business, and
+              run a competitive sale through closing.
+            </p>
+          </Card>
+          <Card
+            tone="white"
+            eyebrow="Selling in three to five years"
+            title="Build the value first, then sell it"
+            titleSize="large"
+            action={<SiteButton href="/build-business-value">See how planning ahead works</SiteButton>}
+          >
+            <p>
+              A Tidal Point advisor helps you pull the biggest levers now, so the business is worth
+              more, and easier to sell, when you’re ready.
+            </p>
+          </Card>
+        </CardRow>
+        <p className="text-body">
+          Not sure where you are?{' '}
+          <SiteButton href={snapshotAction.href} variant="text">
+            Get your free Business Value Snapshot
+          </SiteButton>{' '}
+          and see your range and your biggest levers in a few minutes.
+        </p>
+      </PageOpening>
+
       {/* Colours and type */}
       <Section tone="white" labelledBy="ds-colors">
         <BlockLabel>Colors and type</BlockLabel>
@@ -197,37 +250,6 @@ export default function DesignSystemPage() {
           />
         </CardRow>
 
-        <CardRow columns={2} className="mt-10">
-          <Card
-            tone="ink"
-            eyebrow="Selling in the next year or two"
-            title="Sell for more, on your timeline"
-            titleSize="large"
-            action={
-              <SiteButton href={primaryAction.href} variant="light">
-                {primaryAction.label}
-              </SiteButton>
-            }
-          >
-            <p>
-              We fix what buyers would discount, show them the upside already in your business, and
-              run a competitive sale through closing.
-            </p>
-          </Card>
-          <Card
-            tone="white"
-            eyebrow="Selling in three to five years"
-            title="Build the value first, then sell it"
-            titleSize="large"
-            action={<SiteButton href="/build-business-value">See how planning ahead works</SiteButton>}
-          >
-            <p>
-              A Tidal Point advisor helps you pull the biggest levers now, so the business is worth
-              more, and easier to sell, when you’re ready.
-            </p>
-          </Card>
-        </CardRow>
-
         <CardRow columns={3} gap="wide" className="mt-14">
           <Card tone="rule" title="We think like buyers">
             <p>
@@ -257,9 +279,7 @@ export default function DesignSystemPage() {
           ratio="even"
           first={
             <>
-              <h2 id="ds-split" className="font-heading text-h2 font-bold">
-                Three levers between the asking price and the sale price
-              </h2>
+              <SectionHeading id="ds-split" title="Three levers between the asking price and the sale price" />
               <p className="text-lg text-body">
                 <strong className="text-ink">Remove the discounts.</strong> Before listing, we fix
                 what buyers would mark down: owner-held customer relationships, unsupported
@@ -291,15 +311,12 @@ export default function DesignSystemPage() {
           align="start"
           first={
             <>
-              <p className="font-heading text-lg font-bold text-salt-marsh">Lever 1</p>
-              <h2 id="ds-table" className="font-heading text-h2 font-bold">
-                Remove the discounts
-              </h2>
-              <p className="text-lg text-body">
-                Buyers mark down anything that looks risky or unproven. Many of those discounts can
-                be fixed in a short preparation sprint before the business is listed, without
-                delaying your sale for years.
-              </p>
+              <SectionHeading
+                id="ds-table"
+                eyebrow="Lever 1"
+                title="Remove the discounts"
+                lead="Buyers mark down anything that looks risky or unproven. Many of those discounts can be fixed in a short preparation sprint before the business is listed, without delaying your sale for years."
+              />
             </>
           }
           second={
@@ -389,9 +406,7 @@ export default function DesignSystemPage() {
       {/* FAQ */}
       <Section tone="white" width="narrow" spacing="compact" labelledBy="ds-faq" className="border-t border-line">
         <BlockLabel>FAQ list</BlockLabel>
-        <h2 id="ds-faq" className="mb-6 font-heading text-h2 font-bold">
-          Questions sellers ask first
-        </h2>
+        <SectionHeading id="ds-faq" title="Questions sellers ask first" className="mb-6" />
         <FaqList
           items={[
             {
@@ -433,9 +448,10 @@ export default function DesignSystemPage() {
       </Section>
 
       {/* Insights strip */}
-      <Section tone="cedar" spacing="compact">
+      <Section tone="cedar" spacing="compact" labelledBy="ds-insights">
         <BlockLabel>Insights strip</BlockLabel>
         <InsightsStrip
+          id="ds-insights"
           items={[
             { category: 'Valuation', title: 'How buyers price a $1–5M business', href: '/articles' },
             { category: 'Selling', title: 'What happens between the offer and the closing', href: '/articles' },
@@ -464,13 +480,12 @@ export default function DesignSystemPage() {
           align="start"
           first={
             <>
-              <h2 id="ds-contact" className="font-heading text-h2 font-bold">
-                Let’s talk about your business.
-              </h2>
-              <p className="text-lead text-body">
-                Selling soon or a few years out, start with a confidential conversation. It’s free,
-                and there’s no obligation.
-              </p>
+              <SectionHeading
+                id="ds-contact"
+                eyebrow="Talk to us"
+                title="Let’s talk about your business."
+                lead="Selling soon or a few years out, start with a confidential conversation. It’s free, and there’s no obligation."
+              />
               <p className="text-body">
                 Prefer the phone?{' '}
                 <a href={phone.href} className="font-semibold text-ink underline underline-offset-4">

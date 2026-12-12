@@ -13,9 +13,12 @@ export function ProcessSteps({
   layout = 'timeline',
   numbering = 'plain',
   dark = false,
+  headingAs: StepHeading = 'h3',
   className,
 }: {
   steps: Step[]
+  /** Heading level for timeline step titles (h3 under an h2 by default). */
+  headingAs?: 'h2' | 'h3' | 'h4'
   layout?: 'timeline' | 'list'
   /** `padded` shows 01, 02… */
   numbering?: 'plain' | 'padded'
@@ -84,10 +87,10 @@ export function ProcessSteps({
               {label(index)}
             </span>
             <div className="flex flex-col gap-2 pt-1.5 lg:pt-0">
-              <h3 className="font-heading text-[1.3125rem] leading-tight font-bold">
+              <StepHeading className="font-heading text-[1.3125rem] leading-tight font-bold">
                 <span className="sr-only">Step {index + 1}: </span>
                 {step.title}
-              </h3>
+              </StepHeading>
               {step.description && (
                 <p className={clsx('text-small', dark ? 'text-on-dark' : 'text-body')}>
                   {step.description}

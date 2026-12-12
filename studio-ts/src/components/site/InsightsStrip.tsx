@@ -12,11 +12,14 @@ export type InsightLink = { category: string; title: string; href: string }
  */
 export function InsightsStrip({
   title = 'Insights for owners',
+  id,
   items,
   allHref = '/articles',
   allLabel = 'All insights',
 }: {
   title?: string
+  /** Heading id, so the surrounding section can point to it. */
+  id?: string
   items: InsightLink[]
   allHref?: string
   allLabel?: string
@@ -24,7 +27,9 @@ export function InsightsStrip({
   return (
     <div className="flex flex-col gap-8">
       <SectionHeading
+        id={id}
         title={title}
+        size="small"
         action={
           <SiteButton href={allHref} variant="text">
             {allLabel} <span aria-hidden="true">&nbsp;→</span>

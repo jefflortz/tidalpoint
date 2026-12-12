@@ -41,7 +41,7 @@ export function PhotoBlock({
         {src ? (
           <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#DCD8D0] p-4 text-center text-small text-body">
+          <div className="absolute inset-0 flex items-center justify-center bg-photo-slot p-4 text-center text-small text-body">
             <p>
               <span className="font-semibold">Photo placeholder</span>
               {placeholder && <>: {placeholder}</>}

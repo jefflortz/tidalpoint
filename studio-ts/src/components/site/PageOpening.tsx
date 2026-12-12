@@ -10,6 +10,7 @@ import { Eyebrow } from './SectionHeading'
 export function PageOpening({
   eyebrow,
   title,
+  titleAs: Title = 'h1',
   lead,
   actions,
   aside,
@@ -18,6 +19,8 @@ export function PageOpening({
 }: {
   eyebrow?: React.ReactNode
   title: React.ReactNode
+  /** Always h1 on real pages. Only the building-blocks preview uses h2. */
+  titleAs?: 'h1' | 'h2'
   lead?: React.ReactNode
   actions?: React.ReactNode
   aside?: React.ReactNode
@@ -36,7 +39,7 @@ export function PageOpening({
         >
           <div className={clsx('flex min-w-0 flex-col gap-5 sm:gap-6', aside ? 'lg:flex-[1.4]' : 'max-w-[55rem]')}>
             {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-            <h1 className="font-heading text-display font-bold text-balance">{title}</h1>
+            <Title className="font-heading text-display font-bold text-balance">{title}</Title>
             {lead && <p className="max-w-[47.5rem] text-lead text-body">{lead}</p>}
             {actions && (
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-1">{actions}</div>

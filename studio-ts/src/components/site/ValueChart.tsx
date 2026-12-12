@@ -5,7 +5,7 @@ import clsx from 'clsx'
  * Deliberately has no numbers or axis values: it is not a forecast.
  */
 const bars = [
-  { label: 'Value as it stands', bottom: 0, height: 50, color: 'bg-[#A8B5A9]' },
+  { label: 'Value as it stands', bottom: 0, height: 50, color: 'bg-chart-base' },
   { label: 'Remove discounts', bottom: 50, height: 12, color: 'bg-salt-marsh' },
   { label: 'Sell the upside', bottom: 62, height: 14, color: 'bg-salt-marsh' },
   { label: 'Competing offers', bottom: 76, height: 9, color: 'bg-cranberry' },
