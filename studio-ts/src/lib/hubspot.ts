@@ -10,10 +10,18 @@ import {
 
 export const HUBSPOT_PORTAL_ID = '46259123'
 
-/** HubSpot form ids come from Vercel settings, so no code change is needed to connect them. */
+/** The HubSpot forms the website sends to (“TPP Website: …” in HubSpot). Not secret. */
+const defaultFormIds = {
+  talk: '07370bd6-8871-4297-958a-65562a5c068c', // TPP Website: Talk to us
+  snapshot: '02e80257-0c68-4f60-9006-3a96a46de9ab', // TPP Website: Value snapshot request
+}
+
+/** Vercel settings HUBSPOT_TALK_FORM_ID / HUBSPOT_SNAPSHOT_FORM_ID can point a form elsewhere. */
 export function hubspotFormId(form: LeadPayload['form']) {
-  const id = form === 'talk' ? process.env.HUBSPOT_TALK_FORM_ID : process.env.HUBSPOT_SNAPSHOT_FORM_ID
-  return id && /^[0-9a-f-]{36}$/i.test(id) ? id : null
+  const override =
+    form === 'talk' ? process.env.HUBSPOT_TALK_FORM_ID : process.env.HUBSPOT_SNAPSHOT_FORM_ID
+  const id = override || defaultFormIds[form]
+  return /^[0-9a-f-]{36}$/i.test(id) ? id : null
 }
 
 const clean = (value: unknown, max = 200) =>
