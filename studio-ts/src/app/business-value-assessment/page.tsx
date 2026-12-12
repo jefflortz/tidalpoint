@@ -16,17 +16,12 @@ import {
   SnapshotSample,
   TwoColumnSplit,
 } from '@/components/site'
-import { assessmentEntry } from '@/lib/assessment-entry'
 
 const description = 'Explore what your business may be worth, what buyers look for and your next steps with a complimentary business value assessment.'
-export const dynamic = 'force-dynamic'
-export function generateMetadata(): Metadata {
-  return {
-    title: { absolute: 'Free Business Value Assessment | Tidal Point Partners' },
-    description,
-    alternates: { canonical: '/business-value-assessment' },
-    ...(!assessmentEntry() ? { robots: { index: false, follow: true } } : {}),
-  }
+export const metadata: Metadata = {
+  title: { absolute: 'Free Business Value Assessment | Tidal Point Partners' },
+  description,
+  alternates: { canonical: '/business-value-assessment' },
 }
 
 const replyTime = <Placeholder>reply time</Placeholder>
