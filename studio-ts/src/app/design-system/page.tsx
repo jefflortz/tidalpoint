@@ -1,0 +1,498 @@
+import { type Metadata } from 'next'
+import { notFound } from 'next/navigation'
+
+import {
+  Card,
+  CardRow,
+  ComparisonTable,
+  ContactForm,
+  CtaBand,
+  FaqList,
+  InsightsStrip,
+  OpeningCard,
+  PageOpening,
+  PhotoBlock,
+  Placeholder,
+  ProcessSteps,
+  Section,
+  SectionHeading,
+  SiteButton,
+  SiteShell,
+  TwoColumnSplit,
+  ValueChart,
+  phone,
+  planningAction,
+  primaryAction,
+  snapshotAction,
+} from '@/components/site'
+
+// Internal preview of the redesign building blocks. Never indexed, never live.
+export const metadata: Metadata = {
+  title: { absolute: 'Building blocks preview | Tidal Point Partners' },
+  robots: { index: false, follow: false },
+}
+
+const colors = [
+  { name: 'Ink', value: '#1F2A2E', use: 'Text, dark sections, footer', className: 'bg-ink', dark: true },
+  { name: 'Salt marsh', value: '#2F4B3C', use: 'Main buttons, links, dark green sections', className: 'bg-salt-marsh', dark: true },
+  { name: 'Cranberry', value: '#9B2C2C', use: 'Small accents only', className: 'bg-cranberry', dark: true },
+  { name: 'Cranberry light', value: '#E8B4A8', use: 'Accent text on dark backgrounds', className: 'bg-cranberry-light' },
+  { name: 'Cedar', value: '#EEEBE5', use: 'Alternating section backgrounds', className: 'bg-cedar' },
+  { name: 'Marsh tint', value: '#E3E8E2', use: 'Highlighted cells, light chart fills', className: 'bg-marsh-tint' },
+  { name: 'Body text', value: '#45504F', use: 'Paragraphs on light backgrounds', className: 'bg-body', dark: true },
+  { name: 'Muted text', value: '#5B6461', use: 'Captions, notes', className: 'bg-muted', dark: true },
+  { name: 'Lines', value: '#D9D6D0', use: 'Dividers and borders', className: 'bg-line' },
+]
+
+function BlockLabel({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <p
+      className={
+        dark
+          ? 'mb-6 inline-block rounded-sm border border-white/40 px-2 py-0.5 font-mono text-caption text-white'
+          : 'mb-6 inline-block rounded-sm border border-muted/60 px-2 py-0.5 font-mono text-caption text-muted'
+      }
+    >
+      Block: {children}
+    </p>
+  )
+}
+
+export default function DesignSystemPage() {
+  if (process.env.VERCEL_ENV === 'production') notFound()
+
+  return (
+    <SiteShell>
+      <div className="border-b border-line bg-marsh-tint">
+        <div className="mx-auto max-w-site px-6 py-4 text-small text-ink sm:px-8">
+          <strong>Building blocks preview.</strong> Phase 1 of the redesign: every shared block,
+          filled with wording from the mockups. This page is hidden from search engines and never
+          goes live. Bracketed, outlined text marks a placeholder.
+        </div>
+      </div>
+
+      {/* Page opening with side card */}
+      <PageOpening
+        eyebrow="Selling your business"
+        title="How we raise your sale price"
+        lead="Every business has value levers. Some are already working, and buyers just can’t see them. Others can be fixed before you list. We find both, put them in front of the right buyers, and manage the sale through closing. Jeff Lortz leads every sale personally."
+        actions={
+          <>
+            <SiteButton href={primaryAction.href}>{primaryAction.label}</SiteButton>
+            <SiteButton href={snapshotAction.href} variant="text">
+              Or get your free value snapshot
+            </SiteButton>
+          </>
+        }
+        aside={
+          <OpeningCard
+            title="Before anything goes to market, you’ll know:"
+            items={[
+              'A realistic price range, and what it rests on',
+              'Which levers can raise it before and during the sale',
+              'Who the likely buyers are, and what they’ll question',
+              'What you’d walk away with at closing, not just the headline price',
+            ]}
+          />
+        }
+      />
+
+      {/* Colours and type */}
+      <Section tone="white" labelledBy="ds-colors">
+        <BlockLabel>Colors and type</BlockLabel>
+        <SectionHeading id="ds-colors" title="Colors and type" lead="A subtle Southern New England palette. Cranberry is for small accents only." />
+        <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {colors.map((color) => (
+            <li key={color.name} className="overflow-hidden rounded-lg border border-line">
+              <div className={`h-20 ${color.className}`} />
+              <div className="flex flex-col gap-0.5 p-3">
+                <p className="font-semibold">{color.name}</p>
+                <p className="font-mono text-caption text-muted">{color.value}</p>
+                <p className="text-caption text-body">{color.use}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="flex flex-col gap-4">
+            <p className="text-caption text-muted">Headings: Libre Franklin 700</p>
+            <p className="font-heading text-display font-bold">Page title</p>
+            <p className="font-heading text-h2 font-bold">Section heading</p>
+            <p className="font-heading text-card-title font-bold">Card title</p>
+            <p className="font-heading text-h3 font-bold">Small heading</p>
+          </div>
+          <div className="flex flex-col gap-4">
+            <p className="text-caption text-muted">Body: Inter, 17px, line height 1.6</p>
+            <p className="text-lead text-body">
+              Lead line. Buyers pay for earnings times a multiple, and the multiple reflects risk.
+            </p>
+            <p className="text-body">
+              Body text. A typical listing shows last year’s numbers and leaves buyers to guess at
+              the rest. When buyers guess, they discount. <a href="#ds-buttons" className="font-semibold text-salt-marsh underline underline-offset-4">An inline link</a>.
+            </p>
+            <p className="text-caption text-muted">Caption. Illustration only. No price is guaranteed.</p>
+            <p className="text-body">
+              Placeholder: Jeff replies <Placeholder>within one business day</Placeholder> to set a time.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      {/* Buttons */}
+      <Section tone="cedar" spacing="compact" labelledBy="ds-buttons">
+        <BlockLabel>Buttons and links</BlockLabel>
+        <SectionHeading id="ds-buttons" title="One main action, one secondary" />
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="flex flex-col items-start gap-4 rounded-lg bg-white p-7">
+            <p className="text-caption text-muted">On light sections</p>
+            <SiteButton href={primaryAction.href}>{primaryAction.label}</SiteButton>
+            <SiteButton href={planningAction.href}>{planningAction.label}</SiteButton>
+            <SiteButton href={snapshotAction.href} variant="text">
+              {snapshotAction.label}
+            </SiteButton>
+          </div>
+          <div className="flex flex-col items-start gap-4 rounded-lg bg-ink p-7">
+            <p className="text-caption text-on-dark">On dark sections</p>
+            <SiteButton href={primaryAction.href} variant="light">
+              {primaryAction.label}
+            </SiteButton>
+            <SiteButton href={snapshotAction.href} variant="light">
+              {snapshotAction.label}
+            </SiteButton>
+            <SiteButton href={snapshotAction.href} variant="text-light">
+              Or get your free value snapshot
+            </SiteButton>
+          </div>
+        </div>
+      </Section>
+
+      {/* Section heading + card row */}
+      <Section tone="white" labelledBy="ds-cards">
+        <BlockLabel>Section heading and card row</BlockLabel>
+        <SectionHeading
+          id="ds-cards"
+          title="Why most listings leave money on the table"
+          lead="Buyers pay for earnings times a multiple, and the multiple reflects risk. A typical listing shows last year’s numbers and leaves buyers to guess at the rest. When buyers guess, they discount."
+        />
+        <CardRow columns={2} className="mt-10">
+          <Card
+            tone="cedar"
+            title={<span className="text-muted">What a typical listing shows</span>}
+            items={[
+              'Last year’s revenue and earnings',
+              'A list of equipment and customers',
+              '“Great growth potential,” with nothing behind it',
+              'Risks buyers find on their own, late in the deal',
+            ]}
+          />
+          <Card
+            tone="marsh"
+            title="What we show buyers"
+            items={[
+              'Earnings that are documented and defensible',
+              'The value drivers already working: recurring contracts, a capable team, loyal customers',
+              'A credible value creation plan a buyer can execute after closing',
+              'Known risks, already addressed or explained up front',
+            ]}
+          />
+        </CardRow>
+
+        <CardRow columns={2} className="mt-10">
+          <Card
+            tone="ink"
+            eyebrow="Selling in the next year or two"
+            title="Sell for more, on your timeline"
+            titleSize="large"
+            action={
+              <SiteButton href={primaryAction.href} variant="light">
+                {primaryAction.label}
+              </SiteButton>
+            }
+          >
+            <p>
+              We fix what buyers would discount, show them the upside already in your business, and
+              run a competitive sale through closing.
+            </p>
+          </Card>
+          <Card
+            tone="white"
+            eyebrow="Selling in three to five years"
+            title="Build the value first, then sell it"
+            titleSize="large"
+            action={<SiteButton href="/build-business-value">See how planning ahead works</SiteButton>}
+          >
+            <p>
+              A Tidal Point advisor helps you pull the biggest levers now, so the business is worth
+              more, and easier to sell, when you’re ready.
+            </p>
+          </Card>
+        </CardRow>
+
+        <CardRow columns={3} gap="wide" className="mt-14">
+          <Card tone="rule" title="We think like buyers">
+            <p>
+              Our founder ran companies for private-equity owners. We know what buyers pay for and
+              what they discount.
+            </p>
+          </Card>
+          <Card tone="rule" title="One firm, now or later">
+            <p>
+              The firm that helps you build value is the firm that sells the business. Nothing is
+              lost in a hand-off.
+            </p>
+          </Card>
+          <Card tone="rule" title="Confidential and straight">
+            <p>
+              Nothing goes to a buyer without your OK, and we’ll tell you plainly what the market
+              will and won’t pay for.
+            </p>
+          </Card>
+        </CardRow>
+      </Section>
+
+      {/* Two-column split + value chart */}
+      <Section tone="cedar" labelledBy="ds-split">
+        <BlockLabel>Two-column split and value chart</BlockLabel>
+        <TwoColumnSplit
+          ratio="even"
+          first={
+            <>
+              <h2 id="ds-split" className="font-heading text-h2 font-bold">
+                Three levers between the asking price and the sale price
+              </h2>
+              <p className="text-lg text-body">
+                <strong className="text-ink">Remove the discounts.</strong> Before listing, we fix
+                what buyers would mark down: owner-held customer relationships, unsupported
+                add-backs, messy books.
+              </p>
+              <p className="text-lg text-body">
+                <strong className="text-ink">Sell the upside.</strong> We package the growth a buyer
+                can realistically capture, so offers reflect what the business can become.
+              </p>
+              <p className="text-lg text-body">
+                <strong className="text-ink">Create competition.</strong> We find and qualify more of
+                the right buyers, and compare offers on cash at closing, not just the headline
+                number.
+              </p>
+              <SiteButton href="/sell-your-business" variant="text" className="self-start">
+                How we raise your sale price <span aria-hidden="true">&nbsp;→</span>
+              </SiteButton>
+            </>
+          }
+          second={<ValueChart />}
+        />
+      </Section>
+
+      {/* Comparison tables */}
+      <Section tone="white" labelledBy="ds-table">
+        <BlockLabel>Comparison table</BlockLabel>
+        <TwoColumnSplit
+          ratio="wide-second"
+          align="start"
+          first={
+            <>
+              <p className="font-heading text-lg font-bold text-salt-marsh">Lever 1</p>
+              <h2 id="ds-table" className="font-heading text-h2 font-bold">
+                Remove the discounts
+              </h2>
+              <p className="text-lg text-body">
+                Buyers mark down anything that looks risky or unproven. Many of those discounts can
+                be fixed in a short preparation sprint before the business is listed, without
+                delaying your sale for years.
+              </p>
+            </>
+          }
+          second={
+            <ComparisonTable
+              caption="What a buyer discounts, and what we do before listing"
+              surface="cedar"
+              columns={[{ label: 'What a buyer discounts' }, { label: 'What we do before listing' }]}
+              rows={[
+                { cells: ['Key customers only know the owner', 'Introduce and document the team’s role in each relationship'] },
+                { cells: ['Add-backs with no paperwork', 'Document every adjustment so earnings hold up in diligence'] },
+                { cells: ['Contracts that may not transfer', 'Review assignment terms and plan for consents early'] },
+                { cells: ['No one in charge but the owner', 'Name who runs what, and show buyers the transition plan'] },
+                { cells: ['Late or unclear financials', 'Clean monthly reporting a buyer and lender can trust'] },
+              ]}
+            />
+          }
+        />
+      </Section>
+
+      <Section tone="cedar" width="medium" labelledBy="ds-table-2">
+        <SectionHeading
+          id="ds-table-2"
+          eyebrow="Lever 3"
+          title="Create competition"
+          lead="A listing waits for whoever calls. We go looking for the buyers most likely to value your business, screen them before your name is shared, and compare offers on what you actually take home."
+        />
+        <div className="mt-8">
+          <ComparisonTable
+            caption="A typical listing compared with Tidal Point"
+            surface="white"
+            columns={[{ label: 'A typical listing' }, { label: 'Tidal Point', highlight: true }]}
+            rows={[
+              { label: 'Who finds buyers', cells: ['Whoever answers the ad', 'A researched list of likely buyers, contacted directly'] },
+              { label: 'What buyers see', cells: ['Last year’s numbers', 'Defensible earnings plus a value creation plan'] },
+              { label: 'Screening', cells: ['Often light', 'NDA, proof of funds and fit before your name is shared'] },
+              { label: 'Comparing offers', cells: ['Headline price', 'Cash at closing, earn-outs, seller financing and your role after the sale'] },
+            ]}
+          />
+        </div>
+      </Section>
+
+      {/* Process steps */}
+      <Section tone="white" labelledBy="ds-steps">
+        <BlockLabel>Numbered process steps</BlockLabel>
+        <SectionHeading id="ds-steps" title="From first conversation to closing" />
+        <ProcessSteps
+          className="mt-12"
+          steps={[
+            { title: 'Value and levers', description: 'Your range, your levers and a Business Value & Options Report.' },
+            { title: 'Prepare', description: 'Fix the discounts and build the value creation plan.' },
+            { title: 'Go to market', description: 'Anonymous profile, direct outreach, screened buyers.' },
+            { title: 'Negotiate', description: 'Compare offers on more than price and set terms.' },
+            { title: 'Close', description: 'Due diligence managed with your attorney and accountant.' },
+          ]}
+        />
+        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="flex flex-col gap-4">
+            <h3 className="font-heading text-lg font-bold">What happens next</h3>
+            <ProcessSteps
+              layout="list"
+              steps={[
+                { title: <span className="font-normal text-body">Jeff replies <Placeholder>within one business day</Placeholder> to set a time.</span> },
+                { title: <span className="font-normal text-body">A conversation about your goals, timing and business, by phone, video or at your shop.</span> },
+                { title: <span className="font-normal text-body">If it makes sense, a value review and a recommended path. You decide.</span> },
+              ]}
+            />
+          </div>
+          <div className="flex flex-col gap-4 rounded-[10px] bg-ink p-7 text-white">
+            <h3 className="border-b-2 border-white/40 pb-3 font-heading text-xl font-bold">
+              In the sale package: the value creation plan
+            </h3>
+            <ProcessSteps
+              layout="list"
+              numbering="padded"
+              dark
+              steps={[
+                { title: 'Value drivers already working', description: 'Recurring revenue, a capable team, loyal customers, with the evidence' },
+                { title: 'Growth a new owner can capture', description: 'Specific opportunities, sized realistically, with what each would take' },
+                { title: 'What’s already underway', description: 'Progress you’ve made before closing, so the upside is proven, not promised' },
+                { title: 'A smooth handover', description: 'Who runs what after the sale, and how long you’ll help' },
+              ]}
+            />
+          </div>
+        </div>
+      </Section>
+
+      {/* FAQ */}
+      <Section tone="white" width="narrow" spacing="compact" labelledBy="ds-faq" className="border-t border-line">
+        <BlockLabel>FAQ list</BlockLabel>
+        <h2 id="ds-faq" className="mb-6 font-heading text-h2 font-bold">
+          Questions sellers ask first
+        </h2>
+        <FaqList
+          items={[
+            {
+              question: 'Do I have to fix everything before I sell?',
+              answer: 'No. We focus on the few fixes that matter most to buyers and can be done quickly. Everything else goes into the value creation plan for the buyer, and it can still add to your price.',
+            },
+            {
+              question: 'What’s my business worth?',
+              answer: 'The free Business Value Snapshot gives you a first range right away. Ask for the detailed Business Value & Options Report and we’ll review it with you on a call: reviewed numbers, likely buyer concerns and how different offers would compare at closing.',
+            },
+            {
+              question: 'How long does a sale take?',
+              answer: <Placeholder>Typical timeframe from preparation to closing, in plain terms.</Placeholder>,
+            },
+            {
+              question: 'What if I’m three to five years from selling?',
+              answer: (
+                <>
+                  Then you have time to pull bigger levers. A Tidal Point value creation advisor can
+                  work with you until you’re ready, and we’ll sell the business when you are.{' '}
+                  <a href="/build-business-value">See how planning ahead works</a>.
+                </>
+              ),
+            },
+          ]}
+        />
+      </Section>
+
+      {/* Quote with placeholder */}
+      <Section tone="white" spacing="none" className="pb-16">
+        <div className="flex flex-col gap-2.5 rounded-[10px] bg-cedar px-7 py-8 sm:px-9">
+          <p className="font-heading text-2xl leading-snug font-semibold">
+            “<Placeholder>A short quote from a client or referral partner.</Placeholder>”
+          </p>
+          <p className="text-small text-muted">
+            <Placeholder>Name, Title, Company, Town</Placeholder>
+          </p>
+        </div>
+      </Section>
+
+      {/* Insights strip */}
+      <Section tone="cedar" spacing="compact">
+        <BlockLabel>Insights strip</BlockLabel>
+        <InsightsStrip
+          items={[
+            { category: 'Valuation', title: 'How buyers price a $1–5M business', href: '/articles' },
+            { category: 'Selling', title: 'What happens between the offer and the closing', href: '/articles' },
+            { category: 'Value creation', title: 'Owner dependence: the hidden discount on your sale price', href: '/articles' },
+          ]}
+        />
+      </Section>
+
+      {/* Photo block */}
+      <Section tone="white" spacing="compact" labelledBy="ds-photo">
+        <BlockLabel>Photo block</BlockLabel>
+        <h2 id="ds-photo" className="sr-only">
+          Photo block
+        </h2>
+        <PhotoBlock
+          ratio="wide"
+          placeholder="a working local business, e.g. a service crew outside a shop on a South Shore main street"
+        />
+      </Section>
+
+      {/* Contact form */}
+      <Section tone="cedar" labelledBy="ds-contact">
+        <BlockLabel>Contact form</BlockLabel>
+        <TwoColumnSplit
+          ratio="wide-second"
+          align="start"
+          first={
+            <>
+              <h2 id="ds-contact" className="font-heading text-h2 font-bold">
+                Let’s talk about your business.
+              </h2>
+              <p className="text-lead text-body">
+                Selling soon or a few years out, start with a confidential conversation. It’s free,
+                and there’s no obligation.
+              </p>
+              <p className="text-body">
+                Prefer the phone?{' '}
+                <a href={phone.href} className="font-semibold text-ink underline underline-offset-4">
+                  {phone.display}
+                </a>
+              </p>
+              <p className="text-body">
+                Prefer to start with numbers?{' '}
+                <SiteButton href={snapshotAction.href} variant="text" className="font-semibold">
+                  {snapshotAction.label}
+                </SiteButton>
+              </p>
+            </>
+          }
+          second={<ContactForm />}
+        />
+      </Section>
+
+      <CtaBand
+        title="Thinking about selling, now or later?"
+        lead="Start with a confidential conversation. Free, with no obligation."
+      />
+    </SiteShell>
+  )
+}

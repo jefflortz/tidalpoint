@@ -5,7 +5,7 @@ import { AssessmentReportPreview } from '@/components/AssessmentReportPreview'
 import { AssessmentCta } from '@/components/AssessmentCta'
 import { Container } from '@/components/Container'
 import { InsightsCarousel } from '@/components/InsightsCarousel'
-import { PrototypeFooter, PrototypeHeader } from '@/components/PrototypeShell'
+import { LegacyFooter, LegacyHeader } from '@/components/legacy/LegacyShell'
 import { getArticles } from '@/sanity/content'
 
 const valueDrivers = [
@@ -15,7 +15,7 @@ const valueDrivers = [
   ['Reduced risk', 'Fewer surprises across people, customers, operations and documentation.'],
 ]
 
-export default async function PrototypeHome() {
+export default async function LegacyHomePage() {
   const articles = await getArticles()
   const featuredInsights = [...articles]
     .sort((a, b) => Number(b.featured) - Number(a.featured))
@@ -23,7 +23,7 @@ export default async function PrototypeHome() {
 
   return (
     <div className="relative bg-tidal-warm-white text-tidal-navy">
-      <PrototypeHeader invert />
+      <LegacyHeader invert />
       <main id="main-content" tabIndex={-1}>
       <section className="relative overflow-hidden bg-tidal-navy text-white">
         <Image
@@ -170,7 +170,7 @@ export default async function PrototypeHome() {
         </Container>
       </section>
       </main>
-      <PrototypeFooter />
+      <LegacyFooter />
     </div>
   )
 }

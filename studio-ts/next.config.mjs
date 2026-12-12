@@ -46,6 +46,17 @@ const nextConfig = {
         destination: 'https://tidalpointpartners.com/:path*',
         permanent: true,
       },
+      // Retired Website 2.0 prototype pages (removed in the redesign).
+      {
+        source: '/prototype',
+        destination: '/',
+        statusCode: 301,
+      },
+      {
+        source: '/prototype/:path*',
+        destination: '/',
+        statusCode: 301,
+      },
       // Legacy three-service routes → the consolidated /services page.
       {
         source: '/services/revenue-growth',

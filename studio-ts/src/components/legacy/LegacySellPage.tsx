@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 import { AssessmentCta } from '@/components/AssessmentCta'
 import { Container } from '@/components/Container'
-import { PrototypeFooter, PrototypeHeader } from '@/components/PrototypeShell'
+import { LegacyFooter, LegacyHeader } from '@/components/legacy/LegacyShell'
 import { sellFaq } from '@/lib/sell-faq'
 
 const process = [
@@ -13,10 +13,10 @@ const process = [
   ['Negotiate and close', 'Support offers, negotiation, diligence and the decisions required to reach a responsible transaction.'],
 ]
 
-export default function SellBusinessPrototype() {
+export default function LegacySellPage() {
   return (
     <div className="bg-tidal-warm-white text-tidal-navy">
-      <PrototypeHeader />
+      <LegacyHeader />
       <main id="main-content" tabIndex={-1}>
       <section className="overflow-hidden border-b border-tidal-navy/10 bg-tidal-warm-white">
         <Container>
@@ -105,7 +105,7 @@ export default function SellBusinessPrototype() {
         </Container>
       </section>
       </main>
-      <PrototypeFooter />
+      <LegacyFooter />
     </div>
   )
 }

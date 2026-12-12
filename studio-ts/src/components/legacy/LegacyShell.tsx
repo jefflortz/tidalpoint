@@ -13,7 +13,7 @@ const navigation = [
   { label: 'Insights', href: '/articles' },
 ]
 
-export function PrototypeHeader({ invert = false }: { invert?: boolean }) {
+export function LegacyHeader({ invert = false }: { invert?: boolean }) {
   const text = invert ? 'text-white' : 'text-tidal-navy'
 
   return (
@@ -79,7 +79,7 @@ export function PrototypeHeader({ invert = false }: { invert?: boolean }) {
   )
 }
 
-export function PrototypeFooter() {
+export function LegacyFooter() {
   return (
     <footer className="bg-tidal-navy py-14 text-white">
       <Container>

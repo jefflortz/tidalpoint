@@ -1,6 +1,6 @@
 import { type Metadata } from 'next'
 
-import PrototypeHome from '@/app/prototype/page'
+import LegacyHomePage from '@/components/legacy/LegacyHomePage'
 import { getHomePageSchema } from './schema'
 
 export const metadata: Metadata = {
@@ -17,5 +17,5 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const schema = getHomePageSchema()
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /><PrototypeHome /></>
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /><LegacyHomePage /></>
 }

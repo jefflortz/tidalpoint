@@ -1,25 +1,90 @@
 # Tidal Point Partners Claude Instructions
 
-This project is Tidal Point Partners, a premium strategic advisory firm for privately held businesses at pivotal moments.
-
-Preserve the existing architecture and Tailwind Studio design system unless explicitly asked to change them.
-
-Do not introduce obvious nautical visuals such as anchors, sailboats, waves, ropes, or lighthouses.
+This project is the website for Tidal Point Partners, a business brokerage for owners of privately held businesses across Southern New England. The site is broker-first, with a clear path for owners selling in three to five years.
 
 The brand should feel professional, local, warm, practical, quietly premium, and trusted.
 
 Do not make file changes without first explaining the implementation plan.
 
-## Design References
+## The redesign (December 2026)
 
-The visual direction for this project is documented in:
+The site is being rebuilt to match an approved build brief and mockups. Jeff has approved replacing the old Tailwind Studio design system with the new one below.
 
-/docs/design/brand-style-guide-v1.png
+- Build brief: https://claude.ai/artifact/GvEYGXzQaYvPriaeYKA6V7 (phases, page map, redirects, search safeguards, open decisions)
+- Mockups: https://claude.ai/artifact/VaMZKZV4pfcLr2fEGovP32 (layout and wording for every page)
 
-/docs/design/homepage-hero-reference-v1.png
+The mockups are the reference for layout and wording; the design rules below are the rules. When the mockups conflict with responsive or accessibility best practice, usability wins.
 
-These images define the intended visual language, not pixel-perfect implementation.
+### How work happens
 
-Claude should interpret them while preserving the existing component architecture and responsive behavior.
+- All redesign work happens on the `redesign` branch, created from `pre-redesign`.
+- Nothing is merged to `main` or published to the live site without Jeff's written OK.
+- Work in the phases listed in the brief. Each phase ends with a Vercel preview link and a short plain-language summary of what changed and what to check. Start the next phase only after Jeff approves.
+- One builder at a time: Codex does not work on this repository during the build.
 
-When there is a conflict between the screenshots and responsive best practices, prioritize usability over exact replication.
+### What stays and what is replaced
+
+The code lives in `studio-ts/`.
+
+- Keep: Next.js (no upgrade during the redesign), Vercel hosting and existing domain redirects, Sanity content (restyle, don't re-enter), Tailwind, HubSpot forms and analytics, and the search settings (`robots.ts`, `sitemap.ts`, `schema.ts`, `llms.txt`).
+- Replace: the Studio template components and animations (FadeIn, GridPattern, StylizedImage, Offices, OperatingModelRing and similar) with the new building blocks in `src/components/site/`.
+- Old pages still render through `src/components/legacy/` until each is rebuilt. Don't add new work there.
+- The `/prototype` pages are gone; their addresses redirect permanently (301) to `/`.
+
+## Design system
+
+Defined once as Tailwind settings in `studio-ts/src/styles/tailwind.css`. Use the tokens, not raw hex values.
+
+| Element | Value | Token | Use |
+| --- | --- | --- | --- |
+| Ink | #1F2A2E | `ink` | Text, dark sections, footer |
+| Salt marsh | #2F4B3C | `salt-marsh` | Main buttons, links, dark green sections |
+| Cranberry | #9B2C2C | `cranberry` | Small accents only: section labels, numbers, one chart bar |
+| Cranberry light | #E8B4A8 | `cranberry-light` | Accent text on dark backgrounds |
+| Cedar | #EEEBE5 | `cedar` | Alternating section backgrounds |
+| Marsh tint | #E3E8E2 | `marsh-tint` | Highlighted table cells, light chart fills |
+| Body text | #45504F | `body` | Paragraphs on light backgrounds |
+| Muted text | #5B6461 | `muted` | Captions, notes |
+| Lines | #D9D6D0 | `line` | Dividers and borders |
+| Headings | Libre Franklin, weight 700 | `font-heading` | All headings |
+| Body | Inter, 17px, line height 1.6 | `font-sans text-copy` | All other text |
+| Page width | 1200px content, 32px side padding | `SiteContainer` / `max-w-site` | Every section |
+
+The old `tidal-*` colors and the Cormorant display font belong to the pre-redesign pages only. Remove them once the last old page is rebuilt.
+
+### Building blocks
+
+Build pages from the shared blocks in `studio-ts/src/components/site/` (exported from `index.ts`). Preview them all at `/design-system` (hidden from search, not available on production).
+
+Header, footer, page opening (with optional side card), section heading (with optional lead line), two-column split, card row, comparison table, numbered process steps, value chart, FAQ list, insights strip, photo block, closing call-to-action band, contact form, and a placeholder marker.
+
+If a page needs something these don't cover, extend a block or add a new one here rather than styling one-off markup on the page.
+
+### Buttons and links
+
+- One main action per page: "Talk to us about selling" (salt marsh button, links to `/contact`).
+- One secondary action: "Get your free value snapshot" (text link, or white button on dark sections).
+- The Planning ahead page uses "Talk to us about planning ahead."
+
+### Standards
+
+- Every page works on phones.
+- Text contrast meets WCAG AA. Form field borders use at least 3:1 contrast.
+- One heading 1 per page; headings in order.
+- Images have alt text.
+- Use real buttons and links, never clickable divs.
+- No stock photos with readable business names on signs, trucks or uniforms.
+- Do not introduce obvious nautical visuals such as anchors, sailboats, waves, ropes, or lighthouses.
+
+## Content rules
+
+- Use the mockup wording as written. Do not invent facts, figures, client quotes or results.
+- Text in square brackets in the mockups (fees, typical sale timeline, advisor names, local market notes, reply time, client quotes) is shown with the `Placeholder` component. Nothing in brackets goes live: before launch, Jeff fills each one in or the section is hidden.
+- The fictional HVAC example ($420K owner earnings × 2.6–3.2 = $1.09M–$1.34M) stays labeled "Fictional example" everywhere it appears.
+- Images: licensed stock with a commercial license only, never "Editorial use only." Until Jeff supplies files, use `PhotoBlock` placeholders of the same size and shape.
+- Logo files are in `studio-ts/public/`. Jeff's headshot appears once, on the About page.
+- Keep existing articles and their addresses.
+
+## Search ranking safeguards
+
+Every address Google already knows keeps its address or redirects permanently (301) to the closest new page, never a chain or an error. Keep `robots.ts` blocking previews and allowing the live site. Phone number (774) 203-4525 and the Plymouth address must match the Google Business Profile exactly. The full checklist is in the brief.

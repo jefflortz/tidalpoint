@@ -1,7 +1,7 @@
 import { type Metadata } from 'next'
 import {draftMode} from 'next/headers'
 import {VisualEditing} from 'next-sanity/visual-editing'
-import { Cormorant_Garamond, Inter } from 'next/font/google'
+import { Cormorant_Garamond, Inter, Libre_Franklin } from 'next/font/google'
 import clsx from 'clsx'
 
 import '@/styles/tailwind.css'
@@ -20,6 +20,14 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
+  display: 'swap',
+})
+
+// Redesign heading font (build brief): Libre Franklin 700 for all headings.
+const libreFranklin = Libre_Franklin({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-libre-franklin',
   display: 'swap',
 })
 
@@ -95,6 +103,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
       className={clsx(
         cormorantGaramond.variable,
         inter.variable,
+        libreFranklin.variable,
         'h-full bg-tidal-navy text-base antialiased',
       )}
     >

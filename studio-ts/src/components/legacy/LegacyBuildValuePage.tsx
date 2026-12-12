@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import { AssessmentCta } from '@/components/AssessmentCta'
 import { Container } from '@/components/Container'
-import { PrototypeFooter, PrototypeHeader } from '@/components/PrototypeShell'
+import { LegacyFooter, LegacyHeader } from '@/components/legacy/LegacyShell'
 
 const outcomes = [
   ['Understand value', 'Develop a grounded view of what may drive or limit buyer interest.'],
@@ -17,10 +17,10 @@ const practicalExamples = [
   ['Operating systems', 'Document critical workflows, reduce avoidable risk and create a more transferable way of working.'],
 ]
 
-export default function BuildBusinessValuePrototype() {
+export default function LegacyBuildValuePage() {
   return (
     <div className="bg-tidal-warm-white text-tidal-navy">
-      <PrototypeHeader />
+      <LegacyHeader />
       <main id="main-content" tabIndex={-1}>
       <section className="border-b border-tidal-navy/10 py-16 sm:py-24">
         <Container>
@@ -80,7 +80,7 @@ export default function BuildBusinessValuePrototype() {
         </Container>
       </section>
       </main>
-      <PrototypeFooter />
+      <LegacyFooter />
     </div>
   )
 }

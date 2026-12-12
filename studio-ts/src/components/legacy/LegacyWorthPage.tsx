@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import { AssessmentCta } from '@/components/AssessmentCta'
 import { Container } from '@/components/Container'
-import { PrototypeFooter, PrototypeHeader } from '@/components/PrototypeShell'
+import { LegacyFooter, LegacyHeader } from '@/components/legacy/LegacyShell'
 
 const factors = [
   ['Earnings and cash flow', 'Buyers assess the quality, reliability and transferability of financial performance.'],
@@ -13,10 +13,10 @@ const factors = [
   ['Market and deal structure', 'Industry conditions, buyer type and transaction terms can change the result.'],
 ]
 
-export default function BusinessWorthPrototype() {
+export default function LegacyWorthPage() {
   return (
     <div className="bg-tidal-warm-white text-tidal-navy">
-      <PrototypeHeader />
+      <LegacyHeader />
       <main id="main-content" tabIndex={-1}>
       <section className="border-b border-tidal-navy/10 py-16 sm:py-24">
         <Container>
@@ -65,7 +65,7 @@ export default function BusinessWorthPrototype() {
         </Container>
       </section>
       </main>
-      <PrototypeFooter />
+      <LegacyFooter />
     </div>
   )
 }

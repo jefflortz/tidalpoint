@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Container } from '@/components/Container'
-import { PrototypeFooter, PrototypeHeader } from '@/components/PrototypeShell'
+import { LegacyFooter, LegacyHeader } from '@/components/legacy/LegacyShell'
 import { assessmentButton } from '@/components/AssessmentCta'
 import { AssessmentReportPreview } from '@/components/AssessmentReportPreview'
 import { PageSchema } from '@/components/PageSchema'
@@ -33,7 +33,7 @@ const questions = [
 export default function AssessmentPage() {
   const entry = assessmentEntry()
   return <>
-    <PrototypeHeader />
+    <LegacyHeader />
     <main id="main-content" tabIndex={-1}>
       <PageSchema path="/business-value-assessment" name="Free Business Value Assessment" description={description} />
       <section className="bg-tidal-navy py-12 text-white sm:py-20">
@@ -85,6 +85,6 @@ export default function AssessmentPage() {
         </Container>
       </section>
     </main>
-    <PrototypeFooter />
+    <LegacyFooter />
   </>
 }
