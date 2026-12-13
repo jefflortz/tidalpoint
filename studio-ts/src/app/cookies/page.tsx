@@ -47,9 +47,9 @@ export default function CookiePolicy() {
           <p>
             <Placeholder>
               DRAFT: When you visit, your browser keeps a short note of the first page you saw, the website that sent
-              you to us and, if you came through an ad or a campaign link, which one, until you close the tab. If you send us a form during that
-              visit, the note goes with it so we know how you found us. This is not a cookie, and it is not shared with
-              anyone else.
+              you to us and, if you came through an ad or a campaign link, which one, until you close the tab. This is not a cookie. It stays in your
+              browser unless you send us a form during that visit; then it goes with the form to HubSpot, so we know
+              how you found us.
             </Placeholder>
           </p>
 

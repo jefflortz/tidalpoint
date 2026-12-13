@@ -1,4 +1,8 @@
+import { type Metadata } from 'next'
+
 import { PageOpening, SiteButton, SiteShell } from '@/components/site'
+
+export const metadata: Metadata = { title: 'Page not found' }
 
 export default function NotFound() {
   return (

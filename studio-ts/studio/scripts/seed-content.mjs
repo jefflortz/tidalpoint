@@ -111,7 +111,7 @@ const author = {
   role: 'Founder & Operating Partner',
   shortBio:
     'Jeff is a former PE-backed CEO, senior operating executive and US Navy Surface Warfare Officer. He works alongside owners and leadership teams at pivotal moments in the life of a business.',
-  profileUrl: 'https://tidalpointpartners.com/team/jeff-lortz',
+  profileUrl: 'https://tidalpointpartners.com/about',
   expertise: ['Operating leadership', 'Growth strategy', 'Leadership teams', 'Business transformation'],
 }
 

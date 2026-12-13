@@ -31,7 +31,8 @@ export default function PrivacyPolicy() {
               DRAFT: When you send a form on this website (Talk to us, the value snapshot request or the sign-up for
               new articles by email), your answers are sent to HubSpot, the system we use to keep track of enquiries
               and reply to you. The form also records the page you sent it from, the first page of your visit, the
-              website that sent you to us and, if you arrived through an ad or a campaign link, which one.
+              website that sent you to us, your IP address and, if you arrived through an ad or a campaign link,
+              which one.
             </Placeholder>
           </p>
           <p>
@@ -49,8 +50,8 @@ export default function PrivacyPolicy() {
           </ul>
           <p>
             <Placeholder>
-              DRAFT: If you sign up for new articles by email, we use your email address only to send those emails.
-              You can unsubscribe at any time.
+              DRAFT: If you sign up for new articles by email, we use your email address to send those emails. It is
+              kept in HubSpot with any other enquiry you have sent us. You can unsubscribe at any time.
             </Placeholder>
           </p>
 

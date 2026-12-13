@@ -6,7 +6,6 @@ import Script from 'next/script'
 import { readAttribution } from '@/lib/attribution'
 
 const GA_MEASUREMENT_ID = 'G-D29KDZN4XQ'
-const HUBSPOT_CONTACT_FORM_ID = '412db353-adac-4559-809d-d4b9572d4ca0'
 
 declare global {
   interface Window {
@@ -61,36 +60,11 @@ function useContactIntentTracking() {
       }
     }
 
-    function onHubSpotMessage(event: MessageEvent) {
-      if (typeof window.gtag !== 'function') return
-
-      const data = event.data
-      if (
-        !data ||
-        typeof data !== 'object' ||
-        data.type !== 'hsFormCallback' ||
-        data.eventName !== 'onFormSubmitted' ||
-        data.id !== HUBSPOT_CONTACT_FORM_ID
-      ) {
-        return
-      }
-
-      const parameters = {
-        ...pageContext(),
-        form_id: HUBSPOT_CONTACT_FORM_ID,
-        form_name: 'contact_form',
-        lead_source: 'hubspot_form',
-      }
-      window.gtag('event', 'hubspot_form_submit', parameters)
-      window.gtag('event', 'generate_lead', parameters)
-    }
 
     document.addEventListener('click', onClick)
-    window.addEventListener('message', onHubSpotMessage)
 
     return () => {
       document.removeEventListener('click', onClick)
-      window.removeEventListener('message', onHubSpotMessage)
     }
   }, [])
 }

@@ -8,8 +8,9 @@ export default function manifest(): MetadataRoute.Manifest {
       'Business Value Creation and M&A Advisory for owners of privately held businesses.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#F8F6F2',
-    theme_color: '#17324D',
+    // White and ink from the design system (manifest values can't use Tailwind tokens).
+    background_color: '#FFFFFF',
+    theme_color: '#1F2A2E',
     icons: [
       {
         src: '/icon-192.png',

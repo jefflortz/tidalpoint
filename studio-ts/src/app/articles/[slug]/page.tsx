@@ -81,7 +81,7 @@ function ArticleSchema({ article, topic }: { article: ArticleDocument; topic: st
         '@type': 'Person',
         name: article.author.name,
         ...(article.author.name === 'Jeff Lortz'
-          ? { jobTitle: 'Founder', url: `${siteUrl}/about` }
+          ? { '@id': `${siteUrl}/about#person`, jobTitle: 'Founder', url: `${siteUrl}/about` }
           : {
               jobTitle: article.author.role,
               ...(article.author.profileUrl ? { url: new URL(article.author.profileUrl, siteUrl).href } : {}),
