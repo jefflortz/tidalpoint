@@ -62,6 +62,12 @@ export const regions: Region[] = [
       'Wareham',
     ],
     photo: 'brick mill buildings in Fall River or New Bedford',
+    // Jeff's exception to the nautical rule; the boat's name and number are blurred.
+    image: {
+      src: '/images/locations/south-coast-massachusetts.jpg',
+      alt: 'A red fishing trawler heading into New Bedford harbor, with the city skyline behind it',
+      position: 'center 60%',
+    },
     title: 'Selling a business on the South Coast',
     intro: approved(
       'From Fall River and New Bedford to Dartmouth, Westport and Wareham, the region’s industrial suppliers, field-service firms and trades businesses have buyers who know the area. We help you reach them, and get paid for what your business can become.',
