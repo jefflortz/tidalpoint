@@ -130,7 +130,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         title: 'How much does your business depend on you?',
         lead: 'Your free value snapshot shows it, and what it may be costing you.',
       }
-    : { title: 'Curious what your business is worth?', lead: 'Get your free value snapshot in a few minutes.' }
+    : { title: 'Curious what your business is worth?', lead: 'Get your free snapshot report instantly.' }
 
   return (
     <SiteShell>

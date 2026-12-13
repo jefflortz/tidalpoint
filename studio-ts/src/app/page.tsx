@@ -193,7 +193,7 @@ export default async function Home() {
                 Start with your number, and your levers.
               </h2>
               <p className="text-lg text-on-dark">
-                Answer a few minutes of questions and your snapshot appears right away: a value range, what a buyer would notice and the levers most likely to raise your price. Ask for the detailed report, and we’ll walk you through it on a call.
+                Answer a few minutes of questions and your free snapshot report appears instantly: a value range, what a buyer would notice and the levers most likely to raise your price. Want more? Schedule a detailed review and we’ll go through the numbers with you on a call.
               </p>
               <p className="text-on-dark">Private unless you choose to share it. If your numbers don’t support a range yet, it tells you what’s missing.</p>
               <div className="pt-1">

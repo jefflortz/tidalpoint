@@ -87,6 +87,7 @@ If a page needs something these don't cover, extend a block or add a new one her
 - Logo files are in `studio-ts/public/`. Jeff's headshot appears once, on the About page.
 - Keep existing articles and their addresses.
 - Insights topics are Selling, Valuation, Value creation and Local markets (`src/lib/topics.ts`). An article whose Sanity category has one of those names is filed there; any other category counts as Value creation. A topic tab appears once it has an article.
+- Value snapshot wording (Jeff, December 2026; replaces the mockup's variations): the free snapshot report appears instantly, and a detailed review can be scheduled, where we prepare the Business Value & Options Report and go through it with the owner on a call. Use “instant snapshot report” and “schedule a detailed review” consistently.
 - Region page wording lives in `src/lib/regions.ts`. Wording marked `draft` shows as a placeholder until Jeff approves it.
 
 ## Search ranking safeguards

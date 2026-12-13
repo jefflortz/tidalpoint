@@ -10,7 +10,7 @@ export const sellFaq = {
   worth: {
     question: 'What’s my business worth?',
     answer:
-      'The free Business Value Snapshot gives you a first range right away. Ask for the detailed Business Value & Options Report and we’ll review it with you on a call: reviewed numbers, likely buyer concerns and how different offers would compare at closing.',
+      'The free Business Value Snapshot gives you an instant snapshot report. Schedule a detailed review and we’ll go through the Business Value & Options Report with you on a call: reviewed numbers, likely buyer concerns and how different offers would compare at closing.',
   },
   timeline: {
     question: 'How long does a sale take?',

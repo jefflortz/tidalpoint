@@ -19,7 +19,7 @@ import {
   TwoColumnSplit,
 } from '@/components/site'
 
-const description = 'Answer a few minutes of questions and see a value range, what a buyer would notice and the levers most likely to raise your price. Free, and not a formal appraisal.'
+const description = 'Get an instant snapshot report: a value range, what a buyer would notice and the levers most likely to raise your price. Free. Schedule a detailed review when you want more.'
 export const metadata: Metadata = {
   title: { absolute: 'Free Business Value Snapshot | What Is Your Business Worth?' },
   description,
@@ -32,7 +32,7 @@ const replyTime = <Placeholder>reply time</Placeholder>
 export default function AssessmentPage() {
   // Wording follows the mockup's instant snapshot, which the assessment tool
   // delivers. Until that tool is wired in, the request form on this page stands
-  // in, and its promises (“appears right away”, “Tidal Point sees it only if you
+  // in, and its promises (“appears instantly”, “Tidal Point sees it only if you
   // ask”) are not yet true. Safety net, like Placeholder: a production build
   // fails while the stand-in form is still here.
   if (process.env.VERCEL_ENV === 'production') {
@@ -49,7 +49,7 @@ export default function AssessmentPage() {
         title="What is your business worth today, and what could raise it?"
         lead={
           <>
-            Answer a few minutes of questions and your snapshot appears right away: a value range, what a buyer would notice and the levers most likely to raise your price. Want more? Ask for a detailed report and we’ll review it with you on a call.
+            Answer a few minutes of questions and your free snapshot report appears instantly: a value range, what a buyer would notice and the levers most likely to raise your price. Want more? Schedule a detailed review and we’ll go through the numbers with you on a call.
           </>
         }
         actions={
@@ -66,12 +66,12 @@ export default function AssessmentPage() {
           <SectionHeading
             id="levels-heading"
             title="Two levels of detail"
-            lead="Start with the snapshot on screen. When you want the full picture, ask for the detailed report and we’ll go through it with you."
+            lead="Start with your instant snapshot report. When you want the full picture, schedule a detailed review."
           />
           <CardRow columns={2}>
             <Card
               tone="cedar"
-              eyebrow="Step 1 · Instant, on screen · Free"
+              eyebrow="Step 1 · Instant report · Free"
               title="Business Value Snapshot"
               titleSize="large"
               action={<SiteButton href={start}>Start your snapshot</SiteButton>}
@@ -90,11 +90,11 @@ export default function AssessmentPage() {
             </Card>
             <Card
               tone="ink"
-              eyebrow="Step 2 · On request · Reviewed with you on a call · Free"
+              eyebrow="Step 2 · Scheduled detailed review · Free"
               title="Business Value & Options Report"
               titleSize="large"
             >
-              <p>Ask for it from your snapshot. We prepare a detailed report and walk you through it in a consultation call, by phone, video or at your shop.</p>
+              <p>Schedule it from your snapshot. We prepare a detailed report and go through it with you on a call, by phone, video or at your shop.</p>
               <div className="pt-1 text-white">
                 <Checklist
                   dark
@@ -107,7 +107,7 @@ export default function AssessmentPage() {
                   ]}
                 />
               </div>
-              <p className="text-small">Available after you complete your snapshot.</p>
+              <p className="text-small">Schedule it once you have your snapshot.</p>
             </Card>
           </CardRow>
         </div>
@@ -149,13 +149,13 @@ export default function AssessmentPage() {
           first={
             <>
               <h2 id="privacy-heading" className="font-heading text-h2-sm font-bold">Your information stays yours</h2>
-              <p className="text-body">Your snapshot is private. Tidal Point sees it only if you ask for the detailed report or choose to share it, and you can withdraw that at any time. We won’t call you unless you ask us to.</p>
+              <p className="text-body">Your snapshot is private. Tidal Point sees it only if you schedule a detailed review or choose to share it, and you can withdraw that at any time. We won’t call you unless you ask us to.</p>
             </>
           }
           second={
             <>
               <h2 className="font-heading text-h2-sm font-bold">What happens next is up to you</h2>
-              <p className="text-body">Keep the snapshot for reference, or ask for the detailed Business Value &amp; Options Report. Asking for it shares your snapshot with us so we can prepare the report and review it with you on a call.</p>
+              <p className="text-body">Keep the snapshot for reference, or schedule a detailed review. Scheduling one shares your snapshot with us so we can prepare your Business Value &amp; Options Report and go through it with you on a call.</p>
             </>
           }
         />

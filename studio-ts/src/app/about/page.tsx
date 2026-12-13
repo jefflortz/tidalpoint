@@ -62,11 +62,11 @@ export default function About() {
             steps={[
               {
                 title: 'Value snapshot',
-                description: 'A few minutes of questions. Your value range and top levers appear right away.',
+                description: 'A few minutes of questions. Your snapshot report, with your value range and top levers, appears instantly.',
               },
               {
-                title: 'Options report',
-                description: 'Ask for the detailed report. We prepare it and review it with you on a consultation call.',
+                title: 'Detailed review',
+                description: 'Schedule one when you’re ready. We prepare your Business Value & Options Report and go through it with you on a call.',
               },
               { title: 'Choose a path', description: 'Sell now, build value first, or wait. There is no obligation either way.' },
               {

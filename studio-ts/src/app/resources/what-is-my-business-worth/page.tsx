@@ -127,7 +127,7 @@ export default function WhatIsMyBusinessWorth() {
           <div className="pt-4">
             <SnapshotPrompt
               title="Curious what your business is worth?"
-              lead="Get your free value snapshot in a few minutes."
+              lead="Get your free snapshot report instantly."
               action={snapshotAction}
             />
           </div>
