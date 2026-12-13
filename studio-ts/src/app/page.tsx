@@ -113,7 +113,12 @@ export default async function Home() {
 
       <div className="bg-cedar">
         <SiteContainer className="pb-16 lg:pb-[4.5rem]">
-          <PhotoBlock ratio="wide" placeholder="a working local business, e.g. a service crew outside a shop on a South Shore main street" />
+          <PhotoBlock
+            ratio="wide"
+            src="/images/site/home-hvac-ductwork.jpg"
+            alt="Silver HVAC ductwork running across the ceiling of a commercial building"
+            placeholder="a working local business, e.g. a service crew outside a shop on a South Shore main street"
+          />
         </SiteContainer>
       </div>
 

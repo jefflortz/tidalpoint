@@ -73,7 +73,12 @@ export default async function BuildBusinessValue() {
 
       <div className="bg-cedar">
         <SiteContainer className="pb-16 lg:pb-[4.5rem]">
-          <PhotoBlock ratio="wide" placeholder="an owner working with their team, e.g. a planning session in a South Coast shop office" />
+          <PhotoBlock
+            ratio="wide"
+            src="/images/site/planning-ahead-construction.jpg"
+            alt="Workers on scaffolding as a new building goes up, with a crane against the evening sky"
+            placeholder="an owner working with their team, e.g. a planning session in a South Coast shop office"
+          />
         </SiteContainer>
       </div>
 

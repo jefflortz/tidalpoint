@@ -62,7 +62,12 @@ export default function WhatIsMyBusinessWorth() {
         />
 
         <ArticlePhotoFrame>
-          <PhotoBlock ratio="banner" placeholder="an owner going over the numbers with an advisor" />
+          <PhotoBlock
+            ratio="banner"
+            src="/images/site/valuation-guide-factory.jpg"
+            alt="A large, empty factory hall with light at the far end"
+            placeholder="an owner going over the numbers with an advisor"
+          />
         </ArticlePhotoFrame>
 
         <ArticleColumn className="text-article">
