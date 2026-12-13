@@ -35,10 +35,10 @@ export function CardRow({
 }
 
 const toneClasses: Record<CardTone, string> = {
-  white: 'rounded-[10px] bg-white p-7 text-ink shadow-[inset_0_0_0_1px_var(--color-line)] sm:p-8',
-  cedar: 'rounded-[10px] bg-cedar p-7 text-ink sm:p-8',
-  ink: 'rounded-[10px] bg-ink p-7 text-white sm:p-8',
-  marsh: 'rounded-[10px] bg-salt-marsh p-7 text-white sm:p-8',
+  white: 'rounded-card bg-white p-7 text-ink shadow-[inset_0_0_0_1px_var(--color-line)] sm:p-8',
+  cedar: 'rounded-card bg-cedar p-7 text-ink sm:p-8',
+  ink: 'rounded-card bg-ink p-7 text-white sm:p-8',
+  marsh: 'rounded-card bg-salt-marsh p-7 text-white sm:p-8',
   // A plain column with a dark rule on top (“Why owners choose Tidal Point”).
   rule: 'border-t-2 border-ink pt-5 text-ink',
 }

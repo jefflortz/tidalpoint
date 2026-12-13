@@ -14,6 +14,8 @@ export type Step = {
  * - `list`: compact numbered list (“What happens next”, sale package items).
  * - `vertical`: circles joined by a line running down, with a tag beside each
  *   title (“How an engagement works”).
+ * - `labeled`: columns under one dark rule, each headed “Step 1”, “Step 2”…
+ *   (About: “How an engagement runs”); stacks on phones.
  */
 export function ProcessSteps({
   steps,
@@ -26,7 +28,7 @@ export function ProcessSteps({
   steps: Step[]
   /** Heading level for timeline step titles (h3 under an h2 by default). */
   headingAs?: 'h2' | 'h3' | 'h4'
-  layout?: 'timeline' | 'list' | 'vertical'
+  layout?: 'timeline' | 'list' | 'vertical' | 'labeled'
   /** `padded` shows 01, 02… */
   numbering?: 'plain' | 'padded'
   dark?: boolean
@@ -58,6 +60,27 @@ export function ProcessSteps({
                 </p>
               )}
             </div>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  if (layout === 'labeled') {
+    const cols =
+      steps.length >= 5 ? 'lg:grid-cols-5' : steps.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+    return (
+      <ol className={clsx('grid grid-cols-1 border-t-2 border-ink sm:grid-cols-2', cols, className)}>
+        {steps.map((step, index) => (
+          <li key={index} className="flex flex-col gap-2 pt-6 pb-2 sm:pr-6">
+            <p aria-hidden="true" className="font-heading text-sm font-bold text-salt-marsh">
+              Step {index + 1}
+            </p>
+            <StepHeading className="font-heading text-[1.3125rem] leading-tight font-bold">
+              <span className="sr-only">Step {index + 1}: </span>
+              {step.title}
+            </StepHeading>
+            {step.description && <p className="text-small text-body">{step.description}</p>}
           </li>
         ))}
       </ol>

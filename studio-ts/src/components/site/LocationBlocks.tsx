@@ -80,7 +80,7 @@ export function TownsBox({
   headingLevel?: 'h3' | 'h4'
 }) {
   return (
-    <div className="flex flex-col gap-2.5 rounded-[10px] bg-cedar p-7">
+    <div className="flex flex-col gap-2.5 rounded-card bg-cedar p-7">
       <Heading className="font-heading text-lg font-bold">{title}</Heading>
       <p className="text-body">{towns.join(' · ')}</p>
     </div>
@@ -102,7 +102,7 @@ export function RegionCards({ regions }: { regions: RegionCardData[] }) {
         <li key={region.href}>
           <Link
             href={region.href}
-            className="group flex h-full flex-col overflow-hidden rounded-[10px] bg-white text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-salt-marsh"
+            className="group flex h-full flex-col overflow-hidden rounded-card bg-white text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-salt-marsh"
           >
             <PhotoBlock
               ratio="video"

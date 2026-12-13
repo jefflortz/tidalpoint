@@ -14,6 +14,7 @@ export function CtaBand({
   action = primaryAction,
   secondary = { ...snapshotAction, label: 'Or get your free value snapshot' },
   showPhone = true,
+  phoneLabel,
   id = 'talk',
 }: {
   title: React.ReactNode
@@ -22,6 +23,8 @@ export function CtaBand({
   action?: { label: string; href: string }
   secondary?: { label: string; href: string } | null
   showPhone?: boolean
+  /** Words before the phone number, e.g. “Prefer to talk?” */
+  phoneLabel?: string
   id?: string
 }) {
   const headingId = `${id}-heading`
@@ -48,12 +51,15 @@ export function CtaBand({
             </SiteButton>
           )}
           {showPhone && (
-            <a
+            <p className="text-small text-on-dark">
+              {phoneLabel && <>{phoneLabel} </>}
+              <a
               href={phone.href}
               className="rounded-sm text-small text-on-dark hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-white"
             >
-              {phone.display}
-            </a>
+                {phone.display}
+              </a>
+            </p>
           )}
         </div>
       </SiteContainer>

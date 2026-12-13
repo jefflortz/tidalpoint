@@ -48,3 +48,5 @@ export {
   type RegionCardData,
 } from './LocationBlocks'
 export { ArticleHeader, ArticlePhotoFrame, ArticleColumn, ArticleNote, articleTextLink } from './ArticleLayout'
+export { PersonBadge } from './PersonBadge'
+export { Prose } from './Prose'

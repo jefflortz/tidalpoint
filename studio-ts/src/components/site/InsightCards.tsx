@@ -57,11 +57,11 @@ export function FeaturedArticle({
   return (
     <Link
       href={article.href}
-      className="group flex flex-col gap-8 rounded-[10px] text-ink focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-salt-marsh lg:flex-row lg:items-center lg:gap-10"
+      className="group flex flex-col gap-8 rounded-card text-ink focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-salt-marsh lg:flex-row lg:items-center lg:gap-10"
     >
       <div className="min-w-0 lg:flex-[1_1_32.5rem]">
         {article.image ? (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-photo-slot">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-card bg-photo-slot">
             <Image
               src={article.image}
               alt={article.imageAlt ?? ''}
@@ -128,7 +128,7 @@ export function SnapshotPrompt({
   action: { label: string; href: string }
 }) {
   return (
-    <aside className="flex flex-col gap-5 rounded-[10px] bg-ink p-7 text-white sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-8">
+    <aside className="flex flex-col gap-5 rounded-card bg-ink p-7 text-white sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-8">
       <div className="flex flex-col gap-1.5 sm:flex-[1_1_22rem]">
         <p className="font-heading text-h3 font-bold">{title}</p>
         {lead && <p className="text-on-dark">{lead}</p>}

@@ -41,7 +41,7 @@ export function PhotoBlock({
 }) {
   return (
     <figure className={clsx('flex flex-col gap-3', className)}>
-      <div className={clsx('relative w-full overflow-hidden rounded-[10px]', ratios[ratio])}>
+      <div className={clsx('relative w-full overflow-hidden rounded-card', ratios[ratio])}>
         {src ? (
           <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
         ) : (

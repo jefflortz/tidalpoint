@@ -9,7 +9,7 @@ export function SnapshotSample({ className }: { className?: string }) {
     <figure
       aria-label="Fictional example of a Business Value Snapshot"
       className={clsx(
-        'flex flex-col gap-5 rounded-[10px] bg-white p-6 text-ink shadow-card sm:p-7',
+        'flex flex-col gap-5 rounded-card bg-white p-6 text-ink shadow-card sm:p-7',
         className,
       )}
     >

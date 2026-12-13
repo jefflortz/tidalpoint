@@ -34,6 +34,8 @@ import {
   SnapshotPrompt,
   TopicTabs,
   TownsBox,
+  PersonBadge,
+  Prose,
   phone,
   planningAction,
   primaryAction,
@@ -398,7 +400,7 @@ export default function DesignSystemPage() {
               ]}
             />
           </div>
-          <div className="flex flex-col gap-4 rounded-[10px] bg-ink p-7 text-white">
+          <div className="flex flex-col gap-4 rounded-card bg-ink p-7 text-white">
             <h3 className="border-b-2 border-white/40 pb-3 font-heading text-xl font-bold">
               In the sale package: the value creation plan
             </h3>
@@ -645,7 +647,7 @@ export default function DesignSystemPage() {
             lead="Your free value snapshot shows it, and what it may be costing you."
             action={snapshotAction}
           />
-          <div className="rounded-[10px] bg-cedar p-8">
+          <div className="rounded-card bg-cedar p-8">
             <NewsletterSignup demo />
           </div>
         </div>
@@ -674,8 +676,40 @@ export default function DesignSystemPage() {
               { href: '/locations#cape', name: 'Cape Cod', towns: 'Bourne, Falmouth, Barnstable, Yarmouth, Mashpee', photo: { placeholder: 'a year-round Cape business at work' } },
             ]}
           />
-          <div className="max-w-[26rem] rounded-[10px] bg-white">
+          <div className="max-w-[26rem] rounded-card bg-white">
             <TownsBox headingLevel="h3" towns={['Fall River', 'New Bedford', 'Dartmouth', 'Westport', 'Wareham']} />
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="white" labelledBy="ds-about">
+        <BlockLabel>Labeled steps, person badge and policy text</BlockLabel>
+        <div className="flex flex-col gap-10">
+          <SectionHeading id="ds-about" title="How an engagement runs" size="small" />
+          <ProcessSteps
+            layout="labeled"
+            steps={[
+              { title: 'Value snapshot', description: 'Your value range and top levers.' },
+              { title: 'Options report', description: 'Reviewed with you on a consultation call.' },
+              { title: 'Choose a path', description: 'Sell now, build value first, or wait.' },
+            ]}
+          />
+          <PersonBadge
+            photo={{ src: '/images/people/jeff-lortz.jpg', alt: 'Jeff Lortz' }}
+            name="Led by Jeff Lortz, Founder"
+            detail="Former CEO of two private-equity-backed companies"
+          />
+          <div className="max-w-[55rem]">
+            <Prose>
+              <h3>1. Information We Collect</h3>
+              <p>
+                Policy pages use plain reading text with <a href="/privacy">links</a> and lists:
+              </p>
+              <ul>
+                <li>Respond to your inquiries</li>
+                <li>Comply with legal obligations</li>
+              </ul>
+            </Prose>
           </div>
         </div>
       </Section>

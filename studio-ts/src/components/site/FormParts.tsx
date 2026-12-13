@@ -83,4 +83,4 @@ export function SentMessage({ title, children }: { title: string; children: Reac
 }
 
 export const formCard =
-  'relative flex flex-col gap-[1.125rem] rounded-[10px] bg-white p-6 shadow-card sm:p-9'
+  'relative flex flex-col gap-[1.125rem] rounded-card bg-white p-6 shadow-card sm:p-9'

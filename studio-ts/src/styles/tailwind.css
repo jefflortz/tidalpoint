@@ -1,17 +1,7 @@
 @import 'tailwindcss';
 @import './base.css';
-@import './typography.css' layer(components);
 
 @theme {
-  /* Tidal Point Brand Colors — mapped from brand-style-guide-v1.png */
-  --color-tidal-navy: #17324D; /* Atlantic Navy */
-  --color-tidal-teal: #7A9E9F; /* Sea Glass */
-  --color-tidal-teal-dark: #315E61; /* Accessible Sea Glass text on light surfaces */
-  --color-tidal-sand: #D6CCC0; /* Sandstone */
-  --color-tidal-body: #4F5962; /* Slate */
-  --color-tidal-light: #7B848B; /* Slate-derived, fixed value */
-  --color-tidal-warm-white: #F8F6F2; /* Warm White */
-
   --text-*: initial;
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
@@ -36,12 +26,10 @@
   --text-7xl: 4rem;
   --text-7xl--line-height: 4.5rem;
 
-  --radius-4xl: 2.5rem;
+  --radius-card: 10px; /* Cards, panels and photos */
 
   /* ------------------------------------------------------------------
-     Redesign design system (build brief, Dec 2026).
-     Used by src/components/site/*. The tidal-* tokens above belong to
-     the pre-redesign pages and are removed once those pages are rebuilt.
+     Design system (build brief, Dec 2026). Used by src/components/site/*.
      ------------------------------------------------------------------ */
   --color-ink: #1f2a2e; /* Text, dark sections, footer */
   --color-salt-marsh: #2f4b3c; /* Main buttons, links, dark green sections */
@@ -103,29 +91,6 @@
     var(--font-inter), ui-sans-serif, system-ui, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
     'Noto Color Emoji';
-
-  --font-display:
-    var(--font-cormorant), ui-serif, Georgia, Cambria, 'Times New Roman',
-    serif;
-
-  --font-display--font-variation-settings: normal;
-
-  --font-display-length: 2;
 }
 
-/* Redesigned pages are white edge to edge (the old pages keep navy behind them). */
-html:has([data-site-shell]) {
-  background-color: #ffffff;
-}
 
-@layer utilities {
-  .bg-white .text-tidal-teal,
-  .bg-tidal-warm-white .text-tidal-teal,
-  .bg-tidal-sand .text-tidal-teal {
-    color: var(--color-tidal-teal-dark) !important;
-  }
-
-  .bg-tidal-navy .text-tidal-teal {
-    color: var(--color-tidal-teal) !important;
-  }
-}

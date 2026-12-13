@@ -103,7 +103,7 @@ export default async function SellYourBusiness() {
             </>
           }
           second={
-            <div className="flex flex-col gap-5 rounded-[10px] bg-white p-7 text-ink sm:p-8">
+            <div className="flex flex-col gap-5 rounded-card bg-white p-7 text-ink sm:p-8">
               <h3 className="font-heading text-h3 font-bold">In the sale package: the value creation plan</h3>
               <ProcessSteps
                 layout="list"

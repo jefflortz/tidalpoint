@@ -32,7 +32,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
             <p className="text-lead text-body">
               Selling soon or a few years out, start with a confidential conversation. It’s free, and there’s no obligation.
             </p>
-            <div className="flex flex-col gap-4 rounded-[10px] bg-white p-6 sm:p-7">
+            <div className="flex flex-col gap-4 rounded-card bg-white p-6 sm:p-7">
               <h2 className="font-heading text-h3 font-bold">What happens next</h2>
               <ProcessSteps
                 layout="list"

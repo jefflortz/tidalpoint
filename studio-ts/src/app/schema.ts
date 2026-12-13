@@ -110,10 +110,10 @@ export function getPersonSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    '@id': 'https://tidalpointpartners.com/team/jeff-lortz#person',
+    '@id': 'https://tidalpointpartners.com/about#person',
     name: 'Jeff Lortz',
-    jobTitle: 'Founder & Operating Partner',
-    url: 'https://tidalpointpartners.com/team/jeff-lortz',
+    jobTitle: 'Founder',
+    url: 'https://tidalpointpartners.com/about',
     worksFor: {
       '@id': 'https://tidalpointpartners.com/#organization',
     },

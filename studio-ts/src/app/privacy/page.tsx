@@ -1,8 +1,6 @@
 import { type Metadata } from 'next'
 
-import { Container } from '@/components/Container'
-import { PageIntro } from '@/components/PageIntro'
-import { RootLayout } from '@/components/RootLayout'
+import { PageOpening, Placeholder, Prose, Section, SiteShell } from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -11,116 +9,88 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
+// Wording kept from the existing policy. Additions marked DRAFT need Jeff's
+// approval before launch (they cover the HubSpot forms and the article sign-up).
 export default function PrivacyPolicy() {
   return (
-    <RootLayout>
-      <PageIntro eyebrow="Legal" title="Privacy Policy">
-        <p>
-          Your privacy is important to us. This policy explains how we collect,
-          use, and protect your information.
-        </p>
-      </PageIntro>
-      <Container className="mt-24 mb-24 sm:mt-32 sm:mb-32 lg:mt-40 lg:mb-40">
-        <div className="space-y-8 text-base leading-7 text-tidal-body">
-          <div>
-            <h2 className="text-2xl font-semibold text-tidal-navy mb-4">
-              1. Information We Collect
-            </h2>
-            <p>
-              We collect information you provide directly to us, such as when
-              you contact us through our website or request our services. This
-              may include your name, email address, phone number, and company
-              information.
-            </p>
-            <p className="mt-4">
-              We also automatically collect certain information about your
-              device and how you interact with our website through Google
-              Analytics, including pages visited, time spent, and referring
-              sources.
-            </p>
-          </div>
+    <SiteShell>
+      <PageOpening
+        eyebrow="Legal"
+        title="Privacy Policy"
+        lead="Your privacy is important to us. This policy explains how we collect, use, and protect your information."
+      />
+      <Section width="narrow">
+        <Prose>
+          <h2>1. Information We Collect</h2>
+          <p>
+            We collect information you provide directly to us, such as when you contact us through our website or
+            request our services. This may include your name, email address, phone number, and company information.
+          </p>
+          <p>
+            <Placeholder>
+              DRAFT: When you send a form on this website (Talk to us, the value snapshot request or the sign-up for
+              new articles by email), your answers are sent to HubSpot, the system we use to keep track of enquiries
+              and reply to you. The form also records the page you sent it from, the first page of your visit, the
+              website that sent you to us and, if you arrived through an ad or a campaign link, which one.
+            </Placeholder>
+          </p>
+          <p>
+            We also automatically collect certain information about your device and how you interact with our
+            website through Google Analytics, including pages visited, time spent, and referring sources.
+          </p>
 
-          <div>
-            <h2 className="text-2xl font-semibold text-tidal-navy mb-4">
-              2. How We Use Your Information
-            </h2>
-            <p>We use the information we collect to:</p>
-            <ul className="list-disc list-inside mt-4 space-y-2">
-              <li>Respond to your inquiries and provide requested services</li>
-              <li>
-                Improve our website and services through analytics and user
-                feedback
-              </li>
-              <li>Send you communications about our services</li>
-              <li>Comply with legal obligations</li>
-            </ul>
-          </div>
+          <h2>2. How We Use Your Information</h2>
+          <p>We use the information we collect to:</p>
+          <ul>
+            <li>Respond to your inquiries and provide requested services</li>
+            <li>Improve our website and services through analytics and user feedback</li>
+            <li>Send you communications about our services</li>
+            <li>Comply with legal obligations</li>
+          </ul>
+          <p>
+            <Placeholder>
+              DRAFT: If you sign up for new articles by email, we use your email address only to send those emails.
+              You can unsubscribe at any time.
+            </Placeholder>
+          </p>
 
-          <div>
-            <h2 className="text-2xl font-semibold text-tidal-navy mb-4">
-              3. Data Sharing
-            </h2>
-            <p>
-              We do not sell, trade, or rent your personal information to third
-              parties. We may share information with service providers who assist
-              us in operating our website and conducting our business, such as
-              our hosting provider and analytics service.
-            </p>
-          </div>
+          <h2>3. Data Sharing</h2>
+          <p>
+            We do not sell, trade, or rent your personal information to third parties. We may share information with
+            service providers who assist us in operating our website and conducting our business, such as our hosting
+            provider and analytics service.{' '}
+            <Placeholder>DRAFT: These include HubSpot, which stores the details you send through our forms.</Placeholder>
+          </p>
 
-          <div>
-            <h2 className="text-2xl font-semibold text-tidal-navy mb-4">
-              4. Data Security
-            </h2>
-            <p>
-              We implement appropriate technical and organizational measures to
-              protect your information against unauthorized access, alteration,
-              disclosure, or destruction. However, no method of transmission over
-              the internet is completely secure.
-            </p>
-          </div>
+          <h2>4. Data Security</h2>
+          <p>
+            We implement appropriate technical and organizational measures to protect your information against
+            unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the
+            internet is completely secure.
+          </p>
 
-          <div>
-            <h2 className="text-2xl font-semibold text-tidal-navy mb-4">
-              5. Your Rights
-            </h2>
-            <p>
-              You have the right to access, update, or delete your personal
-              information at any time by contacting us. You can also opt out of
-              analytics tracking through your browser settings.
-            </p>
-          </div>
+          <h2>5. Your Rights</h2>
+          <p>
+            You have the right to access, update, or delete your personal information at any time by contacting us.
+            You can also opt out of analytics tracking through your browser settings.
+          </p>
 
-          <div>
-            <h2 className="text-2xl font-semibold text-tidal-navy mb-4">
-              6. Changes to This Policy
-            </h2>
-            <p>
-              We may update this privacy policy from time to time to reflect
-              changes in our practices or for other operational, legal, or
-              regulatory reasons. We will notify you of any material changes by
-              updating the date at the bottom of this page.
-            </p>
-          </div>
+          <h2>6. Changes to This Policy</h2>
+          <p>
+            We may update this privacy policy from time to time to reflect changes in our practices or for other
+            operational, legal, or regulatory reasons. We will notify you of any material changes by updating the date
+            at the bottom of this page.
+          </p>
 
-          <div>
-            <h2 className="text-2xl font-semibold text-tidal-navy mb-4">
-              7. Contact Us
-            </h2>
-            <p>
-              If you have questions about this privacy policy or our privacy
-              practices, please contact us at{' '}
-              <a href="mailto:info@tidalpointpartners.com" className="text-tidal-navy font-semibold">
-                info@tidalpointpartners.com
-              </a>
-            </p>
-          </div>
+          <h2>7. Contact Us</h2>
+          <p>
+            If you have questions about this privacy policy or our privacy practices, please contact us at{' '}
+            <a href="mailto:info@tidalpointpartners.com">info@tidalpointpartners.com</a>
+          </p>
 
-          <div className="text-sm text-tidal-light border-t border-tidal-navy/10 pt-4 mt-8">
-            Last updated: June 2026
-          </div>
-        </div>
-      </Container>
-    </RootLayout>
+          <p className="border-t border-line pt-5 text-small text-muted">Last updated: June 2026</p>
+        </Prose>
+      </Section>
+    </SiteShell>
   )
 }

@@ -48,7 +48,7 @@ function ChoiceGroup({
 
 function StepCard({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-4 rounded-[10px] bg-white p-6">
+    <div className="flex flex-col gap-4 rounded-card bg-white p-6">
       <p className="font-heading text-small font-bold text-cranberry">{label}</p>
       {children}
     </div>
@@ -81,7 +81,7 @@ export function SnapshotRequestForm({
 
   if (state.status === 'sent') {
     return (
-      <div className={clsx('rounded-[10px] bg-cedar p-6 sm:p-9', className)}>
+      <div className={clsx('rounded-card bg-cedar p-6 sm:p-9', className)}>
         <SentMessage title="Thank you. Your snapshot request is with Jeff.">
           <p>He’ll send your value range and your biggest levers within {replyTime}. If something is missing, he’ll ask.</p>
         </SentMessage>
@@ -106,7 +106,7 @@ export function SnapshotRequestForm({
           phone: value(data, 'phone'),
         })
       }}
-      className={clsx('relative flex flex-col gap-6 rounded-[10px] bg-cedar p-5 sm:p-8', className)}
+      className={clsx('relative flex flex-col gap-6 rounded-card bg-cedar p-5 sm:p-8', className)}
     >
       <Honeypot />
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -150,7 +150,7 @@ export function SnapshotRequestForm({
         </StepCard>
       </div>
 
-      <fieldset className="flex flex-col gap-4 rounded-[10px] bg-white p-6">
+      <fieldset className="flex flex-col gap-4 rounded-card bg-white p-6">
         <legend className="float-left mb-4 w-full font-semibold text-ink">
           Where should Jeff send your snapshot?
         </legend>

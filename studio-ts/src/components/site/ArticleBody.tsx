@@ -60,7 +60,7 @@ const components: PortableTextComponents = {
   types: {
     figure: ({ value }) => (
       <figure className="my-2 flex flex-col gap-3">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-photo-slot">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-card bg-photo-slot">
           <Image
             src={imageUrl(value, 1400, 875)}
             alt={value.alt ?? ''}
@@ -83,7 +83,7 @@ const components: PortableTextComponents = {
     diagnostic: ({ value }) => {
       const questions: string[] = Array.isArray(value.questions) ? value.questions.filter(Boolean) : []
       return (
-        <aside className="my-2 flex flex-col gap-3 rounded-[10px] bg-cedar px-6 py-7 sm:px-8">
+        <aside className="my-2 flex flex-col gap-3 rounded-card bg-cedar px-6 py-7 sm:px-8">
           <p className="font-heading text-xl font-bold text-ink">{value.title || 'Questions to consider'}</p>
           {questions.length > 0 && (
             <ol className="flex list-decimal flex-col gap-2 pl-6 text-copy text-body marker:font-semibold marker:text-cranberry">

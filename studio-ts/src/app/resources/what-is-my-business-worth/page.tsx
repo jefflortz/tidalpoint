@@ -89,7 +89,7 @@ export default function WhatIsMyBusinessWorth() {
           </p>
 
           <div className="grid gap-5 pt-2 sm:grid-cols-2">
-            <section aria-labelledby="ready-heading" className="flex flex-col gap-2 rounded-[10px] bg-cedar p-6">
+            <section aria-labelledby="ready-heading" className="flex flex-col gap-2 rounded-card bg-cedar p-6">
               <p className="text-small font-semibold text-cranberry">Ready to sell</p>
               <h3 id="ready-heading" className="font-heading text-h3 font-bold">
                 Discuss business value in the context of a confidential sale.
@@ -104,7 +104,7 @@ export default function WhatIsMyBusinessWorth() {
                 </SiteButton>
               </p>
             </section>
-            <section aria-labelledby="ahead-heading" className="flex flex-col gap-2 rounded-[10px] bg-cedar p-6">
+            <section aria-labelledby="ahead-heading" className="flex flex-col gap-2 rounded-card bg-cedar p-6">
               <p className="text-small font-semibold text-cranberry">Planning ahead</p>
               <h3 id="ahead-heading" className="font-heading text-h3 font-bold">
                 Identify the changes that could make your business stronger.

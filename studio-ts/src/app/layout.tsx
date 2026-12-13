@@ -1,20 +1,13 @@
 import { type Metadata } from 'next'
 import {draftMode} from 'next/headers'
 import {VisualEditing} from 'next-sanity/visual-editing'
-import { Cormorant_Garamond, Inter, Libre_Franklin } from 'next/font/google'
+import { Inter, Libre_Franklin } from 'next/font/google'
 import clsx from 'clsx'
 
 import '@/styles/tailwind.css'
 import { Analytics } from './Analytics'
 import {DraftModeBanner} from '@/components/DraftModeBanner'
 import { getOrganizationSchema } from './schema'
-
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-cormorant',
-  display: 'swap',
-})
 
 const inter = Inter({
   subsets: ['latin'],
@@ -101,10 +94,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <html
       lang="en"
       className={clsx(
-        cormorantGaramond.variable,
         inter.variable,
         libreFranklin.variable,
-        'h-full bg-tidal-navy text-base antialiased',
+        'h-full bg-white text-base antialiased',
       )}
     >
       <head>

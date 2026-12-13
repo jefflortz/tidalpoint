@@ -1,16 +1,172 @@
 import { type Metadata } from 'next'
-import Link from 'next/link'
-import { Container } from '@/components/Container'
-import { PageSchema } from '@/components/PageSchema'
-import { RootLayout } from '@/components/RootLayout'
 
-const description = 'Experienced business operators helping owners build value, prepare for a future sale and navigate confidential business transactions.'
-export const metadata: Metadata = { title: 'About Our Operator-Led Approach', description, alternates: { canonical: '/about' } }
+import { PageSchema } from '@/components/PageSchema'
+import {
+  Card,
+  CardRow,
+  CtaBand,
+  PageOpening,
+  PersonBadge,
+  Placeholder,
+  ProcessSteps,
+  QuoteBox,
+  Section,
+  SectionHeading,
+  SiteButton,
+  SiteShell,
+  snapshotAction,
+} from '@/components/site'
+import { getPersonSchema } from '../schema'
+
+const description =
+  'Tidal Point Partners is a business brokerage in Plymouth, MA, led by Jeff Lortz. We sell trades, service, distribution and light manufacturing businesses across Southeastern New England, and help owners build value first.'
+
+export const metadata: Metadata = {
+  title: 'About Tidal Point Partners and Jeff Lortz',
+  description,
+  alternates: { canonical: '/about' },
+  openGraph: {
+    title: 'About Tidal Point Partners | Business Brokerage in Southern New England',
+    description,
+    url: '/about',
+    type: 'profile',
+  },
+}
 
 export default function About() {
-  return <RootLayout><PageSchema path="/about" name="About Tidal Point Partners" description={description} />
-    <section className="bg-tidal-navy py-16 text-white sm:py-24"><Container><p className="text-sm font-semibold uppercase tracking-[.18em] text-tidal-teal">About Tidal Point Partners</p><h1 className="mt-6 max-w-5xl font-display text-5xl leading-[1] sm:text-7xl">Experienced operators who understand what makes companies valuable.</h1><p className="mt-7 max-w-3xl text-xl leading-9 text-white/75">We bring hands-on experience running, growing and changing businesses to the work of value creation and business sale advisory.</p></Container></section>
-    <section className="py-16 sm:py-24"><Container><div className="grid gap-12 lg:grid-cols-12"><div className="lg:col-span-5"><h2 className="font-display text-5xl leading-tight">Advice shaped inside the operator&apos;s seat.</h2></div><div className="space-y-6 text-lg leading-8 text-tidal-body lg:col-span-6 lg:col-start-7"><p>Owners deserve advice that connects financial value to the way a company actually operates. We look at earnings quality, customers, people, systems, owner dependence, risk and growth as parts of one business.</p><p>That perspective informs both journeys: making a company stronger before a future sale and representing it thoughtfully when the owner is ready to pursue a transaction.</p><Link href="/team/jeff-lortz" className="inline-flex font-semibold text-tidal-navy underline underline-offset-4">Meet Jeff Lortz</Link></div></div></Container></section>
-    <section className="bg-tidal-sand py-16 sm:py-24"><Container><div className="grid gap-6 md:grid-cols-3">{[['Clear','Explain the financial and operating issues in language an owner can use.'],['Practical','Translate priorities into decisions, owners, measures and a working cadence.'],['Accountable','Stay involved through implementation, outreach, negotiation or diligence as the engagement requires.']].map(([title,body])=><article key={title} className="bg-tidal-warm-white p-8"><h2 className="font-display text-3xl">{title}</h2><p className="mt-4 leading-7 text-tidal-body">{body}</p></article>)}</div></Container></section>
-  </RootLayout>
+  return (
+    <SiteShell>
+      <PageSchema
+        path="/about"
+        name="About Tidal Point Partners"
+        description={description}
+        type="ProfilePage"
+        mainEntityId="https://tidalpointpartners.com/about#person"
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getPersonSchema()) }} />
+
+      <PageOpening
+        eyebrow="About Tidal Point Partners"
+        title="A business brokerage built to get owners the highest price their business can support."
+        lead="We work with owners of trades, service, distribution and light manufacturing businesses across Southeastern New England, most with $1–5M in revenue. Some are ready to sell now. Others are three to five years out and want to build value first. We sell businesses, and we help owners make them worth more before they do."
+      />
+
+      <Section labelledBy="engagement-heading">
+        <div className="flex flex-col gap-10">
+          <SectionHeading id="engagement-heading" title="How an engagement runs" />
+          <ProcessSteps
+            layout="labeled"
+            steps={[
+              {
+                title: 'Value snapshot',
+                description: 'A few minutes of questions. Your value range and top levers appear right away.',
+              },
+              {
+                title: 'Options report',
+                description: 'Ask for the detailed report. We prepare it and review it with you on a consultation call.',
+              },
+              { title: 'Choose a path', description: 'Sell now, build value first, or wait. There is no obligation either way.' },
+              {
+                title: 'Do the work',
+                description: 'A sale process led by Jeff, or a multi-year plan with a value creation advisor.',
+              },
+              { title: 'Sell well', description: 'When you are ready, the same firm takes the business to market.' },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section tone="cedar" labelledBy="practices-heading">
+        <div className="flex flex-col gap-10">
+          <SectionHeading id="practices-heading" title="Two practices, one firm" />
+          <CardRow columns={2}>
+            <Card
+              tone="white"
+              eyebrow="Selling in the next year or two"
+              title="Business brokerage"
+              titleSize="large"
+              action={
+                <SiteButton href="/sell-your-business" variant="text">
+                  How we raise your sale price <span aria-hidden="true">→</span>
+                </SiteButton>
+              }
+            >
+              <div className="text-ink">
+                <PersonBadge
+                  photo={{ src: '/images/people/jeff-lortz.jpg', alt: 'Jeff Lortz' }}
+                  name="Led by Jeff Lortz, Founder"
+                  detail="Former CEO of two private-equity-backed companies"
+                />
+              </div>
+              <p>
+                Jeff leads every sale personally, from preparing the business through closing. Before Tidal Point he
+                ran companies whose value was judged by investors, held senior roles through acquisitions and an IPO,
+                and served as a nuclear-trained US Navy officer.
+              </p>
+            </Card>
+            <Card
+              tone="ink"
+              eyebrow="Selling in three to five years"
+              title="Value creation"
+              titleSize="large"
+              action={
+                <SiteButton href="/build-business-value" variant="text-light">
+                  How planning ahead works <span aria-hidden="true">→</span>
+                </SiteButton>
+              }
+            >
+              <div className="text-white">
+                <PersonBadge
+                  dark
+                  name="A team of value creation advisors"
+                  detail={
+                    <>
+                      <Placeholder>Number</Placeholder> advisors, each a former owner or senior operator
+                    </>
+                  }
+                />
+              </div>
+              <p>
+                Your advisor builds a three-year plan with you, meets with your leadership team regularly and holds
+                the work to measurable goals. We re-value the business each year, so progress shows up in the number
+                that matters.
+              </p>
+            </Card>
+          </CardRow>
+        </div>
+      </Section>
+
+      <Section labelledBy="standards-heading">
+        <div className="flex flex-col gap-10">
+          <SectionHeading id="standards-heading" title="What we hold ourselves to" />
+          <CardRow columns={3} gap="wide">
+            <Card tone="rule" title="Show the reasoning">
+              <p>
+                Every value range comes with the earnings and assumptions behind it. If we can’t support a number, we
+                say what’s missing.
+              </p>
+            </Card>
+            <Card tone="rule" title="Your timing, your decision">
+              <p>We recommend a path. You choose it. A valuation never commits you to selling or hiring us.</p>
+            </Card>
+            <Card tone="rule" title="Confidential by default">
+              <p>What you tell us stays with us. Nothing goes to a buyer or partner without your written OK.</p>
+            </Card>
+          </CardRow>
+          <QuoteBox
+            quote={<Placeholder>A short quote from a client or referral partner.</Placeholder>}
+            attribution={<Placeholder>Name, Title, Company, Town</Placeholder>}
+          />
+        </div>
+      </Section>
+
+      <CtaBand
+        title="Start with the numbers."
+        lead="A few minutes of questions. A value range and your top priorities. No obligation."
+        action={snapshotAction}
+        secondary={null}
+        phoneLabel="Prefer to talk?"
+      />
+    </SiteShell>
+  )
 }

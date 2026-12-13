@@ -27,9 +27,8 @@ The mockups are the reference for layout and wording; the design rules below are
 The code lives in `studio-ts/`.
 
 - Keep: Next.js (no upgrade during the redesign), Vercel hosting and existing domain redirects, Sanity content (restyle, don't re-enter), Tailwind, HubSpot forms and analytics, and the search settings (`robots.ts`, `sitemap.ts`, `schema.ts`, `llms.txt`).
-- Replace: the Studio template components and animations (FadeIn, GridPattern, StylizedImage, Offices, OperatingModelRing and similar) with the new building blocks in `src/components/site/`.
-- Old pages still render through `src/components/legacy/` until each is rebuilt. Don't add new work there.
-- The `/prototype` pages are gone; their addresses redirect permanently (301) to `/`.
+- Replaced: the Studio template components, animations, old pages and the unused MDX setup are gone (phase 4). Every page is built from the blocks in `src/components/site/`.
+- Retired addresses redirect permanently (301) in `next.config.mjs`: `/prototype` to `/`, `/services` (and its three old subpages) to `/sell-your-business`, `/clients` to `/`, `/team/jeff-lortz` to `/about`.
 
 ## Design system
 
@@ -53,13 +52,13 @@ Defined once as Tailwind settings in `studio-ts/src/styles/tailwind.css`. Use th
 
 Supporting colors from the mockups: `chart-base` (#A8B5A9, the first bar of the value chart), `photo-slot` (#DCD8D0, photo placeholders), `placeholder` (#F6E1DC, behind bracketed placeholder text), and `lane-sage` (#CBD3C9) and `lane-blush` (#F0DCD6) for the home page timeline lanes.
 
-The old `tidal-*` colors and the Cormorant display font belong to the pre-redesign pages only. Remove them once the last old page is rebuilt.
+Corners use `rounded-card` (10px). The old `tidal-*` colors and the Cormorant font were removed in phase 4; don't bring them back.
 
 ### Building blocks
 
 Build pages from the shared blocks in `studio-ts/src/components/site/` (exported from `index.ts`). Preview them all at `/design-system` (hidden from search, not available on production).
 
-Header, footer, page opening (with optional side card), section heading (with optional lead line), two-column split, card row, comparison table, numbered process steps, value chart, FAQ list, insights strip, photo block, closing call-to-action band, contact form, value snapshot request form, sample snapshot card (fictional example), timeline lanes, price list ("How you pay"), client quote box, placeholder marker, article layout (header, reading column, notes) and article body, insights topic tabs, featured article and article cards, in-article snapshot prompt, newsletter sign-up, location page opening, towns box, and region cards.
+Header, footer, page opening (with optional side card), section heading (with optional lead line), two-column split, card row, comparison table, numbered process steps, value chart, FAQ list, insights strip, photo block, closing call-to-action band, contact form, value snapshot request form, sample snapshot card (fictional example), timeline lanes, price list ("How you pay"), client quote box, placeholder marker, article layout (header, reading column, notes) and article body, insights topic tabs, featured article and article cards, in-article snapshot prompt, newsletter sign-up, location page opening, towns box, region cards, labeled steps ("Step 1, Step 2…"), person badge, and policy text (`Prose`).
 
 If a page needs something these don't cover, extend a block or add a new one here rather than styling one-off markup on the page.
 
