@@ -116,7 +116,7 @@ export default async function Articles({
 
       <CtaBand
         title="Curious what your business is worth?"
-        lead="A few short questions. Free and confidential."
+        lead="Get your free value snapshot in a few minutes."
         action={snapshotAction}
         secondary={{ ...primaryAction, label: 'Or talk to us about selling' }}
       />

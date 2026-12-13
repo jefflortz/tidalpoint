@@ -190,7 +190,7 @@ export default async function SellYourBusiness() {
                 question: sellFaq.worth.question,
                 answer: (
                   <p>
-                    The free Business Value Snapshot gives you a first range, sent to you personally within <Placeholder>reply time</Placeholder>. Ask for the detailed Business Value &amp; Options Report and we’ll review it with you on a call: reviewed numbers, likely buyer concerns and how different offers would compare at closing.
+                    The free Business Value Snapshot gives you a first range right away. Ask for the detailed Business Value &amp; Options Report and we’ll review it with you on a call: reviewed numbers, likely buyer concerns and how different offers would compare at closing.
                   </p>
                 ),
               },

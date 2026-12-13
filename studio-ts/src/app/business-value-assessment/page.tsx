@@ -27,8 +27,9 @@ export const metadata: Metadata = {
 const replyTime = <Placeholder>reply time</Placeholder>
 
 export default function AssessmentPage() {
-  // Snapshots are requests Jeff answers personally, so “Start your snapshot”
-  // always goes to the request form on this page.
+  // Wording follows the mockup's instant snapshot. Until the assessment tool
+  // is wired in (required before launch), “Start your snapshot” goes to the
+  // request form on this page.
   const start = '#start'
 
   return (
@@ -40,13 +41,13 @@ export default function AssessmentPage() {
         title="What is your business worth today, and what could raise it?"
         lead={
           <>
-            Answer a few short questions and Jeff will send you a value range, what a buyer would notice and the levers most likely to raise your price, personally, within {replyTime}. Want more? Ask for a detailed report and we’ll review it with you on a call.
+            Answer a few minutes of questions and your snapshot appears right away: a value range, what a buyer would notice and the levers most likely to raise your price. Want more? Ask for a detailed report and we’ll review it with you on a call.
           </>
         }
         actions={
           <div className="flex flex-col gap-3">
             <SiteButton href={start} className="self-start">Start your snapshot</SiteButton>
-            <p className="text-small text-muted">Free and confidential. Not a formal appraisal.</p>
+            <p className="text-small text-muted">Free. Private unless you choose to share it. Not a formal appraisal.</p>
           </div>
         }
         aside={<SnapshotSample />}
@@ -57,17 +58,17 @@ export default function AssessmentPage() {
           <SectionHeading
             id="levels-heading"
             title="Two levels of detail"
-            lead="Start with the snapshot. When you want the full picture, ask for the detailed report and we’ll go through it with you."
+            lead="Start with the snapshot on screen. When you want the full picture, ask for the detailed report and we’ll go through it with you."
           />
           <CardRow columns={2}>
             <Card
               tone="cedar"
-              eyebrow="Step 1 · Sent to you by Jeff · Free"
+              eyebrow="Step 1 · Instant, on screen · Free"
               title="Business Value Snapshot"
               titleSize="large"
               action={<SiteButton href={start}>Start your snapshot</SiteButton>}
             >
-              <p>Jeff prepares it from your answers and sends it to you by email. No call needed.</p>
+              <p>Delivered the moment you finish the questions. No call, no waiting.</p>
               <div className="pt-1 text-ink">
                 <Checklist
                   items={[
@@ -85,7 +86,7 @@ export default function AssessmentPage() {
               title="Business Value & Options Report"
               titleSize="large"
             >
-              <p>Ask for it when you get your snapshot. We prepare a detailed report and walk you through it in a consultation call, by phone, video or at your shop.</p>
+              <p>Ask for it from your snapshot. We prepare a detailed report and walk you through it in a consultation call, by phone, video or at your shop.</p>
               <div className="pt-1 text-white">
                 <Checklist
                   dark
@@ -98,7 +99,7 @@ export default function AssessmentPage() {
                   ]}
                 />
               </div>
-              <p className="text-small">Available after you receive your snapshot.</p>
+              <p className="text-small">Available after you complete your snapshot.</p>
             </Card>
           </CardRow>
         </div>
@@ -140,13 +141,13 @@ export default function AssessmentPage() {
           first={
             <>
               <h2 id="privacy-heading" className="font-heading text-h2-sm font-bold">Your information stays yours</h2>
-              <p className="text-body">Your answers are confidential. Only Tidal Point sees them, and we use them to prepare your snapshot. We won’t call you unless you ask us to.</p>
+              <p className="text-body">Your snapshot is private. Tidal Point sees it only if you ask for the detailed report or choose to share it, and you can withdraw that at any time. We won’t call you unless you ask us to.</p>
             </>
           }
           second={
             <>
               <h2 className="font-heading text-h2-sm font-bold">What happens next is up to you</h2>
-              <p className="text-body">Keep the snapshot for reference, or ask for the detailed Business Value &amp; Options Report, and we’ll prepare it and review it with you on a call.</p>
+              <p className="text-body">Keep the snapshot for reference, or ask for the detailed Business Value &amp; Options Report. Asking for it shares your snapshot with us so we can prepare the report and review it with you on a call.</p>
             </>
           }
         />
@@ -154,7 +155,7 @@ export default function AssessmentPage() {
 
       <CtaBand
         title="Ready to see your number?"
-        lead="A few short questions. Free and confidential."
+        lead="A few minutes of questions. Free and private."
         action={{ label: 'Start your snapshot', href: start }}
         secondary={{ label: 'Prefer to talk? Contact us', href: '/contact' }}
         showPhone={false}

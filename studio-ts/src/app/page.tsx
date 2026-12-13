@@ -104,7 +104,7 @@ export default async function Home() {
             <SiteButton href={snapshotAction.href} variant="text" className="font-semibold">
               Get your free Business Value Snapshot
             </SiteButton>{' '}
-            and see your range and your biggest levers.
+            and see your range and your biggest levers in a few minutes.
           </p>
         </SiteContainer>
       </section>
@@ -191,9 +191,9 @@ export default async function Home() {
                 Start with your number, and your levers.
               </h2>
               <p className="text-lg text-on-dark">
-                Answer a few short questions and Jeff will send you a value range, what a buyer would notice and the levers most likely to raise your price, personally, within <Placeholder>reply time</Placeholder>. Ask for the detailed report, and we’ll walk you through it on a call.
+                Answer a few minutes of questions and your snapshot appears right away: a value range, what a buyer would notice and the levers most likely to raise your price. Ask for the detailed report, and we’ll walk you through it on a call.
               </p>
-              <p className="text-on-dark">Confidential. If your numbers don’t support a range yet, we’ll tell you what’s missing.</p>
+              <p className="text-on-dark">Private unless you choose to share it. If your numbers don’t support a range yet, it tells you what’s missing.</p>
               <div className="pt-1">
                 <SiteButton href={snapshotAction.href} variant="light">{snapshotAction.label}</SiteButton>
               </div>
