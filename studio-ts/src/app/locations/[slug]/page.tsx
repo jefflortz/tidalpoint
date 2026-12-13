@@ -104,7 +104,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
         trail={<LocationTrail region={region.name} />}
         title={region.title}
         lead={<p><Copy value={region.intro} /></p>}
-        photo={{ placeholder: region.photo }}
+        photo={{ placeholder: region.photo, ...region.image }}
         actions={
           <>
             <SiteButton href={primaryAction.href} variant="light">

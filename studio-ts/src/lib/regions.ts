@@ -13,7 +13,10 @@ export type Region = {
   /** Towns on the region page. Leave out to use the list in Sanity. */
   towns?: string[]
   townsTitle?: string
+  /** What the photo should show (mockup note), shown until a photo is supplied. */
   photo: string
+  /** The licensed photo, once supplied. */
+  image?: { src: string; alt: string }
   title: string
   intro: RegionText
   buyersTitle: string
@@ -80,6 +83,10 @@ export const regions: Region[] = [
     name: 'Plymouth & the South Shore',
     hubTowns: 'Plymouth, Kingston, Duxbury, Marshfield, Hingham',
     photo: 'a main street on the South Shore',
+    image: {
+      src: '/images/locations/plymouth-south-shore.jpg',
+      alt: 'Historic clapboard houses with black shutters, flower boxes and flags along a street in Plymouth',
+    },
     title: 'Selling a business in Plymouth and on the South Shore',
     intro: draft(
       'From Plymouth and Kingston to Duxbury, Marshfield and Hingham, the South Shore’s trades and service businesses have buyers who know the area. We help you reach them, and get paid for what your business can become.',

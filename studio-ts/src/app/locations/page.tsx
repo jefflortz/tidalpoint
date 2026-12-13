@@ -41,7 +41,7 @@ export default async function LocationsPage() {
       href: `/locations/${region.slug}`,
       name: region.name,
       towns: region.hubTowns,
-      photo: { placeholder: region.photo },
+      photo: { placeholder: region.photo, ...region.image },
     }))
 
   return (
