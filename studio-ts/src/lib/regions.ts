@@ -141,6 +141,11 @@ export const regions: Region[] = [
     hubTowns: 'Rhode Island, Bristol County and beyond',
     townsTitle: 'Areas we serve',
     photo: 'a light manufacturing floor in the region',
+    image: {
+      src: '/images/locations/southeastern-new-england.jpg',
+      alt: 'A restored brick commercial building with arched entrances on a street corner in downtown Providence',
+      position: 'center 40%',
+    },
     title: 'Selling a business in Southeastern New England',
     intro: draft(
       'We’re based in Plymouth and work with owners across Southeastern Massachusetts, Bristol County and Rhode Island. Wherever your business is in the region, we help you reach the buyers who know it, and get paid for what your business can become.',
