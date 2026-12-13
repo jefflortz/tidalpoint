@@ -53,7 +53,7 @@ export function getOrganizationSchema() {
         sameAs: [
           'https://www.linkedin.com/company/tidal-point-partners',
           'https://x.com/tidalpointpart',
-          'https://www.facebook.com/people/Tidal-Point-Partners',
+          'https://www.facebook.com/tidalpointpartners',
           'https://www.instagram.com/tidalpointpartners/',
         ],
       },
