@@ -13,9 +13,9 @@ import {
   snapshotAction,
 } from '@/components/site'
 
-const description = 'Start a confidential conversation about selling your business, building business value or understanding what your business may be worth.'
+const description = 'Selling soon or a few years out, start with a confidential conversation with Tidal Point Partners in Plymouth, MA. It’s free, and there’s no obligation.'
 
-export const metadata: Metadata = { title: 'Start a Confidential Conversation', description, alternates: { canonical: '/contact' } }
+export const metadata: Metadata = { title: 'Talk to Us About Selling Your Business', description, alternates: { canonical: '/contact' } }
 
 export default async function Contact({ searchParams }: { searchParams: Promise<{ journey?: string }> }) {
   // “Talk to us about planning ahead” links here with ?journey=build.

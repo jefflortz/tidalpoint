@@ -91,4 +91,8 @@ If a page needs something these don't cover, extend a block or add a new one her
 
 ## Search ranking safeguards
 
-Every address Google already knows keeps its address or redirects permanently (301) to the closest new page, never a chain or an error. Keep `robots.ts` blocking previews and allowing the live site. Phone number (774) 203-4525 and the Plymouth address must match the Google Business Profile exactly. The full checklist is in the brief.
+Every address Google already knows keeps its address or redirects permanently (301) to the closest new page, never a chain or an error. Keep `robots.ts` blocking previews and allowing the live site. Phone number (774) 203-4525 and the address must match the Google Business Profile exactly: it is a service-area profile, so the address is Plymouth, MA with no street. The full checklist is in the brief.
+
+- Every page has its own title and description about selling a business in Southern New England. Shared wording (`siteDescription`, `homeDescription`) and the search data live in `src/app/schema.ts`; region titles live in `src/lib/regions.ts`.
+- Pages with questions publish FAQ markup through `getFaqSchema` (`src/lib/faq-schema.ts`). Answers that are still placeholders stay out of the markup.
+- The sitemap lists only live, indexable pages; redirected and hidden (noindex) pages stay out. `llms.txt` follows the same page list.

@@ -4,7 +4,8 @@ import { getArticles, getIndexableLocationPages } from '@/sanity/content'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://tidalpointpartners.com'
-  const releaseOneLastModified = new Date('2026-11-23T00:00:00.000Z')
+  // Date of the redesign; update when a page's content changes.
+  const releaseOneLastModified = new Date('2026-12-13T00:00:00.000Z')
   const [articles, locations] = await Promise.all([
     getArticles(),
     getIndexableLocationPages(),
@@ -19,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/business-value-assessment`,
-      lastModified: new Date('2026-12-12T00:00:00.000Z'),
+      lastModified: releaseOneLastModified,
       changeFrequency: 'monthly',
       priority: 0.8,
     },

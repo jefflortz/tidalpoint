@@ -1,3 +1,9 @@
+export const siteDescription =
+  'Tidal Point Partners is a business brokerage in Plymouth, MA, helping owners of privately held businesses across Southern New England sell for the highest price the business can support.'
+
+export const homeDescription =
+  'A business brokerage in Plymouth, MA, built around one goal: the highest price your business can support, whether you sell soon or a few years out.'
+
 export function getOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
@@ -19,15 +25,16 @@ export function getOrganizationSchema() {
         name: 'Tidal Point Partners',
         alternateName: 'Tidal Point',
         url: 'https://tidalpointpartners.com/',
-        description:
-          'Business Value Creation and M&A Advisory for owners of privately held businesses.',
+        description: siteDescription,
         logo: {
           '@type': 'ImageObject',
           url: 'https://tidalpointpartners.com/favicon-512.png',
           width: 512,
           height: 512,
         },
-        image: 'https://tidalpointpartners.com/tidal-point-home-featured.jpg',
+        image: 'https://tidalpointpartners.com/opengraph-image',
+        // Service-area business: the Google Business Profile shows Plymouth, MA
+        // with no street address, so none is published here.
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Plymouth',
@@ -36,6 +43,13 @@ export function getOrganizationSchema() {
         },
         email: 'info@tidalpointpartners.com',
         telephone: '+1-774-203-4525',
+        // The four regions on /locations.
+        areaServed: [
+          'South Coast of Massachusetts',
+          'Plymouth and the South Shore',
+          'Cape Cod',
+          'Southeastern New England',
+        ].map((name) => ({ '@type': 'Place', name })),
         sameAs: [
           'https://www.linkedin.com/company/tidal-point-partners',
           'https://x.com/tidalpointpart',
@@ -53,9 +67,8 @@ export function getHomePageSchema() {
     '@type': 'WebPage',
     '@id': 'https://tidalpointpartners.com/#webpage',
     url: 'https://tidalpointpartners.com/',
-    name: 'Get More For the Business You’ve Built',
-    description:
-      'Business Value Creation and M&A Advisory helping owners build value, prepare for a future sale and find the right buyer.',
+    name: 'Get paid for what your business can become, not just what it earned last year.',
+    description: homeDescription,
     isPartOf: {
       '@id': 'https://tidalpointpartners.com/#website',
     },
@@ -65,9 +78,9 @@ export function getHomePageSchema() {
     primaryImageOfPage: {
       '@type': 'ImageObject',
       '@id': 'https://tidalpointpartners.com/#primaryimage',
-      url: 'https://tidalpointpartners.com/images/prototype/owner-operator-hero.png',
-      width: 1536,
-      height: 1024,
+      url: 'https://tidalpointpartners.com/opengraph-image',
+      width: 1200,
+      height: 630,
     },
     inLanguage: 'en-US',
   }

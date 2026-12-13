@@ -17,9 +17,9 @@ import {
   TwoColumnSplit,
 } from '@/components/site'
 
-const description = 'Explore what your business may be worth, what buyers look for and your next steps with a complimentary business value assessment.'
+const description = 'Answer a few minutes of questions and see a value range, what a buyer would notice and the levers most likely to raise your price. Free, and not a formal appraisal.'
 export const metadata: Metadata = {
-  title: { absolute: 'Free Business Value Assessment | Tidal Point Partners' },
+  title: { absolute: 'Free Business Value Snapshot | What Is Your Business Worth?' },
   description,
   alternates: { canonical: '/business-value-assessment' },
 }
@@ -34,7 +34,7 @@ export default function AssessmentPage() {
 
   return (
     <SiteShell>
-      <PageSchema path="/business-value-assessment" name="Free Business Value Assessment" description={description} />
+      <PageSchema path="/business-value-assessment" name="Free Business Value Snapshot" description={description} />
 
       <PageOpening
         eyebrow="Free Business Value Snapshot"

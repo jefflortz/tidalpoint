@@ -7,7 +7,7 @@ import clsx from 'clsx'
 import '@/styles/tailwind.css'
 import { Analytics } from './Analytics'
 import {DraftModeBanner} from '@/components/DraftModeBanner'
-import { getOrganizationSchema } from './schema'
+import { getOrganizationSchema, siteDescription } from './schema'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -29,10 +29,9 @@ export const metadata: Metadata = {
   applicationName: 'Tidal Point Partners',
   title: {
     template: '%s | Tidal Point Partners',
-    default: 'Business Value Creation & M&A Advisory',
+    default: 'Business Broker in Southern New England',
   },
-  description:
-    'Business Value Creation and M&A Advisory helping owners build value, prepare for a future sale and find the right buyer.',
+  description: siteDescription,
   authors: [{ name: 'Tidal Point Partners', url: '/' }],
   creator: 'Tidal Point Partners',
   publisher: 'Tidal Point Partners',
@@ -42,15 +41,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: '/',
     siteName: 'Tidal Point Partners',
-    title: 'Business Value Creation & M&A Advisory',
-    description:
-      'Business Value Creation and M&A Advisory helping owners build value, prepare for a future sale and find the right buyer.',
+    title: 'Business Broker in Southern New England | Tidal Point Partners',
+    description: siteDescription,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Business Value Creation & M&A Advisory',
-    description:
-      'Business Value Creation and M&A Advisory helping owners build value, prepare for a future sale and find the right buyer.',
+    title: 'Business Broker in Southern New England | Tidal Point Partners',
+    description: siteDescription,
   },
   robots: {
     index: process.env.VERCEL_ENV === 'production',

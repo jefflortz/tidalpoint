@@ -7,9 +7,10 @@ export const sellFaq = {
     answer:
       'No. We focus on the few fixes that matter most to buyers and can be done quickly. Everything else goes into the value creation plan for the buyer, and it can still add to your price.',
   },
-  // Answer contains the reply-time placeholder, so it is written on the page.
   worth: {
     question: 'What’s my business worth?',
+    answer:
+      'The free Business Value Snapshot gives you a first range right away. Ask for the detailed Business Value & Options Report and we’ll review it with you on a call: reviewed numbers, likely buyer concerns and how different offers would compare at closing.',
   },
   timeline: {
     question: 'How long does a sale take?',
@@ -24,5 +25,6 @@ export const sellFaq = {
 /** Question and answer pairs for the FAQPage schema (only finished answers). */
 export const sellFaqSchemaItems: Array<[string, string]> = [
   [sellFaq.fixFirst.question, sellFaq.fixFirst.answer],
+  [sellFaq.worth.question, sellFaq.worth.answer],
   [sellFaq.later.question, sellFaq.later.answer],
 ]

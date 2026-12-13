@@ -22,16 +22,13 @@ import {
   snapshotAction,
 } from '@/components/site'
 import { getInsightLinks } from '@/lib/insight-links'
+import { getFaqSchema } from '@/lib/faq-schema'
 import { sellFaq, sellFaqSchemaItems } from '@/lib/sell-faq'
 
-const description = 'Explore your options for selling your business, prepare for buyer questions and start a complimentary confidential conversation.'
-export const metadata: Metadata = { title: 'Sell Your Business | Operator-Led Business Sale Advisory', description, alternates: { canonical: '/sell-your-business' }, openGraph: { title: 'Sell Your Business | Tidal Point Partners', description, url: '/sell-your-business', type: 'website' } }
+const description = 'Sell your business with a broker who finds the value levers buyers pay for, puts them in front of the right buyers and manages the sale through closing. Led by Jeff Lortz.'
+export const metadata: Metadata = { title: { absolute: 'Sell Your Business | Business Broker in Southern New England' }, description, alternates: { canonical: '/sell-your-business' }, openGraph: { title: 'Sell Your Business | Tidal Point Partners', description, url: '/sell-your-business', type: 'website' } }
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: sellFaqSchemaItems.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
-}
+const faqSchema = getFaqSchema(sellFaqSchemaItems)
 
 export default async function SellYourBusiness() {
   const insights = await getInsightLinks()
@@ -188,11 +185,7 @@ export default async function SellYourBusiness() {
               { question: sellFaq.fixFirst.question, answer: <p>{sellFaq.fixFirst.answer}</p> },
               {
                 question: sellFaq.worth.question,
-                answer: (
-                  <p>
-                    The free Business Value Snapshot gives you a first range right away. Ask for the detailed Business Value &amp; Options Report and we’ll review it with you on a call: reviewed numbers, likely buyer concerns and how different offers would compare at closing.
-                  </p>
-                ),
+                answer: <p>{sellFaq.worth.answer}</p>,
               },
               {
                 question: sellFaq.timeline.question,

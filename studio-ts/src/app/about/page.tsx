@@ -22,7 +22,7 @@ const description =
   'Tidal Point Partners is a business brokerage in Plymouth, MA, led by Jeff Lortz. We sell trades, service, distribution and light manufacturing businesses across Southeastern New England, and help owners build value first.'
 
 export const metadata: Metadata = {
-  title: 'About Tidal Point Partners and Jeff Lortz',
+  title: { absolute: 'About Tidal Point Partners and Jeff Lortz' },
   description,
   alternates: { canonical: '/about' },
   openGraph: {

@@ -1,11 +1,12 @@
 import { type MetadataRoute } from 'next'
 
+import { siteDescription } from './schema'
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Tidal Point Partners',
     short_name: 'Tidal Point',
-    description:
-      'Business Value Creation and M&A Advisory for owners of privately held businesses.',
+    description: siteDescription,
     start_url: '/',
     display: 'standalone',
     // White and ink from the design system (manifest values can't use Tailwind tokens).

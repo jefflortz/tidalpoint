@@ -23,17 +23,17 @@ import {
   type Lane,
 } from '@/components/site'
 import { getInsightLinks } from '@/lib/insight-links'
-import { getHomePageSchema } from './schema'
+import { getHomePageSchema, homeDescription } from './schema'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Business Value Creation & M&A Advisory | Tidal Point Partners' },
-  description: 'Explore what your business may be worth, prepare for a future sale, or talk with Tidal Point Partners about selling. Start with a complimentary assessment.',
+  title: { absolute: 'Business Broker in Southern New England | Tidal Point Partners' },
+  description: homeDescription,
   alternates: { canonical: '/' },
+  // The sharing picture comes from app/opengraph-image.tsx.
   openGraph: {
-    title: 'Get More For the Business You’ve Built | Tidal Point Partners',
-    description: 'Build Value. Realize Value. Practical business value creation and M&A advisory for owners of privately held businesses.',
+    title: 'Get paid for what your business can become | Tidal Point Partners',
+    description: homeDescription,
     url: '/', type: 'website',
-    images: [{ url: '/images/prototype/owner-operator-hero.png', width: 1536, height: 1024, alt: 'Owner-operator at an established service business' }],
   },
 }
 

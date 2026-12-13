@@ -71,9 +71,9 @@ export const regions: Region[] = [
     ),
     insightsTitle: 'Insights for South Coast owners',
     ctaTitle: 'Selling a South Coast business?',
-    seoTitle: 'Prepare a South Coast Massachusetts Business for Sale',
+    seoTitle: 'Selling a Business on the South Coast of Massachusetts',
     seoDescription:
-      'Explore sale readiness and value creation for South Coast businesses, with an operator’s view of equipment, key people, and customer concentration.',
+      'Selling a business in Fall River, New Bedford, Dartmouth or Wareham? Tidal Point Partners, a business broker in Plymouth, MA, helps South Coast owners reach the right buyers.',
   },
   {
     slug: 'plymouth-south-shore',
@@ -94,9 +94,9 @@ export const regions: Region[] = [
     ),
     insightsTitle: 'Insights for South Shore owners',
     ctaTitle: 'Selling a South Shore business?',
-    seoTitle: 'Prepare to Sell or Build Business Value in Plymouth & the South Shore',
+    seoTitle: 'Selling a Business in Plymouth & the South Shore',
     seoDescription:
-      'Explore sale readiness for a Plymouth or South Shore trades or service business, from owner dependence to the strength of recurring customer work.',
+      'Selling a trades or service business in Plymouth, Kingston, Duxbury, Marshfield or Hingham? Tidal Point Partners is a business broker based in Plymouth, MA.',
   },
   {
     slug: 'cape-cod',
@@ -117,9 +117,9 @@ export const regions: Region[] = [
     ),
     insightsTitle: 'Insights for Cape Cod owners',
     ctaTitle: 'Selling a Cape Cod business?',
-    seoTitle: 'Business Sale Readiness & Value Creation on Cape Cod',
+    seoTitle: 'Selling a Business on Cape Cod',
     seoDescription:
-      'Prepare a Cape Cod business for a future sale by making seasonal earnings, staffing, and year-round cash needs easier to understand.',
+      'Selling a year-round business in Bourne, Falmouth, Barnstable, Yarmouth or Mashpee? Tidal Point Partners, a business broker in Plymouth, MA, helps Cape owners reach the right buyers.',
   },
   {
     slug: 'southeastern-new-england',
@@ -140,9 +140,9 @@ export const regions: Region[] = [
     ),
     insightsTitle: 'Insights for owners in the region',
     ctaTitle: 'Selling a business in Southeastern New England?',
-    seoTitle: 'Business Exit Planning & Value Creation in Southeastern New England',
+    seoTitle: 'Selling a Business in Southeastern New England',
     seoDescription:
-      'Compare the steps for building business value, preparing for a future sale, and starting a sale conversation in Southeastern New England.',
+      'Tidal Point Partners is a business broker in Plymouth, MA, helping owners sell businesses across Southeastern Massachusetts, Bristol County and Rhode Island.',
   },
 ]
 

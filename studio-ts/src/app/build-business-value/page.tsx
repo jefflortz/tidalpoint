@@ -22,10 +22,12 @@ import {
   planningAction,
   snapshotAction,
 } from '@/components/site'
+import { buildFaq, buildFaqLength } from '@/lib/build-faq'
+import { getFaqSchema } from '@/lib/faq-schema'
 import { getInsightLinks } from '@/lib/insight-links'
 
-const description = 'Understand the drivers of business value, build a practical 12-month improvement roadmap and prepare your business for a future sale.'
-export const metadata: Metadata = { title: 'Prepare Your Business for Sale & Build Value', description, alternates: { canonical: '/build-business-value' }, openGraph: { title: 'Build Business Value | Tidal Point Partners', description, url: '/build-business-value', type: 'website' } }
+const description = 'Selling in three to five years? Grow earnings, reduce how much the business depends on you and make it easier to buy, with a Tidal Point value creation advisor. Then we sell it.'
+export const metadata: Metadata = { title: 'Prepare Your Business for Sale | Planning Ahead', description, alternates: { canonical: '/build-business-value' }, openGraph: { title: 'Prepare Your Business for Sale | Tidal Point Partners', description, url: '/build-business-value', type: 'website' } }
 
 const levers = [
   ['Owner independence', 'Move decisions, customer relationships and know-how from you to your team.'],
@@ -41,7 +43,8 @@ export default async function BuildBusinessValue() {
 
   return (
     <SiteShell>
-      <PageSchema path="/build-business-value" name="Build Business Value" description={description} />
+      <PageSchema path="/build-business-value" name="Planning ahead" description={description} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqSchema(buildFaq)) }} />
 
       <PageOpening
         eyebrow="Planning ahead · Selling in three to five years"
@@ -136,10 +139,8 @@ export default async function BuildBusinessValue() {
           <h2 id="faq-heading" className="font-heading text-h2-sm font-bold">Common questions</h2>
           <FaqList
             items={[
-              { question: 'Is this business coaching?', answer: <p>No. The work is on the business itself, with targets tied to what it would be worth to a buyer, and we measure progress by re-valuing the business each year.</p> },
-              { question: 'What if I decide to sell sooner?', answer: <p>Then we switch to the sale. The progress you’ve made, and the rest of the plan, become part of what we show buyers.</p> },
-              { question: 'Do I have to sell with Tidal Point?', answer: <p>No. But the plan is built for the sale, and we know the business by then, so most owners find it makes sense.</p> },
-              { question: 'How long does an engagement last?', answer: <p><Placeholder>TYPICAL LENGTH.</Placeholder> We review the plan every year and adjust it as your timing changes.</p> },
+              ...buildFaq.map(([question, answer]) => ({ question, answer: <p>{answer}</p> })),
+              { question: buildFaqLength.question, answer: <p><Placeholder>TYPICAL LENGTH.</Placeholder> {buildFaqLength.answerAfterPlaceholder}</p> },
             ]}
           />
         </div>
