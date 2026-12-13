@@ -16,7 +16,8 @@ export type Region = {
   /** What the photo should show (mockup note), shown until a photo is supplied. */
   photo: string
   /** The licensed photo, once supplied. */
-  image?: { src: string; alt: string }
+  /** `position` sets which part stays in view when the opening crops it, e.g. 'center top'. */
+  image?: { src: string; alt: string; position?: string }
   title: string
   intro: RegionText
   buyersTitle: string
@@ -110,6 +111,12 @@ export const regions: Region[] = [
     name: 'Cape Cod',
     hubTowns: 'Bourne, Falmouth, Barnstable, Yarmouth, Mashpee',
     photo: 'a year-round Cape business at work',
+    // Jeff's exception to the no-lighthouse rule, for this page only.
+    image: {
+      src: '/images/locations/cape-cod.jpg',
+      alt: 'Nobska Lighthouse and its keeper’s house on a grassy hill in Falmouth, Cape Cod, behind a white fence',
+      position: 'center top',
+    },
     title: 'Selling a business on Cape Cod',
     intro: draft(
       'From Bourne and Falmouth to Barnstable, Yarmouth and Mashpee, year-round Cape businesses have buyers who know the area. We help you reach them, and get paid for what your business can become.',

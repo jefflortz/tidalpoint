@@ -22,13 +22,21 @@ export function LocationHero({
   titleAs?: 'h1' | 'h2'
   lead: React.ReactNode
   actions: React.ReactNode
-  photo: { src?: string; alt?: string; placeholder: string }
+  photo: { src?: string; alt?: string; position?: string; placeholder: string }
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-ink text-white">
       {photo.src ? (
         <>
-          <Image src={photo.src} alt={photo.alt ?? ''} fill priority sizes="100vw" className="-z-20 object-cover" />
+          <Image
+            src={photo.src}
+            alt={photo.alt ?? ''}
+            fill
+            priority
+            sizes="100vw"
+            className="-z-20 object-cover"
+            style={photo.position ? { objectPosition: photo.position } : undefined}
+          />
           {/* Keeps white text at AA contrast over any photo. */}
           <div className="absolute inset-0 -z-10 bg-ink/75" aria-hidden="true" />
         </>

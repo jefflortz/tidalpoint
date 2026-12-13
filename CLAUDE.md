@@ -76,7 +76,7 @@ If a page needs something these don't cover, extend a block or add a new one her
 - Images have alt text.
 - Use real buttons and links, never clickable divs.
 - No stock photos with readable business names on signs, trucks or uniforms.
-- Do not introduce obvious nautical visuals such as anchors, sailboats, waves, ropes, or lighthouses.
+- Do not introduce obvious nautical visuals such as anchors, sailboats, waves, ropes, or lighthouses. One exception, approved by Jeff: the Cape Cod region photo (Nobska Lighthouse). Don't use it or similar images anywhere else.
 
 ## Content rules
 
