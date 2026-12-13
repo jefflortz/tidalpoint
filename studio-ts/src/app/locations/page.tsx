@@ -1,5 +1,7 @@
 import { type Metadata } from 'next'
 
+import { shareImage } from '@/lib/share-image'
+
 import { PageSchema } from '@/components/PageSchema'
 import {
   CtaBand,
@@ -26,6 +28,7 @@ export const metadata: Metadata = {
     description,
     url: '/locations',
     type: 'website',
+    images: [shareImage],
   },
 }
 

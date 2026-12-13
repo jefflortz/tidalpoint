@@ -1,4 +1,6 @@
 import { type Metadata } from 'next'
+
+import { shareImage } from '@/lib/share-image'
 import { draftMode } from 'next/headers'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -59,7 +61,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: 'article',
       publishedTime: article.date,
       modifiedTime: article.updatedAt,
-      images: [article.socialImage ?? article.featuredImage],
+      images: [article.socialImage ?? article.featuredImage ?? shareImage],
     },
   }
 }

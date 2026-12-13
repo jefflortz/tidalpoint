@@ -1,5 +1,7 @@
 import { type Metadata } from 'next'
 
+import { shareImage } from '@/lib/share-image'
+
 import { PageSchema } from '@/components/PageSchema'
 import {
   Card,
@@ -19,7 +21,7 @@ import {
 import { getPersonSchema } from '../schema'
 
 const description =
-  'Tidal Point Partners is a business brokerage in Plymouth, MA, led by Jeff Lortz. We sell trades, service, distribution and light manufacturing businesses across Southeastern New England, and help owners build value first.'
+  'Tidal Point Partners is a business brokerage in Plymouth, MA, led by Jeff Lortz. We sell trades, service, distribution and light manufacturing businesses across Southern New England, and help owners build value first.'
 
 export const metadata: Metadata = {
   title: { absolute: 'About Tidal Point Partners and Jeff Lortz' },
@@ -30,6 +32,7 @@ export const metadata: Metadata = {
     description,
     url: '/about',
     type: 'profile',
+    images: [shareImage],
   },
 }
 

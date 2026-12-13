@@ -7,6 +7,7 @@ import clsx from 'clsx'
 import '@/styles/tailwind.css'
 import { Analytics } from './Analytics'
 import {DraftModeBanner} from '@/components/DraftModeBanner'
+import { shareImage } from '@/lib/share-image'
 import { getOrganizationSchema, siteDescription } from './schema'
 
 const inter = Inter({
@@ -43,11 +44,11 @@ export const metadata: Metadata = {
     siteName: 'Tidal Point Partners',
     title: 'Business Broker in Southern New England | Tidal Point Partners',
     description: siteDescription,
+    images: [shareImage],
   },
+  // No title or description here: X falls back to each page's Open Graph tags.
   twitter: {
     card: 'summary_large_image',
-    title: 'Business Broker in Southern New England | Tidal Point Partners',
-    description: siteDescription,
   },
   robots: {
     index: process.env.VERCEL_ENV === 'production',

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 
+import { shareImage } from '@/lib/share-image'
+
 import { PageSchema } from '@/components/PageSchema'
 import {
   Card,
@@ -22,14 +24,20 @@ export const metadata: Metadata = {
   title: { absolute: 'Free Business Value Snapshot | What Is Your Business Worth?' },
   description,
   alternates: { canonical: '/business-value-assessment' },
+  openGraph: { title: 'Free Business Value Snapshot | Tidal Point Partners', description, url: '/business-value-assessment', type: 'website', images: [shareImage] },
 }
 
 const replyTime = <Placeholder>reply time</Placeholder>
 
 export default function AssessmentPage() {
-  // Wording follows the mockup's instant snapshot. Until the assessment tool
-  // is wired in (required before launch), “Start your snapshot” goes to the
-  // request form on this page.
+  // Wording follows the mockup's instant snapshot, which the assessment tool
+  // delivers. Until that tool is wired in, the request form on this page stands
+  // in, and its promises (“appears right away”, “Tidal Point sees it only if you
+  // ask”) are not yet true. Safety net, like Placeholder: a production build
+  // fails while the stand-in form is still here.
+  if (process.env.VERCEL_ENV === 'production') {
+    throw new Error('The value snapshot page still uses the stand-in request form. Connect the assessment tool before launch.')
+  }
   const start = '#start'
 
   return (

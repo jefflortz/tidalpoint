@@ -73,7 +73,7 @@ export const regions: Region[] = [
     ctaTitle: 'Selling a South Coast business?',
     seoTitle: 'Selling a Business on the South Coast of Massachusetts',
     seoDescription:
-      'Selling a business in Fall River, New Bedford, Dartmouth or Wareham? Tidal Point Partners, a business broker in Plymouth, MA, helps South Coast owners reach the right buyers.',
+      'Selling a business in Fall River, New Bedford, Dartmouth, Westport or Wareham? Tidal Point Partners, a business broker in Plymouth, MA, helps South Coast owners reach the right buyers.',
   },
   {
     slug: 'plymouth-south-shore',
@@ -119,7 +119,7 @@ export const regions: Region[] = [
     ctaTitle: 'Selling a Cape Cod business?',
     seoTitle: 'Selling a Business on Cape Cod',
     seoDescription:
-      'Selling a year-round business in Bourne, Falmouth, Barnstable, Yarmouth or Mashpee? Tidal Point Partners, a business broker in Plymouth, MA, helps Cape owners reach the right buyers.',
+      'Selling a business in Bourne, Falmouth, Barnstable, Yarmouth or Mashpee? Tidal Point Partners, a business broker in Plymouth, MA, helps Cape Cod owners sell their businesses.',
   },
   {
     slug: 'southeastern-new-england',
@@ -142,7 +142,7 @@ export const regions: Region[] = [
     ctaTitle: 'Selling a business in Southeastern New England?',
     seoTitle: 'Selling a Business in Southeastern New England',
     seoDescription:
-      'Tidal Point Partners is a business broker in Plymouth, MA, helping owners sell businesses across Southeastern Massachusetts, Bristol County and Rhode Island.',
+      'Tidal Point Partners is a business broker in Plymouth, MA, helping owners sell businesses in Rhode Island, Bristol County and beyond.',
   },
 ]
 

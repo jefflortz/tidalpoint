@@ -1,5 +1,7 @@
 import { type Metadata } from 'next'
 
+import { shareImage } from '@/lib/share-image'
+
 import { PageSchema } from '@/components/PageSchema'
 import {
   Card,
@@ -27,7 +29,7 @@ import { getFaqSchema } from '@/lib/faq-schema'
 import { getInsightLinks } from '@/lib/insight-links'
 
 const description = 'Selling in three to five years? Grow earnings, reduce how much the business depends on you and make it easier to buy, with a Tidal Point value creation advisor. Then we sell it.'
-export const metadata: Metadata = { title: 'Prepare Your Business for Sale | Planning Ahead', description, alternates: { canonical: '/build-business-value' }, openGraph: { title: 'Prepare Your Business for Sale | Tidal Point Partners', description, url: '/build-business-value', type: 'website' } }
+export const metadata: Metadata = { title: 'Prepare Your Business for Sale | Planning Ahead', description, alternates: { canonical: '/build-business-value' }, openGraph: { title: 'Prepare Your Business for Sale | Tidal Point Partners', description, url: '/build-business-value', type: 'website', images: [shareImage] } }
 
 const levers = [
   ['Owner independence', 'Move decisions, customer relationships and know-how from you to your team.'],

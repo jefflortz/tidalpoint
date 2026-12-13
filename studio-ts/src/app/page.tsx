@@ -1,5 +1,7 @@
 import { type Metadata } from 'next'
 
+import { shareImage } from '@/lib/share-image'
+
 import {
   Card,
   CardRow,
@@ -29,11 +31,11 @@ export const metadata: Metadata = {
   title: { absolute: 'Business Broker in Southern New England | Tidal Point Partners' },
   description: homeDescription,
   alternates: { canonical: '/' },
-  // The sharing picture comes from app/opengraph-image.tsx.
   openGraph: {
     title: 'Get paid for what your business can become | Tidal Point Partners',
     description: homeDescription,
     url: '/', type: 'website',
+    images: [shareImage],
   },
 }
 

@@ -1,5 +1,7 @@
 import { type Metadata } from 'next'
 
+import { shareImage } from '@/lib/share-image'
+
 import { PageSchema } from '@/components/PageSchema'
 import {
   ArticleColumn,
@@ -27,6 +29,7 @@ export const metadata: Metadata = {
     description,
     url: '/resources/what-is-my-business-worth',
     type: 'article',
+    images: [shareImage],
   },
 }
 
@@ -95,8 +98,8 @@ export default function WhatIsMyBusinessWorth() {
                 Discuss business value in the context of a confidential sale.
               </h3>
               <p className="text-copy text-body">
-                Explore buyer interest, readiness and the path to market with operator-led business sale
-                representation.
+                Explore buyer interest, readiness and the path to market with a business broker who manages
+                the sale through closing.
               </p>
               <p className="mt-auto pt-2 text-copy">
                 <SiteButton href="/sell-your-business" variant="text">

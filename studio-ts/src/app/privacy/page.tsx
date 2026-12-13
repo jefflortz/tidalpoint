@@ -1,11 +1,14 @@
 import { type Metadata } from 'next'
 
+import { shareImage } from '@/lib/share-image'
+
 import { PageOpening, Placeholder, Prose, Section, SiteShell } from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'How Tidal Point Partners collects, uses and protects information provided through this website.',
   alternates: { canonical: '/privacy' },
+  openGraph: { title: 'Privacy Policy | Tidal Point Partners', description: 'How Tidal Point Partners collects, uses and protects information provided through this website.', url: '/privacy', type: 'website', images: [shareImage] },
   robots: { index: false, follow: true },
 }
 

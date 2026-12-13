@@ -1,4 +1,6 @@
 import { type Metadata } from 'next'
+
+import { shareImage } from '@/lib/share-image'
 import { draftMode } from 'next/headers'
 
 import { PageSchema } from '@/components/PageSchema'
@@ -33,6 +35,7 @@ export const metadata: Metadata = {
     description,
     url: '/articles',
     type: 'website',
+    images: [shareImage],
   },
 }
 

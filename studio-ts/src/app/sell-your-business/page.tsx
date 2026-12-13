@@ -1,4 +1,6 @@
 import { type Metadata } from 'next'
+
+import { shareImage } from '@/lib/share-image'
 import Link from 'next/link'
 
 import { PageSchema } from '@/components/PageSchema'
@@ -26,7 +28,7 @@ import { getFaqSchema } from '@/lib/faq-schema'
 import { sellFaq, sellFaqSchemaItems } from '@/lib/sell-faq'
 
 const description = 'Sell your business with a broker who finds the value levers buyers pay for, puts them in front of the right buyers and manages the sale through closing. Led by Jeff Lortz.'
-export const metadata: Metadata = { title: { absolute: 'Sell Your Business | Business Broker in Southern New England' }, description, alternates: { canonical: '/sell-your-business' }, openGraph: { title: 'Sell Your Business | Tidal Point Partners', description, url: '/sell-your-business', type: 'website' } }
+export const metadata: Metadata = { title: { absolute: 'Sell Your Business | Business Broker in Southern New England' }, description, alternates: { canonical: '/sell-your-business' }, openGraph: { title: 'Sell Your Business | Tidal Point Partners', description, url: '/sell-your-business', type: 'website', images: [shareImage] } }
 
 const faqSchema = getFaqSchema(sellFaqSchemaItems)
 

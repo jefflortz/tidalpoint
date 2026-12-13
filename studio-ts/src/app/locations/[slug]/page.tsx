@@ -1,4 +1,6 @@
 import { type Metadata } from 'next'
+
+import { shareImage } from '@/lib/share-image'
 import { notFound } from 'next/navigation'
 
 import {
@@ -47,7 +49,7 @@ export async function generateMetadata({
       description: region.seoDescription,
       url: canonical,
       type: 'website',
-      images: page.socialImage ? [page.socialImage] : undefined,
+      images: [page.socialImage ?? shareImage],
     },
   }
 }

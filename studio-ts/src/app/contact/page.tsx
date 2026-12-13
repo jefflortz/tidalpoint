@@ -1,5 +1,7 @@
 import { type Metadata } from 'next'
 
+import { shareImage } from '@/lib/share-image'
+
 import { PageSchema } from '@/components/PageSchema'
 import {
   ContactForm,
@@ -15,7 +17,12 @@ import {
 
 const description = 'Selling soon or a few years out, start with a confidential conversation with Tidal Point Partners in Plymouth, MA. It’s free, and there’s no obligation.'
 
-export const metadata: Metadata = { title: 'Talk to Us About Selling Your Business', description, alternates: { canonical: '/contact' } }
+export const metadata: Metadata = {
+  title: 'Talk to Us About Selling Your Business',
+  description,
+  alternates: { canonical: '/contact' },
+  openGraph: { title: 'Talk to Us About Selling Your Business | Tidal Point Partners', description, url: '/contact', type: 'website', images: [shareImage] },
+}
 
 export default async function Contact({ searchParams }: { searchParams: Promise<{ journey?: string }> }) {
   // “Talk to us about planning ahead” links here with ?journey=build.

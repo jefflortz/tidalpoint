@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 
+import { getRegion } from '@/lib/regions'
 import { getArticles, getIndexableLocationPages } from '@/sanity/content'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -66,7 +67,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
-    ...locations.map((location) => ({
+    // Only Sanity locations with a region page exist on the site.
+    ...locations.filter((location) => getRegion(location.slug)).map((location) => ({
       url: `${baseUrl}/locations/${location.slug}`,
       lastModified: new Date(location.updatedAt),
       changeFrequency: 'monthly' as const,

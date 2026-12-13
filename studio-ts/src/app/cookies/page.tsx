@@ -1,11 +1,14 @@
 import { type Metadata } from 'next'
 
+import { shareImage } from '@/lib/share-image'
+
 import { PageOpening, Placeholder, Prose, Section, SiteShell } from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
   description: 'How Tidal Point Partners uses cookies and analytics technologies on this website.',
   alternates: { canonical: '/cookies' },
+  openGraph: { title: 'Cookie Policy | Tidal Point Partners', description: 'How Tidal Point Partners uses cookies and analytics technologies on this website.', url: '/cookies', type: 'website', images: [shareImage] },
   robots: { index: false, follow: true },
 }
 
