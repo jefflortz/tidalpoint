@@ -8,6 +8,7 @@ import {
   CtaBand,
   Eyebrow,
   InsightsStrip,
+  ListingSheets,
   PhotoBackdrop,
   PhotoThumb,
   Placeholder,
@@ -120,35 +121,42 @@ export default async function Home() {
       </Section>
 
       <Section labelledBy="listings-heading">
-        <div className="flex flex-col gap-10">
-          <SectionHeading
-            id="listings-heading"
-            title="Why most listings leave money on the table"
-            lead="Buyers pay for earnings times a multiple, and the multiple reflects risk. A typical listing shows last year’s numbers and leaves buyers to guess at the rest. When buyers guess, they discount."
-          />
-          <CardRow columns={2}>
-            <Card
-              tone="cedar"
-              title={<span className="text-muted">What a typical listing shows</span>}
-              items={[
-                'Last year’s revenue and earnings',
-                'A list of equipment and customers',
-                '“Great growth potential,” with nothing behind it',
-                'Risks buyers find on their own, late in the deal',
-              ]}
+        <TwoColumnSplit
+          ratio="wide-second"
+          first={
+            <>
+              <h2 id="listings-heading" className="font-heading text-h2 font-bold text-balance">
+                Why most listings leave money on the table
+              </h2>
+              <p className="text-lead text-body">
+                Buyers pay for earnings times a multiple, and the multiple reflects risk. A typical listing shows last year’s numbers and leaves buyers to guess at the rest.
+              </p>
+              <p className="font-heading text-h2-sm font-bold text-balance text-cranberry">When buyers guess, they discount.</p>
+            </>
+          }
+          second={
+            <ListingSheets
+              before={{
+                title: 'What a typical listing shows',
+                items: [
+                  'Last year’s revenue and earnings',
+                  'A list of equipment and customers',
+                  '“Great growth potential,” with nothing behind it',
+                  'Risks buyers find on their own, late in the deal',
+                ],
+              }}
+              after={{
+                title: 'What we show buyers',
+                items: [
+                  'Earnings that are documented and defensible',
+                  'The value drivers already working: recurring contracts, a capable team, loyal customers',
+                  'A credible value creation plan a buyer can execute after closing',
+                  'Known risks, already addressed or explained up front',
+                ],
+              }}
             />
-            <Card
-              tone="marsh"
-              title="What we show buyers"
-              items={[
-                'Earnings that are documented and defensible',
-                'The value drivers already working: recurring contracts, a capable team, loyal customers',
-                'A credible value creation plan a buyer can execute after closing',
-                'Known risks, already addressed or explained up front',
-              ]}
-            />
-          </CardRow>
-        </div>
+          }
+        />
       </Section>
 
       <Section tone="cedar" labelledBy="levers-heading">
