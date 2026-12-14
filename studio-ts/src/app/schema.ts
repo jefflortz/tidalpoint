@@ -67,7 +67,7 @@ export function getHomePageSchema() {
     '@type': 'WebPage',
     '@id': 'https://tidalpointpartners.com/#webpage',
     url: 'https://tidalpointpartners.com/',
-    name: 'Get paid for what your business can become, not just what it earned last year.',
+    name: 'Your business is worth more than last year’s earnings.',
     description: homeDescription,
     isPartOf: {
       '@id': 'https://tidalpointpartners.com/#website',

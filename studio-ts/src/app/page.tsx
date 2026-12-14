@@ -8,7 +8,7 @@ import {
   CtaBand,
   Eyebrow,
   InsightsStrip,
-  PhotoBlock,
+  PhotoBackdrop,
   PhotoThumb,
   Placeholder,
   QuoteBox,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   description: homeDescription,
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Get paid for what your business can become | Tidal Point Partners',
+    title: 'Your business is worth more than last year’s earnings | Tidal Point Partners',
     description: homeDescription,
     url: '/', type: 'website',
     images: [shareImage],
@@ -69,59 +69,55 @@ export default async function Home() {
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <section className="bg-cedar text-ink">
-        <SiteContainer className="flex flex-col gap-12 pt-14 pb-16 sm:pt-16 lg:pt-20 lg:pb-[4.5rem]">
-          <div className="flex max-w-[55rem] flex-col gap-5 sm:gap-6">
-            <p className="text-small font-semibold text-salt-marsh">Business brokerage · Southeastern New England</p>
-            <h1 className="font-heading text-display font-bold text-balance">
-              Get paid for what your business can become, not just what it earned last year.
-            </h1>
-            <p className="max-w-[47.5rem] text-lead text-body">
-              Tidal Point is a business brokerage built around one goal: the highest price your business can support. Whether you’re selling soon or a few years out, we find the value levers in your business and put them to work.
-            </p>
-          </div>
-          <CardRow columns={2}>
-            <Card
-              tone="ink"
-              eyebrow="Selling in the next year or two"
-              title="Sell for more, on your timeline"
-              titleAs="h2"
-              titleSize="large"
-              action={<SiteButton href={primaryAction.href} variant="light">{primaryAction.label}</SiteButton>}
-            >
-              <p>We fix what buyers would discount, show them the upside already in your business, and run a competitive sale through closing.</p>
-            </Card>
-            <Card
-              tone="white"
-              eyebrow={<span className="text-salt-marsh">Selling in three to five years</span>}
-              title="Build the value first, then sell it"
-              titleAs="h2"
-              titleSize="large"
-              action={<SiteButton href="/build-business-value">See how planning ahead works</SiteButton>}
-            >
-              <p>A Tidal Point advisor helps you pull the biggest levers now, so the business is worth more, and easier to sell, when you’re ready.</p>
-            </Card>
-          </CardRow>
-          <p className="text-copy text-body">
-            Not sure where you are?{' '}
-            <SiteButton href={snapshotAction.href} variant="text" className="font-semibold">
-              Get your free Business Value Snapshot
-            </SiteButton>{' '}
-            and see your range and your biggest levers in a few minutes.
+      <section className="relative isolate overflow-hidden bg-salt-marsh text-white" aria-labelledby="home-heading">
+        <PhotoBackdrop src="/images/site/home-hvac-ductwork.jpg" priority />
+        <SiteContainer className="relative flex flex-col gap-5 py-20 sm:gap-6 sm:py-24 lg:py-28">
+          <p className="text-small font-semibold text-cranberry-light">Business brokerage · Southeastern New England</p>
+          <h1 id="home-heading" className="max-w-[56rem] font-heading text-display font-bold text-balance">
+            Your business is worth more than last year’s earnings.
+          </h1>
+          <p className="max-w-[47.5rem] text-lead text-on-dark">
+            Tidal Point is a business brokerage built around one goal: the highest price your business can support. Whether you’re selling soon or a few years out, we find the value levers in your business and put them to work.
           </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-1">
+            <SiteButton href={primaryAction.href} variant="light">{primaryAction.label}</SiteButton>
+            <SiteButton href={snapshotAction.href} variant="text-light">{snapshotAction.label}</SiteButton>
+          </div>
         </SiteContainer>
       </section>
 
-      <div className="bg-cedar">
-        <SiteContainer className="pb-16 lg:pb-[4.5rem]">
-          <PhotoBlock
-            ratio="wide"
-            src="/images/site/home-hvac-ductwork.jpg"
-            alt="Silver HVAC ductwork running across the ceiling of a commercial building"
-            placeholder="a working local business, e.g. a service crew outside a shop on a South Shore main street"
-          />
-        </SiteContainer>
-      </div>
+      <Section tone="cedar" spacing="compact">
+        <CardRow columns={2}>
+          <Card
+            tone="ink"
+            eyebrow="Selling in the next year or two"
+            title="Sell for more, on your timeline"
+            titleAs="h2"
+            titleSize="large"
+            action={
+              <SiteButton href="/sell-your-business" variant="text-light">
+                How we raise your sale price <span aria-hidden="true">&nbsp;→</span>
+              </SiteButton>
+            }
+          >
+            <p>We fix what buyers would discount, show them the upside already in your business, and run a competitive sale through closing.</p>
+          </Card>
+          <Card
+            tone="white"
+            eyebrow={<span className="text-salt-marsh">Selling in three to five years</span>}
+            title="Build the value first, then sell it"
+            titleAs="h2"
+            titleSize="large"
+            action={
+              <SiteButton href="/build-business-value" variant="text">
+                See how planning ahead works <span aria-hidden="true">&nbsp;→</span>
+              </SiteButton>
+            }
+          >
+            <p>A Tidal Point advisor helps you pull the biggest levers now, so the business is worth more, and easier to sell, when you’re ready.</p>
+          </Card>
+        </CardRow>
+      </Section>
 
       <Section labelledBy="listings-heading">
         <div className="flex flex-col gap-10">

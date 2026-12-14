@@ -63,7 +63,7 @@ export default async function Image() {
               marginTop: 22,
             }}
           >
-            Get paid for what your business can become, not just what it earned last year.
+            Your business is worth more than last year’s earnings.
           </span>
         </div>
 
