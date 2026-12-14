@@ -18,6 +18,7 @@ export function InsightsStrip({
   items,
   allHref = '/articles',
   allLabel = 'All insights',
+  images = true,
 }: {
   title?: string
   /** Heading id, so the surrounding section can point to it. */
@@ -25,6 +26,8 @@ export function InsightsStrip({
   items: InsightLink[]
   allHref?: string
   allLabel?: string
+  /** Show each article's photo. Turn off on photo-heavy pages (Home). */
+  images?: boolean
 }) {
   return (
     <div className="flex flex-col gap-8">
@@ -45,10 +48,10 @@ export function InsightsStrip({
             href={item.href}
             className={clsx(
               'group flex flex-col gap-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-salt-marsh',
-              !item.image && 'border-t-2 border-ink pt-4',
+              !(images && item.image) && 'border-t-2 border-ink pt-4',
             )}
           >
-            {item.image && (
+            {images && item.image && (
               <span className="photo-wash relative mb-2 block aspect-[16/10] overflow-hidden rounded-card bg-photo-slot">
                 <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw" className="object-cover" />
               </span>

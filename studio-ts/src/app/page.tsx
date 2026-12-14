@@ -230,7 +230,7 @@ export default async function Home() {
 
       {insights.length > 0 && (
         <Section spacing="compact" labelledBy="insights-heading">
-          <InsightsStrip id="insights-heading" title="Insights for owners" items={insights} />
+          <InsightsStrip id="insights-heading" title="Insights for owners" items={insights} images={false} />
         </Section>
       )}
 
