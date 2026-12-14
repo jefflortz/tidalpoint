@@ -1,10 +1,12 @@
+import Image from 'next/image'
 import Link from 'next/link'
+import clsx from 'clsx'
 
 import { SiteButton } from './Button'
 import { CardRow } from './CardRow'
 import { SectionHeading } from './SectionHeading'
 
-export type InsightLink = { category: string; title: string; href: string }
+export type InsightLink = { category: string; title: string; href: string; image?: string }
 
 /**
  * Three linked article titles with a topic label and a link to the hub.
@@ -41,8 +43,16 @@ export function InsightsStrip({
           <Link
             key={item.href + item.title}
             href={item.href}
-            className="group flex flex-col gap-2 border-t-2 border-ink pt-4 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-salt-marsh"
+            className={clsx(
+              'group flex flex-col gap-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-salt-marsh',
+              !item.image && 'border-t-2 border-ink pt-4',
+            )}
           >
+            {item.image && (
+              <span className="photo-wash relative mb-2 block aspect-[16/10] overflow-hidden rounded-card bg-photo-slot">
+                <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+              </span>
+            )}
             <span className="text-sm font-semibold text-cranberry">{item.category}</span>
             <span className="font-heading text-[1.3125rem] leading-snug font-bold group-hover:text-salt-marsh group-hover:underline group-hover:underline-offset-4">
               {item.title}

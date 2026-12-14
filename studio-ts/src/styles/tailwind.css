@@ -94,3 +94,23 @@
 }
 
 
+
+/*
+ * Cedar wash: the one treatment for site photos (Jeff, December 2026).
+ * Put it on the photo's frame (which must be `relative`). Region photos and
+ * people's portraits stay as shot.
+ */
+@utility photo-wash {
+  & img {
+    filter: grayscale(0.6) sepia(0.25) contrast(0.9) brightness(1.06);
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-cedar);
+    mix-blend-mode: multiply;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+}

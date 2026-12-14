@@ -9,6 +9,7 @@ import {
   Eyebrow,
   InsightsStrip,
   PhotoBlock,
+  PhotoThumb,
   Placeholder,
   QuoteBox,
   Section,
@@ -162,9 +163,9 @@ export default async function Home() {
               <h2 id="levers-heading" className="font-heading text-h2 font-bold text-balance">
                 Three levers between the asking price and the sale price
               </h2>
-              <p className="text-lg text-body"><strong className="text-ink">Remove the discounts.</strong> Before listing, we fix what buyers would mark down: owner-held customer relationships, unsupported add-backs, messy books.</p>
-              <p className="text-lg text-body"><strong className="text-ink">Sell the upside.</strong> We package the growth a buyer can realistically capture, so offers reflect what the business can become.</p>
-              <p className="text-lg text-body"><strong className="text-ink">Create competition.</strong> We find and qualify more of the right buyers, and compare offers on cash at closing, not just the headline number.</p>
+              <div className="flex items-start gap-5"><PhotoThumb src="/images/site/library/flanges.jpg" /><p className="text-lg text-body"><strong className="text-ink">Remove the discounts.</strong> Before listing, we fix what buyers would mark down: owner-held customer relationships, unsupported add-backs, messy books.</p></div>
+              <div className="flex items-start gap-5"><PhotoThumb src="/images/site/library/scaffolding.jpg" /><p className="text-lg text-body"><strong className="text-ink">Sell the upside.</strong> We package the growth a buyer can realistically capture, so offers reflect what the business can become.</p></div>
+              <div className="flex items-start gap-5"><PhotoThumb src="/images/site/library/converging-pipes.jpg" /><p className="text-lg text-body"><strong className="text-ink">Create competition.</strong> We find and qualify more of the right buyers, and compare offers on cash at closing, not just the headline number.</p></div>
               <p>
                 <SiteButton href="/sell-your-business" variant="text" className="font-semibold">
                   How we raise your sale price <span aria-hidden="true">→</span>
@@ -188,7 +189,7 @@ export default async function Home() {
         </div>
       </Section>
 
-      <Section tone="ink" id="snapshot" labelledBy="snapshot-heading">
+      <Section tone="ink" id="snapshot" labelledBy="snapshot-heading" backdrop="/images/site/library/calculator.jpg">
         <TwoColumnSplit
           ratio="wide-first"
           first={
@@ -214,13 +215,13 @@ export default async function Home() {
         <div className="flex flex-col gap-10">
           <h2 id="why-heading" className="font-heading text-h2 font-bold text-balance">Why owners choose Tidal Point</h2>
           <CardRow columns={3} gap="wide">
-            <Card tone="rule" title="We think like buyers">
+            <Card tone="rule" title="We think like buyers" photo="/images/site/library/factory-hall.jpg">
               <p>Our founder ran companies for private-equity owners. We know what buyers pay for and what they discount.</p>
             </Card>
-            <Card tone="rule" title="One firm, now or later">
+            <Card tone="rule" title="One firm, now or later" photo="/images/site/library/conveyor.jpg">
               <p>The firm that helps you build value is the firm that sells the business. Nothing is lost in a hand-off.</p>
             </Card>
-            <Card tone="rule" title="Confidential and straight">
+            <Card tone="rule" title="Confidential and straight" photo="/images/site/library/steel-tubes.jpg">
               <p>Nothing goes to a buyer without your OK, and we’ll tell you plainly what the market will and won’t pay for.</p>
             </Card>
           </CardRow>

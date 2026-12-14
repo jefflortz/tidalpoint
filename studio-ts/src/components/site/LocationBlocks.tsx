@@ -118,6 +118,7 @@ export function RegionCards({ regions }: { regions: RegionCardData[] }) {
               alt={region.photo.alt}
               placeholder={region.photo.placeholder}
               sizes="(min-width: 1024px) 18rem, (min-width: 640px) 50vw, 100vw"
+              treatment="natural"
               className="[&>div]:rounded-none"
             />
             <div className="flex flex-1 flex-col gap-1.5 p-6">

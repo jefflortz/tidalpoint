@@ -26,6 +26,7 @@ export function PhotoBlock({
   sizes = '(min-width: 1264px) 1200px, 100vw',
   caption,
   priority = false,
+  treatment = 'wash',
   className,
 }: {
   src?: string
@@ -37,11 +38,19 @@ export function PhotoBlock({
   sizes?: string
   caption?: React.ReactNode
   priority?: boolean
+  /** Cedar wash (default) for site photos; `natural` for region photos. */
+  treatment?: 'wash' | 'natural'
   className?: string
 }) {
   return (
     <figure className={clsx('flex flex-col gap-3', className)}>
-      <div className={clsx('relative w-full overflow-hidden rounded-card', ratios[ratio])}>
+      <div
+        className={clsx(
+          'relative w-full overflow-hidden rounded-card',
+          ratios[ratio],
+          src && treatment === 'wash' && 'photo-wash',
+        )}
+      >
         {src ? (
           <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
         ) : (
@@ -55,5 +64,40 @@ export function PhotoBlock({
       </div>
       {caption && <figcaption className="text-caption text-muted">{caption}</figcaption>}
     </figure>
+  )
+}
+
+/**
+ * A small square photo beside a point or heading (Idea 2). Decorative, so it
+ * has no alt text: the words next to it carry the meaning.
+ */
+export function PhotoThumb({ src, className }: { src: string; className?: string }) {
+  return (
+    <div
+      className={clsx(
+        'photo-wash relative size-20 shrink-0 overflow-hidden rounded-card bg-photo-slot sm:size-28',
+        className,
+      )}
+    >
+      <Image src={src} alt="" fill sizes="7rem" className="object-cover" />
+    </div>
+  )
+}
+
+/**
+ * A faint photo behind a dark band (Idea 5): texture, not a picture. Kept at
+ * about 15% strength so text on it still meets WCAG AA. The band must be
+ * `relative isolate` and its content `relative`.
+ */
+export function PhotoBackdrop({ src, priority = false }: { src: string; priority?: boolean }) {
+  return (
+    <Image
+      src={src}
+      alt=""
+      fill
+      sizes="100vw"
+      priority={priority}
+      className="pointer-events-none object-cover opacity-15 mix-blend-luminosity grayscale contrast-110"
+    />
   )
 }

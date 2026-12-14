@@ -2,6 +2,10 @@ import Link from 'next/link'
 import clsx from 'clsx'
 
 import { SiteContainer } from './Container'
+import { PhotoBackdrop } from './PhotoBlock'
+
+const darkTextLink =
+  'rounded-sm font-medium text-white underline decoration-1 underline-offset-4 hover:text-cranberry-light hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
 
 export const articleTextLink =
   'rounded-sm font-medium text-salt-marsh underline decoration-1 underline-offset-4 hover:text-ink hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-salt-marsh'
@@ -15,26 +19,33 @@ export function ArticleHeader({
   title,
   lead,
   byline,
+  backdrop,
 }: {
   topic: { label: string; href?: string }
   title: React.ReactNode
   lead?: React.ReactNode
   byline?: React.ReactNode
+  /** The article photo, shown faintly behind a salt marsh band (Idea 5). */
+  backdrop?: string
 }) {
-  return (
-    <SiteContainer className="max-w-[47.5rem]! pt-14 pb-8 sm:pt-16">
+  const dark = Boolean(backdrop)
+  const link = dark ? darkTextLink : articleTextLink
+  const header = (
+    <SiteContainer
+      className={clsx('max-w-[47.5rem]!', dark ? 'relative py-14 sm:py-20' : 'pt-14 pb-8 sm:pt-16')}
+    >
       <header className="flex flex-col gap-6">
         <nav aria-label="Breadcrumb" className="text-small">
           <ol className="flex flex-wrap gap-1.5">
             <li>
-              <Link href="/articles" className={articleTextLink}>
+              <Link href="/articles" className={link}>
                 Insights
               </Link>
             </li>
-            <li className="text-muted">
+            <li className={dark ? 'text-on-dark' : 'text-muted'}>
               <span aria-hidden="true">/ </span>
               {topic.href ? (
-                <Link href={topic.href} className={articleTextLink}>
+                <Link href={topic.href} className={link}>
                   {topic.label}
                 </Link>
               ) : (
@@ -43,15 +54,20 @@ export function ArticleHeader({
             </li>
           </ol>
         </nav>
-        <h1 className="font-heading text-article-title font-bold text-balance">
+        <h1 className={clsx('font-heading text-article-title font-bold text-balance', dark && 'text-white')}>
           {title}
         </h1>
-        {lead && (
-          <p className="text-article-lead text-body">{lead}</p>
-        )}
-        {byline && <p className="text-small text-muted">{byline}</p>}
+        {lead && <p className={clsx('text-article-lead', dark ? 'text-on-dark' : 'text-body')}>{lead}</p>}
+        {byline && <p className={clsx('text-small', dark ? 'text-on-dark' : 'text-muted')}>{byline}</p>}
       </header>
     </SiteContainer>
+  )
+  if (!backdrop) return header
+  return (
+    <div className="relative isolate overflow-hidden bg-salt-marsh">
+      <PhotoBackdrop src={backdrop} priority />
+      {header}
+    </div>
   )
 }
 

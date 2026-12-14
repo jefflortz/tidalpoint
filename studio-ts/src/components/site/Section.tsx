@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 
 import { SiteContainer } from './Container'
+import { PhotoBackdrop } from './PhotoBlock'
 
 export type SectionTone = 'white' | 'cedar' | 'ink' | 'marsh'
 
@@ -23,6 +24,7 @@ export function Section({
   spacing = 'default',
   id,
   labelledBy,
+  backdrop,
   className,
   children,
 }: {
@@ -31,6 +33,8 @@ export function Section({
   spacing?: 'default' | 'compact' | 'none'
   id?: string
   labelledBy?: string
+  /** A faint photo behind a dark band (ink or marsh only). */
+  backdrop?: string
   className?: string
   children: React.ReactNode
 }) {
@@ -38,11 +42,13 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={clsx(tones[tone], className)}
+      className={clsx(tones[tone], backdrop && isDarkTone(tone) && 'relative isolate overflow-hidden', className)}
     >
+      {backdrop && isDarkTone(tone) && <PhotoBackdrop src={backdrop} />}
       <SiteContainer
         width={width}
         className={clsx(
+          backdrop && isDarkTone(tone) && 'relative',
           spacing === 'default' && 'py-16 sm:py-20 lg:py-24',
           spacing === 'compact' && 'py-14 sm:py-16 lg:py-20',
         )}

@@ -10,9 +10,7 @@ import {
   ArticleColumn,
   ArticleHeader,
   ArticleNote,
-  ArticlePhotoFrame,
   InsightsStrip,
-  PhotoBlock,
   Section,
   SiteShell,
   articleTextLink,
@@ -141,6 +139,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           topic={{ label: topic.label, href: `/articles?topic=${topic.slug}` }}
           title={article.title}
           lead={article.description}
+          backdrop={article.featuredImage}
           byline={
             <>
               {article.author.name} · <time dateTime={article.date}>{formatDate(article.date)}</time> ·{' '}
@@ -149,16 +148,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           }
         />
 
-        <ArticlePhotoFrame>
-          <PhotoBlock
-            ratio="banner"
-            src={article.featuredImage}
-            alt={article.featuredImageAlt ?? ''}
-            placeholder="Article photo"
-            sizes="(min-width: 1088px) 1024px, 100vw"
-            priority
-          />
-        </ArticlePhotoFrame>
 
         <ArticleColumn>
           {intro && <p className="text-article text-ink">{intro}</p>}

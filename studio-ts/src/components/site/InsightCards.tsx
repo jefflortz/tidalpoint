@@ -61,7 +61,7 @@ export function FeaturedArticle({
     >
       <div className="min-w-0 lg:flex-[1_1_32.5rem]">
         {article.image ? (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-card bg-photo-slot">
+          <div className="photo-wash relative aspect-[16/10] overflow-hidden rounded-card bg-photo-slot">
             <Image
               src={article.image}
               alt={article.imageAlt ?? ''}
@@ -105,6 +105,11 @@ export function ArticleGrid({
             href={article.href}
             className="group flex h-full flex-col gap-2.5 rounded-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-salt-marsh"
           >
+            {article.image && (
+              <span className="photo-wash relative mb-2 block aspect-[16/10] overflow-hidden rounded-card bg-photo-slot">
+                <Image src={article.image} alt="" fill sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+              </span>
+            )}
             <span className="text-sm font-semibold text-cranberry">{article.topic}</span>
             <Heading className="font-heading text-h3 font-bold group-hover:text-salt-marsh group-hover:underline group-hover:underline-offset-4">
               {article.title}

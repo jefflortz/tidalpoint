@@ -6,6 +6,7 @@ export const toInsightLink = (article: ArticleSummary): InsightLink => ({
   category: topicFor(article.category).label,
   title: article.title,
   href: article.href,
+  image: article.featuredImage || undefined,
 })
 
 /**

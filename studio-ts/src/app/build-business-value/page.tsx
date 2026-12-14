@@ -32,12 +32,12 @@ const description = 'Selling in three to five years? Grow earnings, reduce how m
 export const metadata: Metadata = { title: 'Prepare Your Business for Sale | Planning Ahead', description, alternates: { canonical: '/build-business-value' }, openGraph: { title: 'Prepare Your Business for Sale | Tidal Point Partners', description, url: '/build-business-value', type: 'website', images: [shareImage] } }
 
 const levers = [
-  ['Owner independence', 'Move decisions, customer relationships and know-how from you to your team.'],
-  ['Recurring revenue', 'Grow service agreements and repeat work that buyers can count on.'],
-  ['Management depth', 'Build a leadership team that can run the business after the sale.'],
-  ['Margins and pricing', 'Price and cost jobs so more of every sale reaches the bottom line.'],
-  ['Workforce productivity', 'Get more from the team you have with better scheduling, tools and training.'],
-  ['Financial reporting', 'Monthly numbers a buyer and lender can trust.'],
+  ['Owner independence', '/images/site/library/empty-office.jpg', 'Move decisions, customer relationships and know-how from you to your team.'],
+  ['Recurring revenue', '/images/site/library/pipelines.jpg', 'Grow service agreements and repeat work that buyers can count on.'],
+  ['Management depth', '/images/site/library/steel-tubes.jpg', 'Build a leadership team that can run the business after the sale.'],
+  ['Margins and pricing', '/images/site/library/calculator.jpg', 'Price and cost jobs so more of every sale reaches the bottom line.'],
+  ['Workforce productivity', '/images/site/library/conveyor.jpg', 'Get more from the team you have with better scheduling, tools and training.'],
+  ['Financial reporting', '/images/site/library/converging-pipes.jpg', 'Monthly numbers a buyer and lender can trust.'],
 ]
 
 export default async function BuildBusinessValue() {
@@ -110,8 +110,8 @@ export default async function BuildBusinessValue() {
             lead="Your snapshot and value plan decide which of these matter most for your business. Most engagements focus on three to five."
           />
           <CardRow columns={3}>
-            {levers.map(([title, text]) => (
-              <Card key={title} tone="white" title={title} className="!p-6 !shadow-none">
+            {levers.map(([title, photo, text]) => (
+              <Card key={title} tone="white" title={title} photo={photo} className="!p-6 !shadow-none">
                 <p>{text}</p>
               </Card>
             ))}

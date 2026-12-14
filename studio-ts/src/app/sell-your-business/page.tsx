@@ -12,6 +12,7 @@ import {
   InsightsStrip,
   OpeningCard,
   PageOpening,
+  PhotoThumb,
   Placeholder,
   PriceList,
   ProcessSteps,
@@ -69,8 +70,13 @@ export default async function SellYourBusiness() {
           align="start"
           first={
             <>
-              <Eyebrow>Lever 1</Eyebrow>
-              <h2 id="lever-1-heading" className="font-heading text-h2 font-bold">Remove the discounts</h2>
+              <div className="flex items-center gap-5">
+                <PhotoThumb src="/images/site/library/flanges.jpg" />
+                <div className="flex flex-col gap-2">
+                  <Eyebrow>Lever 1</Eyebrow>
+                  <h2 id="lever-1-heading" className="font-heading text-h2 font-bold">Remove the discounts</h2>
+                </div>
+              </div>
               <p className="text-lg text-body">Buyers mark down anything that looks risky or unproven. Many of those discounts can be fixed in a short preparation sprint before the business is listed, without delaying your sale for years.</p>
             </>
           }
@@ -95,8 +101,13 @@ export default async function SellYourBusiness() {
         <TwoColumnSplit
           first={
             <>
-              <Eyebrow dark>Lever 2</Eyebrow>
-              <h2 id="lever-2-heading" className="font-heading text-h2 font-bold">Sell the upside</h2>
+              <div className="flex items-center gap-5">
+                <PhotoThumb src="/images/site/library/scaffolding.jpg" />
+                <div className="flex flex-col gap-2">
+                  <Eyebrow dark>Lever 2</Eyebrow>
+                  <h2 id="lever-2-heading" className="font-heading text-h2 font-bold">Sell the upside</h2>
+                </div>
+              </div>
               <p className="text-lg text-on-dark">Buyers pay for what they believe they can do with a business. Most listings leave them to work that out alone. We build a value creation plan into your sale package, so buyers see a specific, credible path to growth and compete on it.</p>
               <p className="text-on-dark">If you have some time before you list, you can start on parts of the plan yourself. Progress a buyer can see is worth more than a promise.</p>
             </>
@@ -121,12 +132,15 @@ export default async function SellYourBusiness() {
 
       <Section tone="cedar" width="medium" labelledBy="lever-3-heading">
         <div className="flex flex-col gap-7">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+            <PhotoThumb src="/images/site/library/converging-pipes.jpg" />
           <SectionHeading
-            id="lever-3-heading"
-            eyebrow="Lever 3"
-            title="Create competition"
-            lead="A listing waits for whoever calls. We go looking for the buyers most likely to value your business, screen them before your name is shared, and compare offers on what you actually take home."
-          />
+              id="lever-3-heading"
+              eyebrow="Lever 3"
+              title="Create competition"
+              lead="A listing waits for whoever calls. We go looking for the buyers most likely to value your business, screen them before your name is shared, and compare offers on what you actually take home."
+            />
+          </div>
           <ComparisonTable
             caption="A typical listing compared with Tidal Point"
             rowLabelHeading="Topic"

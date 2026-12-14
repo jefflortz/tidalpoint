@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import clsx from 'clsx'
 
 export type CardTone = 'white' | 'cedar' | 'ink' | 'marsh' | 'rule'
@@ -57,6 +58,7 @@ export function Card({
   titleSize = 'default',
   items,
   action,
+  photo,
   className,
   children,
 }: {
@@ -67,12 +69,22 @@ export function Card({
   titleSize?: 'default' | 'large'
   items?: React.ReactNode[]
   action?: React.ReactNode
+  /** A short decorative photo across the top of the card (Idea 3). */
+  photo?: string
   className?: string
   children?: React.ReactNode
 }) {
   const dark = isDark(tone)
-  return (
-    <div className={clsx('flex flex-col gap-3.5', toneClasses[tone], className)}>
+  const card = (
+    <div
+      className={clsx(
+        'flex flex-col gap-3.5',
+        toneClasses[tone],
+        photo && 'flex-1',
+        photo && tone !== 'rule' && 'rounded-t-none',
+        className,
+      )}
+    >
       {eyebrow && (
         <p className={clsx('text-sm font-semibold', dark ? 'text-cranberry-light' : 'text-cranberry')}>
           {eyebrow}
@@ -109,6 +121,20 @@ export function Card({
         </ul>
       )}
       {action && <div className="mt-auto pt-2">{action}</div>}
+    </div>
+  )
+  if (!photo) return card
+  return (
+    <div className={clsx('flex flex-col', tone === 'rule' ? 'gap-5' : 'overflow-hidden rounded-card')}>
+      <div
+        className={clsx(
+          'photo-wash relative h-32 shrink-0 overflow-hidden bg-photo-slot',
+          tone === 'rule' && 'rounded-card',
+        )}
+      >
+        <Image src={photo} alt="" fill sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+      </div>
+      {card}
     </div>
   )
 }

@@ -143,16 +143,16 @@ export default function About() {
         <div className="flex flex-col gap-10">
           <SectionHeading id="standards-heading" title="What we hold ourselves to" />
           <CardRow columns={3} gap="wide">
-            <Card tone="rule" title="Show the reasoning">
+            <Card tone="rule" title="Show the reasoning" photo="/images/site/library/calculator.jpg">
               <p>
                 Every value range comes with the earnings and assumptions behind it. If we can’t support a number, we
                 say what’s missing.
               </p>
             </Card>
-            <Card tone="rule" title="Your timing, your decision">
+            <Card tone="rule" title="Your timing, your decision" photo="/images/site/library/empty-office.jpg">
               <p>We recommend a path. You choose it. A valuation never commits you to selling or hiring us.</p>
             </Card>
-            <Card tone="rule" title="Confidential by default">
+            <Card tone="rule" title="Confidential by default" photo="/images/site/library/flanges.jpg">
               <p>What you tell us stays with us. Nothing goes to a buyer or partner without your written OK.</p>
             </Card>
           </CardRow>
