@@ -14,10 +14,8 @@ import {
   PageOpening,
   PhotoThumb,
   Placeholder,
-  PriceList,
   ProcessSteps,
   Section,
-  SectionHeading,
   SiteButton,
   SiteShell,
   TwoColumnSplit,
@@ -130,29 +128,36 @@ export default async function SellYourBusiness() {
         />
       </Section>
 
-      <Section tone="cedar" width="medium" labelledBy="lever-3-heading">
-        <div className="flex flex-col gap-7">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
-            <PhotoThumb src="/images/site/library/converging-pipes.jpg" />
-          <SectionHeading
-              id="lever-3-heading"
-              eyebrow="Lever 3"
-              title="Create competition"
-              lead="A listing waits for whoever calls. We go looking for the buyers most likely to value your business, screen them before your name is shared, and compare offers on what you actually take home."
-            />
-          </div>
-          <ComparisonTable
-            caption="A typical listing compared with Tidal Point"
-            rowLabelHeading="Topic"
-            columns={[{ label: 'A typical listing' }, { label: 'Tidal Point', highlight: true }]}
-            rows={[
-              { label: 'Who finds buyers', cells: ['Whoever answers the ad', 'A researched list of likely buyers, contacted directly'] },
-              { label: 'What buyers see', cells: ['Last year’s numbers', 'Defensible earnings plus a value creation plan'] },
-              { label: 'Screening', cells: ['Often light', 'NDA, proof of funds and fit before your name is shared'] },
-              { label: 'Comparing offers', cells: ['Headline price', 'Cash at closing, earn-outs, seller financing and your role after the sale'] },
-            ]}
-          />
-        </div>
+      <Section tone="cedar" labelledBy="lever-3-heading">
+        <TwoColumnSplit
+          ratio="wide-second"
+          align="start"
+          first={
+            <>
+              <div className="flex items-center gap-5">
+                <PhotoThumb src="/images/site/library/converging-pipes.jpg" />
+                <div className="flex flex-col gap-2">
+                  <Eyebrow>Lever 3</Eyebrow>
+                  <h2 id="lever-3-heading" className="font-heading text-h2 font-bold">Create competition</h2>
+                </div>
+              </div>
+              <p className="text-lg text-body">A listing waits for whoever calls. We go looking for the buyers most likely to value your business, screen them before your name is shared, and compare offers on what you actually take home.</p>
+            </>
+          }
+          second={
+              <ComparisonTable
+                caption="A typical listing compared with Tidal Point"
+                rowLabelHeading="Topic"
+                columns={[{ label: 'A typical listing' }, { label: 'Tidal Point', highlight: true }]}
+                rows={[
+                  { label: 'Who finds buyers', cells: ['Whoever answers the ad', 'A researched list of likely buyers, contacted directly'] },
+                  { label: 'What buyers see', cells: ['Last year’s numbers', 'Defensible earnings plus a value creation plan'] },
+                  { label: 'Screening', cells: ['Often light', 'NDA, proof of funds and fit before your name is shared'] },
+                  { label: 'Comparing offers', cells: ['Headline price', 'Cash at closing, earn-outs, seller financing and your role after the sale'] },
+                ]}
+              />
+          }
+        />
       </Section>
 
       <Section labelledBy="process-heading">
@@ -174,21 +179,14 @@ export default async function SellYourBusiness() {
         <TwoColumnSplit
           align="start"
           first={
-            <>
-              <h2 id="confidential-heading" className="font-heading text-h2-sm font-bold">Confidential from the first conversation</h2>
-              <p className="text-body"><strong className="text-ink">1. Anonymous profile.</strong> Buyers first see a summary with no name, no town and nothing that identifies you.</p>
-              <p className="text-body"><strong className="text-ink">2. Signed and screened.</strong> Interested buyers sign an NDA and show they can fund the deal.</p>
-              <p className="text-body"><strong className="text-ink">3. Your OK, every time.</strong> Your name goes to a buyer only after you approve that buyer.</p>
-            </>
+            <h2 id="confidential-heading" className="font-heading text-h2 font-bold text-balance">Confidential from the first conversation</h2>
           }
           second={
-            <PriceList
-              items={[
-                { label: 'Value snapshot and first conversation', price: 'Free', free: true },
-                { label: 'Preparation and marketing', price: <Placeholder>ENGAGEMENT FEE, IF ANY</Placeholder> },
-                { label: 'When the sale closes', price: <Placeholder>SUCCESS FEE TERMS</Placeholder> },
-              ]}
-            />
+            <>
+              <p className="text-lg text-body"><strong className="text-ink">1. Anonymous profile.</strong> Buyers first see a summary with no name, no town and nothing that identifies you.</p>
+              <p className="text-lg text-body"><strong className="text-ink">2. Signed and screened.</strong> Interested buyers sign an NDA and show they can fund the deal.</p>
+              <p className="text-lg text-body"><strong className="text-ink">3. Your OK, every time.</strong> Your name goes to a buyer only after you approve that buyer.</p>
+            </>
           }
         />
       </Section>
