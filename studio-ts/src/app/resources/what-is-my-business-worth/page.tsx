@@ -7,9 +7,7 @@ import {
   ArticleColumn,
   ArticleHeader,
   ArticleNote,
-  ArticlePhotoFrame,
   CtaBand,
-  PhotoBlock,
   SiteButton,
   SiteShell,
   SnapshotPrompt,
@@ -58,17 +56,10 @@ export default function WhatIsMyBusinessWorth() {
         <ArticleHeader
           topic={{ label: 'Valuation guide' }}
           title="What is my business worth?"
+          backdrop="/images/site/valuation-guide-factory.jpg"
+          backdropTone="ink"
           lead="Your business is worth more than a formula. Earnings matter, but so do the quality of those earnings, the role you play and the risks a buyer will inherit."
         />
-
-        <ArticlePhotoFrame>
-          <PhotoBlock
-            ratio="banner"
-            src="/images/site/valuation-guide-factory.jpg"
-            alt="A large, empty factory hall with light at the far end"
-            placeholder="an owner going over the numbers with an advisor"
-          />
-        </ArticlePhotoFrame>
 
         <ArticleColumn className="text-article">
           <h2 className={h2}>What influences business value</h2>

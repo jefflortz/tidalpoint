@@ -20,6 +20,7 @@ export function ArticleHeader({
   lead,
   byline,
   backdrop,
+  backdropTone = 'marsh',
 }: {
   topic: { label: string; href?: string }
   title: React.ReactNode
@@ -27,6 +28,7 @@ export function ArticleHeader({
   byline?: React.ReactNode
   /** The article photo, shown faintly behind a salt marsh band (Idea 5). */
   backdrop?: string
+  backdropTone?: 'ink' | 'marsh'
 }) {
   const dark = Boolean(backdrop)
   const link = dark ? darkTextLink : articleTextLink
@@ -64,7 +66,7 @@ export function ArticleHeader({
   )
   if (!backdrop) return header
   return (
-    <div className="relative isolate overflow-hidden bg-salt-marsh">
+    <div className={clsx('relative isolate overflow-hidden', backdropTone === 'ink' ? 'bg-ink' : 'bg-salt-marsh')}>
       <PhotoBackdrop src={backdrop} priority />
       {header}
     </div>

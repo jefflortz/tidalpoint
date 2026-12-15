@@ -42,11 +42,12 @@ export default async function SellYourBusiness() {
       <PageOpening
         eyebrow="Selling your business"
         title="How we raise your sale price"
+        backdrop={{ src: '/images/site/library/pipelines.jpg', tone: 'ink' }}
         lead="Every business has value levers. Some are already working, and buyers just can’t see them. Others can be fixed before you list. We find both, put them in front of the right buyers, and manage the sale through closing. Jeff Lortz leads every sale personally."
         actions={
           <>
-            <SiteButton href={primaryAction.href}>{primaryAction.label}</SiteButton>
-            <SiteButton href={snapshotAction.href} variant="text">Or get your free value snapshot</SiteButton>
+            <SiteButton href={primaryAction.href} variant="light">{primaryAction.label}</SiteButton>
+            <SiteButton href={snapshotAction.href} variant="text-light">Or get your free value snapshot</SiteButton>
           </>
         }
         aside={

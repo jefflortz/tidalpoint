@@ -73,7 +73,7 @@ export default async function Home() {
       <section className="relative isolate overflow-hidden bg-salt-marsh text-white" aria-labelledby="home-heading">
         <PhotoBackdrop src="/images/site/home-hvac-ductwork.jpg" priority />
         <SiteContainer className="relative flex flex-col gap-5 py-20 sm:gap-6 sm:py-24 lg:py-28">
-          <p className="text-small font-semibold text-cranberry-light">Business brokerage · Southeastern New England</p>
+          <p className="text-small font-semibold text-on-dark">Business brokerage · Southeastern New England</p>
           <h1 id="home-heading" className="max-w-[56rem] font-heading text-display font-bold text-balance">
             Your business is worth more than last year’s earnings.
           </h1>

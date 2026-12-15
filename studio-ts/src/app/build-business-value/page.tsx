@@ -11,7 +11,6 @@ import {
   InsightsStrip,
   OpeningCard,
   PageOpening,
-  PhotoBlock,
   Placeholder,
   PriceList,
   ProcessSteps,
@@ -51,11 +50,12 @@ export default async function BuildBusinessValue() {
       <PageOpening
         eyebrow="Planning ahead · Selling in three to five years"
         title="Build the value now. Sell it when you’re ready."
+        backdrop={{ src: '/images/site/library/scaffolding.jpg', tone: 'marsh' }}
         lead="With a few years before a sale, you can pull bigger levers: grow earnings, reduce how much the business depends on you, and make it easier to buy. A Tidal Point value creation advisor works alongside you, and when the time comes, we sell it."
         actions={
           <>
-            <SiteButton href={planningAction.href}>{planningAction.label}</SiteButton>
-            <SiteButton href={snapshotAction.href} variant="text">Or get your free value snapshot</SiteButton>
+            <SiteButton href={planningAction.href} variant="light">{planningAction.label}</SiteButton>
+            <SiteButton href={snapshotAction.href} variant="text-light">Or get your free value snapshot</SiteButton>
           </>
         }
         aside={
@@ -70,17 +70,6 @@ export default async function BuildBusinessValue() {
           />
         }
       />
-
-      <div className="bg-cedar">
-        <SiteContainer className="pb-16 lg:pb-[4.5rem]">
-          <PhotoBlock
-            ratio="wide"
-            src="/images/site/planning-ahead-construction.jpg"
-            alt="Workers on scaffolding as a new building goes up, with a crane against the evening sky"
-            placeholder="an owner working with their team, e.g. a planning session in a South Coast shop office"
-          />
-        </SiteContainer>
-      </div>
 
       <Section labelledBy="engagement-heading">
         <div className="flex flex-col gap-10">

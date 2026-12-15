@@ -11,7 +11,16 @@ export type TopicTab = { label: string; href: string; current: boolean }
  * The Insights hub's topic filter (mockup: Insights). Real links, so each
  * filtered list has its own address and works without JavaScript.
  */
-export function TopicTabs({ tabs, label = 'Topics' }: { tabs: TopicTab[]; label?: string }) {
+export function TopicTabs({
+  tabs,
+  label = 'Topics',
+  dark = false,
+}: {
+  tabs: TopicTab[]
+  label?: string
+  /** On an ink or salt marsh band. */
+  dark?: boolean
+}) {
   return (
     <nav aria-label={label}>
       <ul className="flex flex-wrap gap-2.5">
@@ -22,10 +31,14 @@ export function TopicTabs({ tabs, label = 'Topics' }: { tabs: TopicTab[]; label?
               scroll={false}
               aria-current={tab.current ? 'page' : undefined}
               className={clsx(
-                'inline-flex min-h-11 items-center rounded-full border px-4 text-small font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-salt-marsh',
-                tab.current
-                  ? 'border-ink bg-ink text-white'
-                  : 'border-muted/70 bg-white text-ink hover:border-ink',
+                'inline-flex min-h-11 items-center rounded-full border px-4 text-small font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2',
+                dark
+                  ? tab.current
+                    ? 'border-white bg-white text-ink focus-visible:outline-white'
+                    : 'border-white/70 text-white hover:border-white focus-visible:outline-white'
+                  : tab.current
+                    ? 'border-ink bg-ink text-white focus-visible:outline-salt-marsh'
+                    : 'border-muted/70 bg-white text-ink hover:border-ink focus-visible:outline-salt-marsh',
               )}
             >
               {tab.label}

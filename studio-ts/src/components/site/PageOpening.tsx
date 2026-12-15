@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 
 import { SiteContainer } from './Container'
+import { PhotoBackdrop } from './PhotoBlock'
 import { Eyebrow } from './SectionHeading'
 
 /**
@@ -14,6 +15,7 @@ export function PageOpening({
   lead,
   actions,
   aside,
+  backdrop,
   children,
   className,
 }: {
@@ -24,13 +26,33 @@ export function PageOpening({
   lead?: React.ReactNode
   actions?: React.ReactNode
   aside?: React.ReactNode
+  /**
+   * A faint photo behind a dark band (ink or salt marsh). Pass light button
+   * variants in `actions` when this is set.
+   */
+  backdrop?: { src: string; tone?: 'ink' | 'marsh' }
   /** Extra content under the opening (e.g. the home page’s two path cards). */
   children?: React.ReactNode
   className?: string
 }) {
+  const dark = Boolean(backdrop)
+  const tone = backdrop?.tone ?? 'ink'
   return (
-    <section className={clsx('bg-cedar text-ink', className)}>
-      <SiteContainer className="flex flex-col gap-12 pt-14 pb-16 sm:pt-16 lg:pt-20 lg:pb-[4.5rem]">
+    <section
+      className={clsx(
+        dark
+          ? ['relative isolate overflow-hidden text-white', tone === 'marsh' ? 'bg-salt-marsh' : 'bg-ink']
+          : 'bg-cedar text-ink',
+        className,
+      )}
+    >
+      {backdrop && <PhotoBackdrop src={backdrop.src} priority />}
+      <SiteContainer
+        className={clsx(
+          'flex flex-col gap-12 pt-14 pb-16 sm:pt-16 lg:pt-20 lg:pb-[4.5rem]',
+          dark && 'relative lg:pt-24 lg:pb-24',
+        )}
+      >
         <div
           className={clsx(
             'flex flex-col gap-12',
@@ -38,14 +60,19 @@ export function PageOpening({
           )}
         >
           <div className={clsx('flex min-w-0 flex-col gap-5 sm:gap-6', aside ? 'lg:flex-[1.4]' : 'max-w-[55rem]')}>
-            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-            <Title className="font-heading text-display font-bold text-balance">{title}</Title>
-            {lead && <p className="max-w-[47.5rem] text-lead text-body">{lead}</p>}
+            {eyebrow && (
+              // Cranberry light fails contrast on salt marsh over a photo; use soft white there.
+              <Eyebrow dark={dark} className={clsx(dark && tone === 'marsh' && 'text-on-dark!')}>
+                {eyebrow}
+              </Eyebrow>
+            )}
+            <Title className={clsx('font-heading text-display font-bold text-balance', dark && 'text-white')}>{title}</Title>
+            {lead && <p className={clsx('max-w-[47.5rem] text-lead', dark ? 'text-on-dark' : 'text-body')}>{lead}</p>}
             {actions && (
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-1">{actions}</div>
             )}
           </div>
-          {aside && <div className="min-w-0 lg:max-w-[27.5rem] lg:flex-1">{aside}</div>}
+          {aside && <div className="min-w-0 text-ink lg:max-w-[27.5rem] lg:flex-1">{aside}</div>}
         </div>
         {children}
       </SiteContainer>

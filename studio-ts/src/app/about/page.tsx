@@ -51,6 +51,7 @@ export default function About() {
       <PageOpening
         eyebrow="About Tidal Point Partners"
         title="A business brokerage built to get owners the highest price their business can support."
+        backdrop={{ src: '/images/site/library/empty-office.jpg', tone: 'marsh' }}
         lead="We work with owners of trades, service, distribution and light manufacturing businesses across Southeastern New England, most with $1–5M in revenue. Some are ready to sell now. Others are three to five years out and want to build value first. We sell businesses, and we help owners make them worth more before they do."
       />
 

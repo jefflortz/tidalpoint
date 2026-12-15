@@ -50,11 +50,12 @@ export default async function LocationsPage() {
       <PageOpening
         eyebrow="Where we work"
         title="Selling a business in Southern New England"
+        backdrop={{ src: '/images/site/library/conveyor.jpg', tone: 'marsh' }}
         lead="We’re based in Plymouth and work with owners across the South Coast, the South Shore, Cape Cod and the rest of Southeastern New England. Local buyers, local lenders and local conditions all shape what a business will sell for."
         actions={
           <>
-            <SiteButton href={primaryAction.href}>{primaryAction.label}</SiteButton>
-            <SiteButton href={snapshotAction.href} variant="text">
+            <SiteButton href={primaryAction.href} variant="light">{primaryAction.label}</SiteButton>
+            <SiteButton href={snapshotAction.href} variant="text-light">
               Or get your free value snapshot
             </SiteButton>
           </>

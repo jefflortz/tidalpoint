@@ -47,6 +47,7 @@ export default function AssessmentPage() {
       <PageOpening
         eyebrow="Free Business Value Snapshot"
         title="What is your business worth today, and what could raise it?"
+        backdrop={{ src: '/images/site/library/calculator.jpg', tone: 'ink' }}
         lead={
           <>
             Answer a few minutes of questions and your free snapshot report appears instantly: a value range, what a buyer would notice and the levers most likely to raise your price. Want more? Schedule a detailed review and we’ll go through the numbers with you on a call.
@@ -54,8 +55,8 @@ export default function AssessmentPage() {
         }
         actions={
           <div className="flex flex-col gap-3">
-            <SiteButton href={start} className="self-start">Start your snapshot</SiteButton>
-            <p className="text-small text-muted">Free. Private unless you choose to share it. Not a formal appraisal.</p>
+            <SiteButton href={start} variant="light" className="self-start">Start your snapshot</SiteButton>
+            <p className="text-small text-on-dark">Free. Private unless you choose to share it. Not a formal appraisal.</p>
           </div>
         }
         aside={<SnapshotSample />}
