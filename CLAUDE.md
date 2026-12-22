@@ -58,7 +58,7 @@ Corners use `rounded-card` (10px). The old `tidal-*` colors and the Cormorant fo
 
 Build pages from the shared blocks in `studio-ts/src/components/site/` (exported from `index.ts`). Preview them all at `/design-system` (hidden from search, not available on production).
 
-Header, footer, page opening (with optional side card), section heading (with optional lead line), two-column split, card row, comparison table, numbered process steps, value chart, FAQ list, insights strip, photo block, closing call-to-action band, contact form, value snapshot request form, sample snapshot card (fictional example), timeline lanes, price list ("How you pay"), client quote box, placeholder marker, article layout (header, reading column, notes) and article body, insights topic tabs, featured article and article cards, in-article snapshot prompt, newsletter sign-up, location page opening, towns box, region cards, labeled steps ("Step 1, Step 2…"), person badge, policy text (`Prose`), small photo beside a point (`PhotoThumb`), faint photo behind a dark band (`Section backdrop`, `ArticleHeader backdrop`) photo tops on cards (`Card photo`) and overlapping before/after sheets (`ListingSheets`).
+Header, footer, page opening (with optional side card), section heading (with optional lead line), two-column split, card row, comparison table, numbered process steps, value chart, FAQ list, insights strip, photo block, closing call-to-action band, contact form, value snapshot request form, sample snapshot card (fictional example), timeline lanes, price list ("How you pay"), client quote box, placeholder marker, article layout (header, reading column, notes) and article body, insights topic tabs, featured article and article cards, in-article snapshot prompt, newsletter sign-up, location page opening, towns box, region cards, labeled steps ("Step 1, Step 2…"), person badge, policy text (`Prose`), small photo beside a point (`PhotoThumb`), faint photo behind a dark band (`Section backdrop`, `ArticleHeader backdrop`) photo tops on cards (`Card photo`) overlapping before/after sheets (`ListingSheets`) and a band of headline figures (`StatStrip`).
 
 If a page needs something these don't cover, extend a block or add a new one here rather than styling one-off markup on the page.
 
@@ -90,6 +90,10 @@ If a page needs something these don't cover, extend a block or add a new one her
 - Insights topics are Selling, Valuation, Value creation and Local markets (`src/lib/topics.ts`). An article whose Sanity category has one of those names is filed there; any other category counts as Value creation. A topic tab appears once it has an article.
 - Value snapshot wording (Jeff, December 2026; replaces the mockup's variations): the free snapshot report appears instantly, and a detailed review can be scheduled, where we prepare the Business Value & Options Report and go through it with the owner on a call. Use “instant snapshot report” and “schedule a detailed review” consistently.
 - Region page wording lives in `src/lib/regions.ts`. Wording marked `draft` shows as a placeholder until Jeff approves it.
+
+### Legacy Business Brokers (Jeff, December 2026)
+
+Tidal Point is licensed through Legacy Business Brokers. The license gives no automatic right to Legacy's name or logo (agreement section 2.2), so use only wording Jeff has approved. Never say or imply that Legacy backs, endorses, supervises or guarantees Tidal Point's work (section 8.2). Legacy's figures are the network's, not Tidal Point's: always label them as such. Never publish the license terms. Write “Certified Business Intermediary (Legacy Business Brokers)”, never a bare “CBI”.
 
 ## Search ranking safeguards
 

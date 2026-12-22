@@ -18,6 +18,7 @@ import {
   SiteContainer,
   SiteShell,
   SnapshotSample,
+  StatStrip,
   TimelineLanes,
   TwoColumnSplit,
   ValueChart,
@@ -85,6 +86,18 @@ export default async function Home() {
           </div>
         </SiteContainer>
       </section>
+
+      <StatStrip
+        eyebrow="The Legacy Business Brokers platform"
+        title="Tidal Point is licensed through Legacy Business Brokers, so your sale reaches a national network of buyers."
+        stats={[
+          { value: '2,400+', label: 'Registered buyers' },
+          { value: '30+', label: 'Licensed brokers nationwide' },
+          { value: '$60M+', label: 'Transaction value closed' },
+          { value: '$1M–$50M', label: 'Companies served' },
+        ]}
+        note="Network figures from Legacy Business Brokers. Tidal Point Partners is independently owned and operated."
+      />
 
       <Section tone="cedar" spacing="compact">
         <CardRow columns={2}>
@@ -249,6 +262,9 @@ export default async function Home() {
             <>
               <Eyebrow>Who you’ll work with</Eyebrow>
               <h2 id="founder-heading" className="font-heading text-h2 font-bold text-balance">Meet Jeff Lortz</h2>
+              <p className="-mt-2 text-small font-semibold text-ink">
+                Founder · Certified Business Intermediary (Legacy Business Brokers)
+              </p>
               <p className="text-lead text-body">
                 Most brokers list your business and wait for offers. Jeff ran two private-equity-backed companies and
                 worked through acquisitions and an IPO, so he knows what buyers pay for and what they discount. He uses

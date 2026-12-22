@@ -78,8 +78,8 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-3 border-t border-white/15 pt-5 text-caption sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Tidal Point Partners is a DBA of Agile Operator, LLC. Value ranges are estimates, not
-            formal appraisals.
+            Tidal Point Partners is a DBA of Agile Operator, LLC, independently owned and operated, and
+            licenses the Legacy Business Brokers platform. Value ranges are estimates, not formal appraisals.
           </p>
           <ul className="flex gap-5">
             <li>
