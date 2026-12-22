@@ -11,7 +11,6 @@ import {
   ListingSheets,
   PhotoBackdrop,
   PhotoThumb,
-  Placeholder,
   QuoteBox,
   Section,
   SectionHeading,
@@ -229,10 +228,7 @@ export default async function Home() {
               <p>Nothing goes to a buyer without your OK, and we’ll tell you plainly what the market will and won’t pay for.</p>
             </Card>
           </CardRow>
-          <QuoteBox
-            quote={<Placeholder>A short quote from a client or referral partner.</Placeholder>}
-            attribution={<Placeholder>Name, Title, Company, Town</Placeholder>}
-          />
+          {/* Client quote hidden until Jeff has a real, approved quote (Dec 22). Add back with <QuoteBox quote=… attribution=… />. */}
         </div>
       </Section>
 

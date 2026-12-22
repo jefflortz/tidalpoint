@@ -157,10 +157,7 @@ export default function About() {
               <p>What you tell us stays with us. Nothing goes to a buyer or partner without your written OK.</p>
             </Card>
           </CardRow>
-          <QuoteBox
-            quote={<Placeholder>A short quote from a client or referral partner.</Placeholder>}
-            attribution={<Placeholder>Name, Title, Company, Town</Placeholder>}
-          />
+          {/* Client quote hidden until Jeff has a real, approved quote (Dec 22). Add back with <QuoteBox quote=… attribution=… />. */}
         </div>
       </Section>
 
