@@ -126,12 +126,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
             <p className="text-lead text-body">
               <Copy value={region.buyers} />
             </p>
-            <p className="text-lead text-body">
-              <Placeholder>
-                LOCAL MARKET NOTE: buyer types active in the region, lender appetite, recent local deals you can
-                reference.
-              </Placeholder>
-            </p>
+            {/* Local market note hidden until Jeff writes one per region (Dec 22). */}
           </div>
           {towns.length > 0 && (
             <div className="min-w-0 lg:flex-[1_1_21rem] lg:self-start">

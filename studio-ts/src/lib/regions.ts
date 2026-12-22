@@ -30,7 +30,8 @@ export type Region = {
   seoDescription: string
 }
 
-const draft = (text: string): RegionText => ({ draft: true, text })
+/** For new region wording that still needs Jeff’s approval. */
+export const draft = (text: string): RegionText => ({ draft: true, text })
 const approved = (text: string): RegionText => ({ draft: false, text })
 
 /** Same for every region (mockup: Location). */
@@ -95,7 +96,7 @@ export const regions: Region[] = [
       alt: 'Historic clapboard houses with black shutters, flower boxes and flags along a street in Plymouth',
     },
     title: 'Selling a business in Plymouth and on the South Shore',
-    intro: draft(
+    intro: approved(
       'From Plymouth and Kingston to Duxbury, Marshfield and Hingham, the South Shore’s trades and service businesses have buyers who know the area. We help you reach them, and get paid for what your business can become.',
     ),
     buyersTitle: 'What South Shore buyers look for',
@@ -103,7 +104,7 @@ export const regions: Region[] = [
     buyers: approved(
       'In a trades or service business, the owner often handles quoting, dispatch, and the customer relationships that matter most. Start by checking what would keep working if you stepped away for a month.',
     ),
-    removeDiscounts: draft(
+    removeDiscounts: approved(
       'Quoting, dispatch and key customer relationships moved off the owner and written down before buyers ask.',
     ),
     insightsTitle: 'Insights for South Shore owners',
@@ -124,7 +125,7 @@ export const regions: Region[] = [
       position: 'center top',
     },
     title: 'Selling a business on Cape Cod',
-    intro: draft(
+    intro: approved(
       'From Bourne and Falmouth to Barnstable, Yarmouth and Mashpee, year-round Cape businesses have buyers who know the area. We help you reach them, and get paid for what your business can become.',
     ),
     buyersTitle: 'What Cape Cod buyers look for',
@@ -132,7 +133,7 @@ export const regions: Region[] = [
     buyers: approved(
       'For a Cape business with a busy season, a full-year profit figure only tells part of the story. Put monthly earnings, off-season cash needs, and plans for retaining key staff side by side.',
     ),
-    removeDiscounts: draft(
+    removeDiscounts: approved(
       'Seasonal earnings, off-season cash needs and plans for key staff, laid out before buyers ask.',
     ),
     insightsTitle: 'Insights for Cape Cod owners',
@@ -153,14 +154,14 @@ export const regions: Region[] = [
       position: 'center 40%',
     },
     title: 'Selling a business in Southeastern New England',
-    intro: draft(
+    intro: approved(
       'We’re based in Plymouth and work with owners across Southeastern Massachusetts, Bristol County and Rhode Island. Wherever your business is in the region, we help you reach the buyers who know it, and get paid for what your business can become.',
     ),
     buyersTitle: 'What buyers in the region look for',
-    buyers: draft(
+    buyers: approved(
       'Wherever the business is, buyers look for earnings they can check, a team that keeps the work moving without the owner, and customers who will stay after the sale. Pull those records together before you go to market.',
     ),
-    removeDiscounts: draft(
+    removeDiscounts: approved(
       'Financial records, key-person know-how and customer relationships, sorted before buyers ask.',
     ),
     insightsTitle: 'Insights for owners in the region',
