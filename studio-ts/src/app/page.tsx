@@ -252,7 +252,7 @@ export default async function Home() {
               <h2 id="founder-heading" className="font-heading text-h2 font-bold text-balance">Meet Jeff Lortz</h2>
               <p className="text-lead text-body">
                 Jeff leads every sale personally. Before founding Tidal Point, he ran companies for private-equity owners,
-                where the job was to grow what the business was worth and to answer to investors on it.
+                where the job was to grow what the business was worth.
               </p>
               <div className="text-ink">
                 <Checklist
