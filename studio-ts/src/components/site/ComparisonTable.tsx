@@ -23,6 +23,7 @@ export function ComparisonTable({
   rows,
   rowLabelHeading,
   surface = 'white',
+  variant = 'boxed',
 }: {
   caption: string
   showCaption?: boolean
@@ -32,16 +33,24 @@ export function ComparisonTable({
   rowLabelHeading?: string
   /** Background of the table: white on cedar sections, cedar on white sections. */
   surface?: 'white' | 'cedar'
+  /**
+   * `boxed` (default): a filled panel. `ruled`: thin rules on the section
+   * background, a dark rule under the headings (Selling page, Direction B).
+   */
+  variant?: 'boxed' | 'ruled'
 }) {
   const hasRowLabels = rows.some((row) => row.label)
-  const surfaceClass = surface === 'white' ? 'bg-white' : 'bg-cedar'
+  const ruled = variant === 'ruled'
+  const surfaceClass = ruled ? '' : surface === 'white' ? 'bg-white' : 'bg-cedar'
+  const pad = ruled ? 'px-4 py-3.5 first:pl-0' : 'px-5 py-4'
 
   return (
     <div>
       {/* Wide screens: a real table */}
       <table
         className={clsx(
-          'hidden w-full border-separate border-spacing-0 overflow-clip rounded-lg text-left text-copy sm:table',
+          'hidden w-full border-separate border-spacing-0 text-left text-copy sm:table',
+          !ruled && 'overflow-clip rounded-lg',
           surfaceClass,
         )}
       >
@@ -51,7 +60,7 @@ export function ComparisonTable({
         <thead>
           <tr>
             {hasRowLabels && (
-              <th scope="col" className="border-b border-line px-5 py-4">
+              <th scope="col" className={clsx(pad, ruled ? 'border-b-2 border-ink' : 'border-b border-line')}>
                 <span className="sr-only">{rowLabelHeading ?? 'Topic'}</span>
               </th>
             )}
@@ -60,11 +69,16 @@ export function ComparisonTable({
                 key={column.label}
                 scope="col"
                 className={clsx(
-                  'border-b px-5 py-4 font-heading font-bold',
-                  column.highlight
-                    ? 'border-salt-marsh bg-salt-marsh text-white'
-                    : clsx('border-line', hasRowLabels ? 'text-muted' : 'text-ink'),
-                  hasRowLabels && 'text-lg',
+                  pad,
+                  ruled
+                    ? ['border-b-2 border-ink text-small font-semibold', column.highlight ? 'text-salt-marsh' : 'text-muted']
+                    : [
+                        'border-b font-heading font-bold',
+                        column.highlight
+                          ? 'border-salt-marsh bg-salt-marsh text-white'
+                          : clsx('border-line', hasRowLabels ? 'text-muted' : 'text-ink'),
+                        hasRowLabels && 'text-lg',
+                      ],
                 )}
               >
                 {column.label}
@@ -78,7 +92,7 @@ export function ComparisonTable({
               {hasRowLabels && (
                 <th
                   scope="row"
-                  className="border-b border-line px-5 py-4 align-top font-semibold group-last:border-b-0"
+                  className={clsx(pad, 'border-b border-line align-top font-semibold', !ruled && 'group-last:border-b-0')}
                 >
                   {row.label}
                 </th>
@@ -90,8 +104,10 @@ export function ComparisonTable({
                   <td
                     key={cellIndex}
                     className={clsx(
-                      'border-b border-line px-5 py-4 align-top group-last:border-b-0',
-                      column?.highlight ? 'bg-marsh-tint text-ink' : firstPlain ? 'text-ink' : 'text-body',
+                      pad,
+                      'border-b border-line align-top',
+                      !ruled && 'group-last:border-b-0',
+                      column?.highlight ? 'bg-marsh-tint text-ink' : firstPlain ? clsx('text-ink', ruled && 'font-semibold') : 'text-body',
                     )}
                   >
                     {cell}
@@ -108,7 +124,7 @@ export function ComparisonTable({
         <p className="sr-only">{caption}</p>
         <ul className="flex flex-col gap-3">
           {rows.map((row, rowIndex) => (
-            <li key={rowIndex} className={clsx('rounded-lg p-5', surfaceClass)}>
+            <li key={rowIndex} className={clsx(ruled ? 'border-t border-line pt-4' : ['rounded-lg p-5', surfaceClass])}>
               {row.label && <p className="mb-3 font-heading font-bold">{row.label}</p>}
               <dl className="flex flex-col gap-3">
                 {row.cells.map((cell, cellIndex) => {

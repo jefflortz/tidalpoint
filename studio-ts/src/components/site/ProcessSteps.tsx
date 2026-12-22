@@ -73,8 +73,8 @@ export function ProcessSteps({
       <ol className={clsx('grid grid-cols-1 border-t-2 border-ink sm:grid-cols-2', cols, className)}>
         {steps.map((step, index) => (
           <li key={index} className="flex flex-col gap-2 pt-6 pb-2 sm:pr-6">
-            <p aria-hidden="true" className="font-heading text-sm font-bold text-salt-marsh">
-              Step {index + 1}
+            <p aria-hidden="true" className={clsx('font-heading text-sm font-bold', numbering === 'padded' ? 'text-cranberry' : 'text-salt-marsh')}>
+              {numbering === 'padded' ? label(index) : <>Step {index + 1}</>}
             </p>
             <StepHeading className="font-heading text-[1.3125rem] leading-tight font-bold">
               <span className="sr-only">Step {index + 1}: </span>

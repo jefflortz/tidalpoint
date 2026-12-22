@@ -7,12 +7,10 @@ import { PageSchema } from '@/components/PageSchema'
 import {
   ComparisonTable,
   CtaBand,
-  Eyebrow,
   FaqList,
   InsightsStrip,
   OpeningCard,
   PageOpening,
-  PhotoThumb,
   ProcessSteps,
   Section,
   SiteButton,
@@ -20,6 +18,7 @@ import {
   TwoColumnSplit,
   primaryAction,
   snapshotAction,
+  LeverHeading,
 } from '@/components/site'
 import { getInsightLinks } from '@/lib/insight-links'
 import { getFaqSchema } from '@/lib/faq-schema'
@@ -39,9 +38,9 @@ export default async function SellYourBusiness() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <PageOpening
-        eyebrow="Selling your business"
+        eyebrow="Business brokerage · Ready to sell"
         title="How we raise your sale price"
-        backdrop={{ src: '/images/site/library/pipelines.jpg', tone: 'ink' }}
+        photo={{ src: '/images/site/library/delivery-truck.jpg', position: 'center 60%' }}
         lead="Every business has value levers. Some are already working, and buyers just can’t see them. Others can be fixed before you list. We find both, put them in front of the right buyers, and manage the sale through closing. Jeff Lortz leads every sale personally."
         actions={
           <>
@@ -68,20 +67,14 @@ export default async function SellYourBusiness() {
           align="start"
           first={
             <>
-              <div className="flex items-center gap-5">
-                <PhotoThumb src="/images/site/library/flanges.jpg" />
-                <div className="flex flex-col gap-2">
-                  <Eyebrow>Lever 1</Eyebrow>
-                  <h2 id="lever-1-heading" className="font-heading text-h2 font-bold">Remove the discounts</h2>
-                </div>
-              </div>
+              <LeverHeading number={1} id="lever-1-heading" title="Remove the discounts" />
               <p className="text-lg text-body">Buyers mark down anything that looks risky or unproven. Many of those discounts can be fixed in a short preparation sprint before the business is listed, without delaying your sale for years.</p>
             </>
           }
           second={
             <ComparisonTable
               caption="What a buyer discounts, and what we do before listing"
-              surface="cedar"
+              variant="ruled"
               columns={[{ label: 'What a buyer discounts' }, { label: 'What we do before listing' }]}
               rows={[
                 { cells: ['Key customers only know the owner', 'Introduce and document the team’s role in each relationship'] },
@@ -99,13 +92,7 @@ export default async function SellYourBusiness() {
         <TwoColumnSplit
           first={
             <>
-              <div className="flex items-center gap-5">
-                <PhotoThumb src="/images/site/library/scaffolding.jpg" />
-                <div className="flex flex-col gap-2">
-                  <Eyebrow dark>Lever 2</Eyebrow>
-                  <h2 id="lever-2-heading" className="font-heading text-h2 font-bold">Sell the upside</h2>
-                </div>
-              </div>
+              <LeverHeading number={2} id="lever-2-heading" title="Sell the upside" dark />
               <p className="text-lg text-on-dark">Buyers pay for what they believe they can do with a business. Most listings leave them to work that out alone. We build a value creation plan into your sale package, so buyers see a specific, credible path to growth and compete on it.</p>
               <p className="text-on-dark">If you have some time before you list, you can start on parts of the plan yourself. Progress a buyer can see is worth more than a promise.</p>
             </>
@@ -134,13 +121,7 @@ export default async function SellYourBusiness() {
           align="start"
           first={
             <>
-              <div className="flex items-center gap-5">
-                <PhotoThumb src="/images/site/library/converging-pipes.jpg" />
-                <div className="flex flex-col gap-2">
-                  <Eyebrow>Lever 3</Eyebrow>
-                  <h2 id="lever-3-heading" className="font-heading text-h2 font-bold">Create competition</h2>
-                </div>
-              </div>
+              <LeverHeading number={3} id="lever-3-heading" title="Create competition" />
               <p className="text-lg text-body">A listing waits for whoever calls. We go looking for the buyers most likely to value your business, screen them before your name is shared, and compare offers on what you actually take home. Through the Legacy Business Brokers platform, we can put your business in front of more than 2,400 registered buyers, under NDA.</p>
             </>
           }
@@ -148,6 +129,7 @@ export default async function SellYourBusiness() {
               <ComparisonTable
                 caption="A typical listing compared with Tidal Point"
                 rowLabelHeading="Topic"
+                variant="ruled"
                 columns={[{ label: 'A typical listing' }, { label: 'Tidal Point', highlight: true }]}
                 rows={[
                   { label: 'Who finds buyers', cells: ['Whoever answers the ad', 'A researched list of likely buyers, contacted directly'] },
@@ -176,19 +158,18 @@ export default async function SellYourBusiness() {
       </Section>
 
       <Section tone="cedar" labelledBy="confidential-heading">
-        <TwoColumnSplit
-          align="start"
-          first={
-            <h2 id="confidential-heading" className="font-heading text-h2 font-bold text-balance">Confidential from the first conversation</h2>
-          }
-          second={
-            <>
-              <p className="text-lg text-body"><strong className="text-ink">1. Anonymous profile.</strong> Buyers first see a summary with no name, no town and nothing that identifies you.</p>
-              <p className="text-lg text-body"><strong className="text-ink">2. Signed and screened.</strong> Interested buyers sign an NDA and show they can fund the deal.</p>
-              <p className="text-lg text-body"><strong className="text-ink">3. Your OK, every time.</strong> Your name goes to a buyer only after you approve that buyer.</p>
-            </>
-          }
-        />
+        <div className="flex flex-col gap-8">
+          <h2 id="confidential-heading" className="font-heading text-h2 font-bold text-balance">Confidential from the first conversation</h2>
+          <ProcessSteps
+            layout="labeled"
+            numbering="padded"
+            steps={[
+              { title: 'Anonymous profile', description: 'Buyers first see a summary with no name, no town and nothing that identifies you.' },
+              { title: 'Signed and screened', description: 'Interested buyers sign an NDA and show they can fund the deal.' },
+              { title: 'Your OK, every time', description: 'Your name goes to a buyer only after you approve that buyer.' },
+            ]}
+          />
+        </div>
       </Section>
 
       <Section width="narrow" labelledBy="faq-heading">
@@ -223,6 +204,7 @@ export default async function SellYourBusiness() {
       <CtaBand
         title="Find out what your levers are worth."
         lead="A confidential conversation with Jeff. Free, with no obligation."
+        photo="/images/people/jeff-lortz-2026.jpg"
       />
     </SiteShell>
   )

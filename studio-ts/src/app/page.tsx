@@ -39,8 +39,8 @@ export const metadata: Metadata = {
   },
 }
 
-// On the home page the delivery truck illustrates “Ready to sell”, so
-// Workforce productivity uses the conveyor here (Jeff, December 2026).
+// Workforce productivity uses the conveyor on the home page, as in the
+// approved mockup (Jeff, December 2026).
 const homeLevers = levers.map((lever) =>
   lever.title === 'Workforce productivity' ? { ...lever, photo: '/images/site/library/conveyor.jpg' } : lever,
 )
@@ -114,7 +114,7 @@ export default async function Home() {
           <CardRow columns={2}>
             <Card
               tone="white"
-              photo="/images/site/library/delivery-truck.jpg"
+              photo="/images/site/library/factory-hall.jpg"
               photoTreatment="natural"
               photoSize="large"
               eyebrow="Ready to sell"
