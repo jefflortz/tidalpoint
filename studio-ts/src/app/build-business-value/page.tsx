@@ -11,19 +11,16 @@ import {
   InsightsStrip,
   OpeningCard,
   PageOpening,
-  Placeholder,
-  PriceList,
   ProcessSteps,
   Section,
   SectionHeading,
   SiteButton,
   SiteContainer,
   SiteShell,
-  TwoColumnSplit,
   planningAction,
   snapshotAction,
 } from '@/components/site'
-import { buildFaq, buildFaqLength } from '@/lib/build-faq'
+import { buildFaq } from '@/lib/build-faq'
 import { getFaqSchema } from '@/lib/faq-schema'
 import { getInsightLinks } from '@/lib/insight-links'
 
@@ -82,8 +79,8 @@ export default async function BuildBusinessValue() {
             layout="vertical"
             steps={[
               { title: 'Value snapshot', tag: 'Free', description: 'Your range today and the levers with the most potential.' },
-              { title: 'Value plan', tag: <Placeholder>2 working sessions</Placeholder>, description: 'A three-year plan built around three to five levers, with owners, targets and what each could add to value.' },
-              { title: 'Work the plan', tag: <Placeholder>Monthly</Placeholder>, description: 'Working sessions with your advisor and your leadership team, plus a quarterly progress review.' },
+              { title: 'Value plan', tag: '2 working sessions', description: 'A three-year plan built around three to five levers, with owners, targets and what each could add to value.' },
+              { title: 'Work the plan', tag: 'Monthly', description: 'Working sessions with your advisor and your leadership team, plus a quarterly progress review.' },
               { title: 'Annual re-valuation', tag: 'Every year', description: 'We re-value the business so you can see what the work has added.' },
               { title: 'Sell with Tidal Point', tag: 'When you’re ready', description: 'Your progress and the remaining plan go into the sale package, so buyers pay for both.' },
             ]}
@@ -108,26 +105,12 @@ export default async function BuildBusinessValue() {
         </div>
       </Section>
 
-      <Section labelledBy="advisor-heading">
-        <TwoColumnSplit
-          align="start"
-          first={
-            <>
-              <h2 id="advisor-heading" className="font-heading text-h2-sm font-bold">Your advisor</h2>
-              <p className="text-lg text-body">Tidal Point’s value creation advisors are former owners and senior operators. They work with you and your leadership team, not just with reports. Every engagement is connected to the eventual sale, so the work focuses on what a buyer will pay for.</p>
-              <p><Placeholder>Advisor names and short backgrounds</Placeholder></p>
-            </>
-          }
-          second={
-            <PriceList
-              items={[
-                { label: 'Value snapshot', price: 'Free', free: true },
-                { label: 'Value plan', price: <Placeholder>FIXED FEE</Placeholder> },
-                { label: 'Ongoing advisory', price: <Placeholder>MONTHLY FEE</Placeholder> },
-              ]}
-            />
-          }
-        />
+      <Section width="narrow" labelledBy="advisor-heading">
+        {/* “How you pay” price list hidden until fees are set (Jeff, Dec 22). */}
+        <div className="flex flex-col gap-5">
+          <h2 id="advisor-heading" className="font-heading text-h2-sm font-bold">Your advisor</h2>
+          <p className="text-lg text-body">Tidal Point’s value creation advisors are former owners and senior operators. They work with you and your leadership team, not just with reports. Every engagement is connected to the eventual sale, so the work focuses on what a buyer will pay for.</p>
+        </div>
       </Section>
 
       <Section width="narrow" spacing="compact" labelledBy="faq-heading">
@@ -136,7 +119,6 @@ export default async function BuildBusinessValue() {
           <FaqList
             items={[
               ...buildFaq.map(([question, answer]) => ({ question, answer: <p>{answer}</p> })),
-              { question: buildFaqLength.question, answer: <p><Placeholder>TYPICAL LENGTH.</Placeholder> {buildFaqLength.answerAfterPlaceholder}</p> },
             ]}
           />
         </div>
