@@ -50,7 +50,7 @@ export default async function LocationsPage() {
       <PageOpening
         eyebrow="Where we work"
         title="Selling a business in Southern New England"
-        backdrop={{ src: '/images/site/library/conveyor.jpg', tone: 'marsh' }}
+        backdrop={{ src: '/images/site/library/warehouse-aisle.jpg', tone: 'marsh' }}
         lead="We’re based in Plymouth and work with owners across the South Coast, the South Shore, Cape Cod and the rest of Southeastern New England. Local buyers, local lenders and local conditions all shape what a business will sell for."
         actions={
           <>

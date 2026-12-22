@@ -144,7 +144,7 @@ export default function About() {
                 say what’s missing.
               </p>
             </Card>
-            <Card tone="rule" title="Your timing, your decision" photo="/images/site/library/empty-office.jpg">
+            <Card tone="rule" title="Your timing, your decision" photo="/images/site/library/conveyor.jpg">
               <p>We recommend a path. You choose it. A valuation never commits you to selling or hiring us.</p>
             </Card>
             <Card tone="rule" title="Confidential by default" photo="/images/site/library/flanges.jpg">

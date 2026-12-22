@@ -29,11 +29,11 @@ export const metadata: Metadata = { title: 'Prepare Your Business for Sale | Pla
 
 const levers = [
   ['Owner independence', '/images/site/library/empty-office.jpg', 'Move decisions, customer relationships and know-how from you to your team.'],
-  ['Recurring revenue', '/images/site/library/pipelines.jpg', 'Grow service agreements and repeat work that buyers can count on.'],
-  ['Management depth', '/images/site/library/steel-tubes.jpg', 'Build a leadership team that can run the business after the sale.'],
+  ['Recurring revenue', '/images/site/library/headset.jpg', 'Grow service agreements and repeat work that buyers can count on.'],
+  ['Management depth', '/images/site/library/modern-office.jpg', 'Build a leadership team that can run the business after the sale.'],
   ['Margins and pricing', '/images/site/library/calculator.jpg', 'Price and cost jobs so more of every sale reaches the bottom line.'],
-  ['Workforce productivity', '/images/site/library/conveyor.jpg', 'Get more from the team you have with better scheduling, tools and training.'],
-  ['Financial reporting', '/images/site/library/converging-pipes.jpg', 'Monthly numbers a buyer and lender can trust.'],
+  ['Workforce productivity', '/images/site/library/delivery-truck.jpg', 'Get more from the team you have with better scheduling, tools and training.'],
+  ['Financial reporting', '/images/site/library/paper-clips.jpg', 'Monthly numbers a buyer and lender can trust.'],
 ]
 
 export default async function BuildBusinessValue() {
