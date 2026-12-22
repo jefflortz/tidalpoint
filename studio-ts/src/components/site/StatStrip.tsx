@@ -3,25 +3,52 @@ import clsx from 'clsx'
 import { Eyebrow } from './SectionHeading'
 import { SiteContainer } from './Container'
 
+type Stat = { value: string; label: string }
+
 /**
- * A slim band of headline figures under a page opening, with a short
- * introduction and a source note. Used on the home page to introduce the
- * Legacy Business Brokers platform (Jeff, December 2026). The figures are the
- * network's, not Tidal Point's, so the source note must stay.
+ * Headline figures with a short introduction and a source note. Used on the
+ * home page to introduce the Legacy Business Brokers platform (Jeff, December
+ * 2026). The figures are the network's, not Tidal Point's, so the source note
+ * must stay.
+ *
+ * `band` (default) is its own white section with a heading. `inline` sits inside
+ * another section: the introduction on the left, figures in a row, no heading.
  */
 export function StatStrip({
+  variant = 'band',
   eyebrow,
   title,
   stats,
   note,
   className,
 }: {
+  variant?: 'band' | 'inline'
   eyebrow?: React.ReactNode
   title: React.ReactNode
-  stats: { value: string; label: string }[]
+  stats: Stat[]
   note: React.ReactNode
   className?: string
 }) {
+  if (variant === 'inline') {
+    return (
+      <div className={clsx('flex flex-col gap-4', className)}>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-baseline lg:gap-12">
+          <p className="text-small text-body lg:w-[19rem] lg:shrink-0">{title}</p>
+          <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col border-l border-line pl-5">
+                <dt className="order-2 text-small text-muted">{stat.label}</dt>
+                <dd className="order-1 font-heading text-[1.5rem] leading-tight font-semibold whitespace-nowrap text-ink sm:text-[1.875rem]">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <p className="text-caption text-muted">{note}</p>
+      </div>
+    )
+  }
   return (
     <section aria-labelledby="stat-strip-heading" className={clsx('border-b border-line bg-white', className)}>
       <SiteContainer className="flex flex-col gap-7 py-10 sm:py-12">

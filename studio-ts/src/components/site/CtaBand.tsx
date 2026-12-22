@@ -1,4 +1,5 @@
 import clsx from 'clsx'
+import Image from 'next/image'
 
 import { SiteButton, phone, primaryAction, snapshotAction } from './Button'
 import { SiteContainer } from './Container'
@@ -15,6 +16,7 @@ export function CtaBand({
   secondary = { ...snapshotAction, label: 'Or get your free value snapshot' },
   showPhone = true,
   phoneLabel,
+  photo,
   id = 'talk',
 }: {
   title: React.ReactNode
@@ -25,6 +27,8 @@ export function CtaBand({
   showPhone?: boolean
   /** Words before the phone number, e.g. “Prefer to talk?” */
   phoneLabel?: string
+  /** A small round portrait beside the heading (decorative; the heading carries the meaning). */
+  photo?: string
   id?: string
 }) {
   const headingId = `${id}-heading`
@@ -35,11 +39,16 @@ export function CtaBand({
       className={clsx('text-white', tone === 'marsh' ? 'bg-salt-marsh' : 'bg-ink')}
     >
       <SiteContainer className="flex flex-col gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between lg:py-[5.5rem]">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+        {photo && (
+          <Image src={photo} alt="" width={96} height={96} className="size-20 shrink-0 rounded-full object-cover object-[center_25%] sm:size-24" />
+        )}
         <div className="flex max-w-[40rem] flex-col gap-3">
           <h2 id={headingId} className="font-heading text-h2 font-bold text-balance">
             {title}
           </h2>
           {lead && <p className="text-lead text-on-dark">{lead}</p>}
+        </div>
         </div>
         <div className="flex flex-col items-start gap-3">
           <SiteButton href={action.href} variant="light">

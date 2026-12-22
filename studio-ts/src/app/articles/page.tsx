@@ -24,7 +24,7 @@ import { getArticles, type ArticleSummary } from '@/sanity/content'
 
 const title = 'Practical advice for owners thinking about selling, now or later'
 const description =
-  'Practical advice for owners of privately held businesses in Southern New England thinking about selling, now or later: selling, valuation and building value.'
+  'Practical advice for owners of privately held businesses in New England thinking about selling, now or later: selling, valuation and building value.'
 
 export const metadata: Metadata = {
   title: 'Insights for Business Owners',

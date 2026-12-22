@@ -19,14 +19,14 @@ import {
 import { getPersonSchema } from '../schema'
 
 const description =
-  'Tidal Point Partners is a business brokerage in Plymouth, MA, led by Jeff Lortz. We sell trades, service, distribution and light manufacturing businesses across Southern New England, and help owners build value first.'
+  'Tidal Point Partners is a business brokerage in Plymouth, MA, led by Jeff Lortz. We sell trades, service, distribution and light manufacturing businesses across New England, and help owners build value first.'
 
 export const metadata: Metadata = {
   title: { absolute: 'About Tidal Point Partners and Jeff Lortz' },
   description,
   alternates: { canonical: '/about' },
   openGraph: {
-    title: 'About Tidal Point Partners | Business Brokerage in Southern New England',
+    title: 'About Tidal Point Partners | Business Brokerage in New England',
     description,
     url: '/about',
     type: 'profile',

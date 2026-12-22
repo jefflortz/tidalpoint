@@ -1,6 +1,6 @@
 # Tidal Point Partners Claude Instructions
 
-This project is the website for Tidal Point Partners, a business brokerage for owners of privately held businesses across Southern New England. The site is broker-first, with a clear path for owners selling in two to three years. Timeline labels (Jeff, December 2026): “Ready to sell” and “Selling in 2 to 3 years”.
+This project is the website for Tidal Point Partners, a business brokerage and M&A advisory firm for owners of privately held businesses across New England (Jeff, December 2026: “New England”, not “Southern New England”, except on the Locations hub and region pages, which stay regional). The site is broker-first, with a clear path for owners selling in two to three years. Timeline labels (Jeff, December 2026): “Ready to sell” and “Selling in 2 to 3 years”.
 
 The brand should feel professional, local, warm, practical, quietly premium, and trusted.
 
@@ -83,7 +83,8 @@ If a page needs something these don't cover, extend a block or add a new one her
 - Use the mockup wording as written. Do not invent facts, figures, client quotes or results.
 - Text in square brackets in the mockups (fees, typical sale timeline, advisor names, local market notes, reply time, client quotes) is shown with the `Placeholder` component. Nothing in brackets goes live: before launch, Jeff fills each one in or the section is hidden. As a safety net, a production build fails if any page still renders a `Placeholder`.
 - The fictional HVAC example ($420K owner earnings × 2.6–3.2 = $1.09M–$1.34M) stays labeled "Fictional example" everywhere it appears.
-- Photo treatment (Jeff, December 2026): every site photo gets the cedar wash (`photo-wash` in `tailwind.css`; `PhotoBlock` applies it by default). Region photos stay as shot (`treatment="natural"`) until Jeff says otherwise, and so do people's portraits. Photos over dark bands stay faint (about 15%) so text keeps WCAG AA contrast. Site photos come from the Sanity Photo library; files live in `public/images/site/library/`.
+- Home page (Jeff, December 2026, “Direction B”): the opening uses the Plymouth street photo as shot, with Jeff’s note (`FounderNote`) overlapping it; home page photos are shown as shot (`photoTreatment="natural"`).
+- Photo treatment (Jeff, December 2026): every other site photo gets the cedar wash (`photo-wash` in `tailwind.css`; `PhotoBlock` applies it by default). Region photos stay as shot (`treatment="natural"`) until Jeff says otherwise, and so do people's portraits. Photos over dark bands stay faint (about 15%) so text keeps WCAG AA contrast. Site photos come from the Sanity Photo library; files live in `public/images/site/library/`.
 - Images: licensed stock with a commercial license only, never "Editorial use only." Until Jeff supplies files, use `PhotoBlock` placeholders of the same size and shape.
 - Logo files are in `studio-ts/public/`. Jeff's headshot appears on the About page and in the home page “Meet Jeff Lortz” section (Jeff, December 2026; that section uses `public/images/people/jeff-lortz-2026.jpg`). Don't add it anywhere else.
 - Keep existing articles and their addresses.
@@ -99,6 +100,6 @@ Tidal Point is licensed through Legacy Business Brokers. The license gives no au
 
 Every address Google already knows keeps its address or redirects permanently (301) to the closest new page, never a chain or an error. Keep `robots.ts` blocking previews and allowing the live site. Phone number (774) 203-4525 and the address must match the Google Business Profile exactly: it is a service-area profile, so the address is Plymouth, MA with no street. The full checklist is in the brief.
 
-- Every page has its own title and description about selling a business in Southern New England. Shared wording (`siteDescription`, `homeDescription`) and the search data live in `src/app/schema.ts`; region titles live in `src/lib/regions.ts`.
+- Every page has its own title and description about selling a business in New England. Shared wording (`siteDescription`, `homeDescription`) and the search data live in `src/app/schema.ts`; region titles live in `src/lib/regions.ts`.
 - Pages with questions publish FAQ markup through `getFaqSchema` (`src/lib/faq-schema.ts`). Answers that are still placeholders stay out of the markup.
 - The sitemap lists only live, indexable pages; redirected and hidden (noindex) pages stay out. `llms.txt` follows the same page list.

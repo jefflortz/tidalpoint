@@ -22,7 +22,7 @@ export async function GET() {
   const content = [
     '# Tidal Point Partners',
     '',
-    '> A business brokerage for owners of privately held businesses across Southern New England, built around one goal: the highest price your business can support.',
+    '> A business brokerage for owners of privately held businesses across New England, built around one goal: the highest price your business can support.',
     '',
     'Tidal Point Partners is based in Plymouth, Massachusetts. Jeff Lortz leads every sale personally, from preparing the business through closing. Owners selling in two to three years can work with a Tidal Point value creation advisor first, and sell with Tidal Point when they are ready. Phone: (774) 203-4525. Tidal Point Partners is not affiliated with other similarly named advisory firms.',
     '',

@@ -6,5 +6,5 @@ export const shareImage = {
   url: '/opengraph-image',
   width: 1200,
   height: 630,
-  alt: 'Tidal Point Partners: business brokerage in Southern New England',
+  alt: 'Tidal Point Partners: business brokerage in New England',
 }

@@ -15,6 +15,7 @@ export {
 } from './Button'
 export { Placeholder } from './Placeholder'
 export { StatStrip } from './StatStrip'
+export { FounderNote } from './FounderNote'
 export { SectionHeading, Eyebrow } from './SectionHeading'
 export { PageOpening, OpeningCard, Checklist } from './PageOpening'
 export { TwoColumnSplit } from './TwoColumnSplit'

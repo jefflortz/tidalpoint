@@ -59,6 +59,8 @@ export function Card({
   items,
   action,
   photo,
+  photoTreatment = 'wash',
+  photoSize = 'small',
   className,
   children,
 }: {
@@ -71,6 +73,10 @@ export function Card({
   action?: React.ReactNode
   /** A short decorative photo across the top of the card (Idea 3). */
   photo?: string
+  /** Cedar wash (default) or the photo as shot (home page, Jeff, December 2026). */
+  photoTreatment?: 'wash' | 'natural'
+  /** Height of the photo: small (default) or large. */
+  photoSize?: 'small' | 'large'
   className?: string
   children?: React.ReactNode
 }) {
@@ -128,7 +134,9 @@ export function Card({
     <div className={clsx('flex flex-col', tone === 'rule' ? 'gap-5' : 'overflow-hidden rounded-card')}>
       <div
         className={clsx(
-          'photo-wash relative h-32 shrink-0 overflow-hidden bg-photo-slot',
+          'relative shrink-0 overflow-hidden bg-photo-slot',
+          photoTreatment === 'wash' && 'photo-wash',
+          photoSize === 'large' ? 'h-48 sm:h-64' : 'h-32',
           tone === 'rule' && 'rounded-card',
         )}
       >

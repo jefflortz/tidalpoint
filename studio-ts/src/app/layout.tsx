@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   applicationName: 'Tidal Point Partners',
   title: {
     template: '%s | Tidal Point Partners',
-    default: 'Business Broker in Southern New England',
+    default: 'Business Broker in New England',
   },
   description: siteDescription,
   authors: [{ name: 'Tidal Point Partners', url: '/' }],
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: '/',
     siteName: 'Tidal Point Partners',
-    title: 'Business Broker in Southern New England | Tidal Point Partners',
+    title: 'Business Broker in New England | Tidal Point Partners',
     description: siteDescription,
     images: [shareImage],
   },

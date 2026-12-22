@@ -49,7 +49,7 @@ export function SiteFooter() {
               className="h-8 w-auto self-start"
               unoptimized
             />
-            <p>Business brokerage and value creation for owners across Southern New England.</p>
+            <p>Business brokerage and value creation for owners across New England.</p>
             <p>
               Plymouth, Massachusetts ·{' '}
               <a href={phone.href} className={linkClass}>

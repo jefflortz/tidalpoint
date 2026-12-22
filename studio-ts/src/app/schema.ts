@@ -1,5 +1,5 @@
 export const siteDescription =
-  'Tidal Point Partners is a business brokerage in Plymouth, MA, helping owners of privately held businesses across Southern New England sell for the highest price the business can support.'
+  'Tidal Point Partners is a business brokerage in Plymouth, MA, helping owners of privately held businesses across New England sell for the highest price the business can support.'
 
 export const homeDescription =
   'A business brokerage in Plymouth, MA, built around one goal: the highest price your business can support, whether you sell soon or a few years out.'
@@ -49,6 +49,7 @@ export function getOrganizationSchema() {
           'Plymouth and the South Shore',
           'Cape Cod',
           'Southeastern New England',
+          'New England',
         ].map((name) => ({ '@type': 'Place', name })),
         sameAs: [
           'https://www.linkedin.com/company/tidal-point-partners',
