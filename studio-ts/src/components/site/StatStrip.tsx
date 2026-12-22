@@ -35,7 +35,7 @@ export function StatStrip({
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col gap-1 border-t-2 border-ink pt-4">
               <dt className="order-2 text-small text-body">{stat.label}</dt>
-              <dd className="order-1 font-heading text-[2rem] leading-tight font-bold text-ink sm:text-[2.5rem]">{stat.value}</dd>
+              <dd className="order-1 font-heading text-[1.625rem] leading-tight font-bold whitespace-nowrap text-ink sm:text-[2.5rem]">{stat.value}</dd>
             </div>
           ))}
         </dl>
