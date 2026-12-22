@@ -38,7 +38,7 @@ export function TimelineLanes({ lanes, className }: { lanes: Lane[]; className?:
               return (
                 <li
                   key={stage.title}
-                  className={clsx('rounded-md px-4 py-3.5', tones[stage.tone], spans[stage.span ?? 1])}
+                  className={clsx('rounded-md px-4 py-3.5 xl:min-w-max', tones[stage.tone], spans[stage.span ?? 1])}
                 >
                   <p className="font-semibold">{stage.title}</p>
                   <p className={clsx('text-sm', dark ? 'text-on-dark' : 'text-body')}>
