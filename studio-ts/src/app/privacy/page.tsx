@@ -61,32 +61,53 @@ export default function PrivacyPolicy() {
           <h2>3. Data Sharing</h2>
           <p>
             We do not sell, trade, or rent your personal information to third parties. We may share information with
-            service providers who assist us in operating our website and conducting our business, such as our hosting
-            provider and analytics service.{' '}
-            <Placeholder>DRAFT: These include HubSpot, which stores the details you send through our forms.</Placeholder>
+            service providers who assist us in operating our website and conducting our business: our hosting and
+            database providers, Vercel and Neon; our analytics service, Google Analytics; the AI service for the
+            business value snapshot, OpenAI; and our customer records system, HubSpot.
           </p>
 
-          <h2>4. Data Security</h2>
+          <h2>4. Business value snapshot</h2>
+          <p>
+            When you use our business value snapshot at value.tidalpointpartners.com, your answers are used to prepare
+            your snapshot on the page. Nothing is saved or sent to Tidal Point Partners unless you choose to share it.
+          </p>
+          <p>
+            <strong>AI service.</strong> Some questions are chosen with the help of an AI service, OpenAI. It sees your
+            answers and your own words with any figures removed, but never your revenue or earnings figures. It does
+            not use them to train AI models, and may keep them for up to 30 days to check for misuse.
+          </p>
+          <p>
+            <strong>If you share your snapshot,</strong> we keep the snapshot, your answers and your contact details so
+            Jeff Lortz can contact you about a detailed review. Your contact details and a summary go into our customer
+            records system, HubSpot. We keep shared snapshots for 2 years after our last contact with you, unless you
+            ask us to delete them sooner.
+          </p>
+          <p>
+            To protect the service from misuse, we count how often it is used from each connection. We store only a
+            scrambled code, never your address, and clear the counts within two days.
+          </p>
+
+          <h2>5. Data Security</h2>
           <p>
             We implement appropriate technical and organizational measures to protect your information against
             unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the
             internet is completely secure.
           </p>
 
-          <h2>5. Your Rights</h2>
+          <h2>6. Your Rights</h2>
           <p>
             You have the right to access, update, or delete your personal information at any time by contacting us.
             You can also opt out of analytics tracking through your browser settings.
           </p>
 
-          <h2>6. Changes to This Policy</h2>
+          <h2>7. Changes to This Policy</h2>
           <p>
             We may update this privacy policy from time to time to reflect changes in our practices or for other
             operational, legal, or regulatory reasons. We will notify you of any material changes by updating the date
             at the bottom of this page.
           </p>
 
-          <h2>7. Contact Us</h2>
+          <h2>8. Contact Us</h2>
           <p>
             If you have questions about this privacy policy or our privacy practices, please contact us at{' '}
             <a href="mailto:info@tidalpointpartners.com">info@tidalpointpartners.com</a>
