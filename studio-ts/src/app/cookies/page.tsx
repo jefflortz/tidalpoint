@@ -2,7 +2,7 @@ import { type Metadata } from 'next'
 
 import { shareImage } from '@/lib/share-image'
 
-import { PageOpening, Placeholder, Prose, Section, SiteShell } from '@/components/site'
+import { PageOpening, Prose, Section, SiteShell } from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-// Wording kept from the existing policy. The addition marked DRAFT needs Jeff's
-// approval before launch (it covers the campaign note kept for a visit).
+// Wording kept from the existing policy. The “Visit storage” paragraph was
+// approved by Jeff in December 2026.
 export default function CookiePolicy() {
   return (
     <SiteShell>
@@ -45,15 +45,13 @@ export default function CookiePolicy() {
             .
           </p>
           <h3>
-            <Placeholder>DRAFT: Visit storage</Placeholder>
+            Visit storage
           </h3>
           <p>
-            <Placeholder>
-              DRAFT: When you visit, your browser keeps a short note of the first page you saw, the website that sent
+              When you visit, your browser keeps a short note of the first page you saw, the website that sent
               you to us and, if you came through an ad or a campaign link, which one, until you close the tab. This is not a cookie. It stays in your
               browser unless you send us a form during that visit; then it goes with the form to HubSpot, so we know
               how you found us.
-            </Placeholder>
           </p>
 
           <h2>3. Cookie Management</h2>

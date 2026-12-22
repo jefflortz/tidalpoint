@@ -2,7 +2,7 @@ import { type Metadata } from 'next'
 
 import { shareImage } from '@/lib/share-image'
 
-import { PageOpening, Placeholder, Prose, Section, SiteShell } from '@/components/site'
+import { PageOpening, Prose, Section, SiteShell } from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-// Wording kept from the existing policy. Additions marked DRAFT need Jeff's
-// approval before launch (they cover the HubSpot forms and the article sign-up).
+// Wording kept from the existing policy. The HubSpot forms, article sign-up and
+// business value snapshot paragraphs were approved by Jeff in December 2026.
 export default function PrivacyPolicy() {
   return (
     <SiteShell>
@@ -30,13 +30,11 @@ export default function PrivacyPolicy() {
             request our services. This may include your name, email address, phone number, and company information.
           </p>
           <p>
-            <Placeholder>
-              DRAFT: When you send a form on this website (Talk to us, the value snapshot request or the sign-up for
+              When you send a form on this website (Talk to us or the sign-up for
               new articles by email), your answers are sent to HubSpot, the system we use to keep track of enquiries
               and reply to you. The form also records the page you sent it from, the first page of your visit, the
               website that sent you to us, your IP address and, if you arrived through an ad or a campaign link,
               which one.
-            </Placeholder>
           </p>
           <p>
             We also automatically collect certain information about your device and how you interact with our
@@ -52,10 +50,8 @@ export default function PrivacyPolicy() {
             <li>Comply with legal obligations</li>
           </ul>
           <p>
-            <Placeholder>
-              DRAFT: If you sign up for new articles by email, we use your email address to send those emails. It is
+              If you sign up for new articles by email, we use your email address to send those emails. It is
               kept in HubSpot with any other enquiry you have sent us. You can unsubscribe at any time.
-            </Placeholder>
           </p>
 
           <h2>3. Data Sharing</h2>
