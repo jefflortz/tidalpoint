@@ -77,8 +77,10 @@ export const planningAction = {
   label: 'Talk to us about planning ahead',
   href: '/contact?journey=build',
 }
+/** Where every “start the snapshot” button goes: the live snapshot app (issue #19). Change it here only. */
+export const snapshotStartUrl = 'https://value.tidalpointpartners.com/'
 export const snapshotAction = {
   label: 'Get your free value snapshot',
-  href: '/business-value-assessment',
+  href: snapshotStartUrl,
 }
 export const phone = { display: '(774) 203-4525', href: 'tel:+17742034525' }

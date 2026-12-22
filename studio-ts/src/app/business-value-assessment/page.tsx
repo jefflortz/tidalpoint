@@ -16,6 +16,7 @@ import {
   SiteShell,
   SnapshotRequestForm,
   SnapshotSample,
+  snapshotStartUrl,
   TwoColumnSplit,
 } from '@/components/site'
 
@@ -38,7 +39,7 @@ export default function AssessmentPage() {
   if (process.env.VERCEL_ENV === 'production') {
     throw new Error('The value snapshot page still uses the stand-in request form. Connect the assessment tool before launch.')
   }
-  const start = '#start'
+  const start = snapshotStartUrl
 
   return (
     <SiteShell>
