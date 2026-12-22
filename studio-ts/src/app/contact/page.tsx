@@ -6,12 +6,11 @@ import { PageSchema } from '@/components/PageSchema'
 import {
   ContactForm,
   Eyebrow,
-  PhotoBackdrop,
+  PhoneCallout,
   ProcessSteps,
   SiteButton,
   SiteContainer,
   SiteShell,
-  phone,
   snapshotAction,
 } from '@/components/site'
 
@@ -31,19 +30,21 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
   return (
     <SiteShell>
       <PageSchema path="/contact" name="Contact Tidal Point Partners" description={description} type="ContactPage" />
-      <section className="relative isolate overflow-hidden bg-ink text-white">
-        <PhotoBackdrop src="/images/site/library/steel-tubes.jpg" priority />
-        <SiteContainer className="relative grid grid-cols-1 gap-12 pt-14 pb-16 sm:pt-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:pt-[4.5rem] lg:pb-24">
+      <section className="bg-cedar text-ink">
+        <SiteContainer className="grid grid-cols-1 gap-12 pt-14 pb-16 sm:pt-16 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-16 lg:pt-20 lg:pb-24">
           <div className="flex min-w-0 flex-col gap-6">
-            <Eyebrow dark>Talk to us</Eyebrow>
+            <Eyebrow>Talk to us</Eyebrow>
             <h1 className="font-heading text-display font-bold text-balance">Let’s talk about your business.</h1>
-            <p className="text-lead text-on-dark">
+            <p className="max-w-[34rem] text-lead text-body">
               Selling soon or a few years out, start with a confidential conversation. It’s free, and there’s no obligation.
             </p>
-            <div className="flex flex-col gap-4 rounded-card bg-white p-6 text-ink sm:p-7">
+            <PhoneCallout className="mt-4" />
+            <div className="mt-4 flex flex-col gap-2">
               <h2 className="font-heading text-h3 font-bold">What happens next</h2>
               <ProcessSteps
                 layout="list"
+                numbering="padded"
+                ruled
                 steps={[
                   { title: 'Jeff replies to set a time.' },
                   { title: 'A conversation about your goals, timing and business, by phone, video or at your shop.' },
@@ -52,22 +53,15 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
                 className="[&_p]:font-normal"
               />
             </div>
-            <p className="text-on-dark">
-              Prefer the phone?{' '}
-              <a href={phone.href} className="font-bold text-white underline underline-offset-4 hover:text-cranberry-light">
-                {phone.display}
-              </a>
-            </p>
-            <p className="text-on-dark">
+            <p className="text-body">
               Prefer to start with numbers?{' '}
-              <SiteButton href={snapshotAction.href} variant="text-light" className="font-semibold">
+              <SiteButton href={snapshotAction.href} variant="text" className="font-semibold">
                 Get your free value snapshot
               </SiteButton>
             </p>
           </div>
           <div className="min-w-0">
-            <h2 className="sr-only">Send us a message</h2>
-            <ContactForm interest={interest} />
+            <ContactForm interest={interest} title="Send Jeff a message" />
           </div>
         </SiteContainer>
       </section>

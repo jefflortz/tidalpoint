@@ -24,8 +24,11 @@ export function ProcessSteps({
   dark = false,
   headingAs: StepHeading = 'h3',
   announceSteps = true,
+  ruled = false,
   className,
 }: {
+  /** List layout only: thin rules between items instead of spacing (Contact page). */
+  ruled?: boolean
   /** Off for numbered items that aren't steps in order (Value snapshot contents). */
   announceSteps?: boolean
   steps: Step[]
@@ -42,9 +45,9 @@ export function ProcessSteps({
 
   if (layout === 'list') {
     return (
-      <ol className={clsx('flex flex-col gap-4', className)}>
+      <ol className={clsx('flex flex-col', ruled ? 'border-b border-line' : 'gap-4', className)}>
         {steps.map((step, index) => (
-          <li key={index} className="flex gap-3.5">
+          <li key={index} className={clsx('flex gap-3.5', ruled && 'gap-5 border-t border-line py-3.5')}>
             <span
               aria-hidden="true"
               className={clsx(

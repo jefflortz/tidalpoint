@@ -17,9 +17,12 @@ const value = (data: FormData, name: string) => String(data.get(name) ?? '')
 export function ContactForm({
   interest = 'sell',
   demo = false,
+  title,
   className,
 }: {
   interest?: Interest
+  /** A visible h2 at the top of the form card (Contact page: “Send Jeff a message”). */
+  title?: string
   /** Building-blocks preview only: shows the form without sending anything. */
   demo?: boolean
   className?: string
@@ -68,7 +71,13 @@ export function ContactForm({
         })
       }}
       className={clsx(formCard, className)}
+      aria-labelledby={title ? f('title') : undefined}
     >
+      {title && (
+        <h2 id={f('title')} className="-mb-2 font-heading text-h3 font-bold">
+          {title}
+        </h2>
+      )}
       <p className="text-sm text-muted">Name and email are required. Everything else is optional.</p>
       <Honeypot />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
