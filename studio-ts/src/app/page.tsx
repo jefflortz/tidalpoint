@@ -11,7 +11,6 @@ import {
   ListingSheets,
   PhotoBackdrop,
   PhotoThumb,
-  QuoteBox,
   Section,
   SectionHeading,
   SiteButton,
@@ -228,7 +227,7 @@ export default async function Home() {
               <p>Nothing goes to a buyer without your OK, and we’ll tell you plainly what the market will and won’t pay for.</p>
             </Card>
           </CardRow>
-          {/* Client quote hidden until Jeff has a real, approved quote (Dec 22). Add back with <QuoteBox quote=… attribution=… />. */}
+          {/* Client quote hidden until Jeff has a real, approved quote (Dec 22). Add it back with the QuoteBox block. */}
         </div>
       </Section>
 

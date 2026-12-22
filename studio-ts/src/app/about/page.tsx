@@ -11,7 +11,6 @@ import {
   PersonBadge,
   Placeholder,
   ProcessSteps,
-  QuoteBox,
   Section,
   SectionHeading,
   SiteButton,
@@ -157,7 +156,7 @@ export default function About() {
               <p>What you tell us stays with us. Nothing goes to a buyer or partner without your written OK.</p>
             </Card>
           </CardRow>
-          {/* Client quote hidden until Jeff has a real, approved quote (Dec 22). Add back with <QuoteBox quote=… attribution=… />. */}
+          {/* Client quote hidden until Jeff has a real, approved quote (Dec 22). Add it back with the QuoteBox block. */}
         </div>
       </Section>
 
