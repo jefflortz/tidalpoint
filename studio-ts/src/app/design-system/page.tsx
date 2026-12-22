@@ -554,7 +554,7 @@ export default function DesignSystemPage() {
                 stages: [
                   { title: 'Value snapshot', description: 'Your range and levers', tone: 'tint' },
                   { title: 'Value plan', description: 'Pick the levers worth pulling', tone: 'sage' },
-                  { title: 'Build value with an advisor', description: 'Regular working sessions, re-valued every year', tone: 'blush', span: 3 },
+                  { title: 'Build value with an advisor', description: 'Regular working sessions, re-valued every year', tone: 'blush', span: 2 },
                   { title: 'Sell', description: 'With Tidal Point', tone: 'ink' },
                 ],
               },
