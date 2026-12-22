@@ -5,7 +5,6 @@ import { shareImage } from '@/lib/share-image'
 import {
   Card,
   CardRow,
-  Checklist,
   CtaBand,
   Eyebrow,
   InsightsStrip,
@@ -251,20 +250,9 @@ export default async function Home() {
               <Eyebrow>Who you’ll work with</Eyebrow>
               <h2 id="founder-heading" className="font-heading text-h2 font-bold text-balance">Meet Jeff Lortz</h2>
               <p className="text-lead text-body">
-                Jeff leads every sale personally. Before founding Tidal Point, he ran companies for private-equity owners,
-                where the job was to grow what the business was worth.
-              </p>
-              <div className="text-ink">
-                <Checklist
-                  items={[
-                    'Former CEO of two private-equity-backed companies',
-                    'Senior roles through acquisitions and an IPO',
-                    'Nuclear-trained US Navy officer',
-                  ]}
-                />
-              </div>
-              <p className="text-body">
-                That’s why we start where buyers start: what they’ll pay for, and what they’ll discount.
+                Most brokers list your business and wait for offers. Jeff ran two private-equity-backed companies and
+                worked through acquisitions and an IPO, so he knows what buyers pay for and what they discount. He uses
+                that to raise your price before the first buyer sees it.
               </p>
               <div>
                 <SiteButton href="/about" variant="text">
