@@ -13,7 +13,6 @@ import {
   OpeningCard,
   PageOpening,
   PhotoThumb,
-  Placeholder,
   ProcessSteps,
   Section,
   SiteButton,
@@ -201,10 +200,6 @@ export default async function SellYourBusiness() {
               {
                 question: sellFaq.worth.question,
                 answer: <p>{sellFaq.worth.answer}</p>,
-              },
-              {
-                question: sellFaq.timeline.question,
-                answer: <p><Placeholder>TYPICAL TIMEFRAME FROM PREPARATION TO CLOSING, IN PLAIN TERMS.</Placeholder></p>,
               },
               {
                 question: sellFaq.later.question,

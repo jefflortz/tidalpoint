@@ -1,6 +1,6 @@
 // “Questions sellers ask first” on /sell-your-business (mockup wording).
-// Questions whose answer is still a placeholder are left out of the FAQ schema
-// until Jeff fills them in.
+// “How long does a sale take?” was removed until Jeff sets a typical
+// timeframe (Dec 22).
 export const sellFaq = {
   fixFirst: {
     question: 'Do I have to fix everything before I sell?',
@@ -11,9 +11,6 @@ export const sellFaq = {
     question: 'What’s my business worth?',
     answer:
       'The free Business Value Snapshot gives you an instant snapshot report. Schedule a detailed review and we’ll go through the Business Value & Options Report with you on a call: reviewed numbers, likely buyer concerns and how different offers would compare at closing.',
-  },
-  timeline: {
-    question: 'How long does a sale take?',
   },
   later: {
     question: 'What if I’m two to three years from selling?',
