@@ -23,8 +23,11 @@ export function ProcessSteps({
   numbering = 'plain',
   dark = false,
   headingAs: StepHeading = 'h3',
+  announceSteps = true,
   className,
 }: {
+  /** Off for numbered items that aren't steps in order (Value snapshot contents). */
+  announceSteps?: boolean
   steps: Step[]
   /** Heading level for timeline step titles (h3 under an h2 by default). */
   headingAs?: 'h2' | 'h3' | 'h4'
@@ -77,7 +80,7 @@ export function ProcessSteps({
               {numbering === 'padded' ? label(index) : <>Step {index + 1}</>}
             </p>
             <StepHeading className="font-heading text-[1.3125rem] leading-tight font-bold">
-              <span className="sr-only">Step {index + 1}: </span>
+              {announceSteps && <span className="sr-only">Step {index + 1}: </span>}
               {step.title}
             </StepHeading>
             {step.tag && <p className="-mt-1 text-sm font-semibold text-muted">{step.tag}</p>}

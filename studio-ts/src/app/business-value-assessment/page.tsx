@@ -4,11 +4,11 @@ import { shareImage } from '@/lib/share-image'
 
 import { PageSchema } from '@/components/PageSchema'
 import {
-  Card,
-  CardRow,
   Checklist,
   CtaBand,
+  LeverHeading,
   PageOpening,
+  ProcessSteps,
   Section,
   SectionHeading,
   SiteButton,
@@ -36,7 +36,6 @@ export default function AssessmentPage() {
       <PageOpening
         eyebrow="Free Business Value Snapshot"
         title="What is your business worth today, and what could raise it?"
-        backdrop={{ src: '/images/site/library/calculator.jpg', tone: 'ink' }}
         lead={
           <>
             Answer a few minutes of questions and your free snapshot report appears instantly: a value range, what a buyer would notice and the levers most likely to raise your price. Want more? Schedule a detailed review and we’ll go through the numbers with you on a call.
@@ -44,87 +43,86 @@ export default function AssessmentPage() {
         }
         actions={
           <div className="flex flex-col gap-3">
-            <SiteButton href={start} variant="light" className="self-start">Start your snapshot</SiteButton>
-            <p className="text-small text-on-dark">Free. Private unless you choose to share it. Not a formal appraisal.</p>
+            <SiteButton href={start} className="self-start">Start your snapshot</SiteButton>
+            <p className="text-small text-muted">Free. Private unless you choose to share it. Not a formal appraisal.</p>
           </div>
         }
         aside={<SnapshotSample />}
       />
 
       <Section labelledBy="levels-heading">
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-12 lg:gap-14">
           <SectionHeading
             id="levels-heading"
             title="Two levels of detail"
             lead="Start with your instant snapshot report. When you want the full picture, schedule a detailed review."
           />
-          <CardRow columns={2}>
-            <Card
-              tone="cedar"
-              eyebrow="Step 1 · Instant report · Free"
-              title="Business Value Snapshot"
-              titleSize="large"
-              action={<SiteButton href={start}>Start your snapshot</SiteButton>}
-            >
-              <p>Delivered the moment you finish the questions. No call, no waiting.</p>
-              <div className="pt-1 text-ink">
-                <Checklist
-                  items={[
-                    'A value range, with the earnings and comparable sales behind it',
-                    'What a buyer would notice, good and bad',
-                    'Your top three levers, ranked',
-                    'A suggested next step',
-                  ]}
-                />
-              </div>
-            </Card>
-            <Card
-              tone="ink"
-              eyebrow="Step 2 · Scheduled detailed review · Free"
-              title="Business Value & Options Report"
-              titleSize="large"
-            >
-              <p>Schedule it from your snapshot. We prepare a detailed report and go through it with you on a call, by phone, video or at your shop.</p>
-              <div className="pt-1 text-white">
-                <Checklist
-                  dark
-                  items={[
-                    'Everything in the snapshot, checked against your actual numbers',
-                    'Add-backs and owner earnings reviewed, so the range holds up',
-                    'Buyer risks in detail, and how to address each one',
-                    'How different offers would compare: cash at closing, earn-outs, seller financing',
-                    'What improvements could add to value, and your recommended path',
-                  ]}
-                />
-              </div>
-              <p className="text-small">Schedule it once you have your snapshot.</p>
-            </Card>
-          </CardRow>
+          <TwoColumnSplit
+            align="start"
+            variant="divided"
+            first={
+              <>
+                <LeverHeading number={1} id="snapshot-heading" headingAs="h3" label="Instant report · Free" title="Business Value Snapshot" />
+                <p className="text-body">Delivered the moment you finish the questions. No call, no waiting.</p>
+                <div className="text-ink">
+                  <Checklist
+                    ruled
+                    items={[
+                      'A value range, with the earnings and comparable sales behind it',
+                      'What a buyer would notice, good and bad',
+                      'Your top three levers, ranked',
+                      'A suggested next step',
+                    ]}
+                  />
+                </div>
+                <SiteButton href={start} className="mt-2 self-start">Start your snapshot</SiteButton>
+              </>
+            }
+            second={
+              <>
+                <LeverHeading number={2} id="review-heading" headingAs="h3" label="Scheduled detailed review · Free" title="Business Value & Options Report" />
+                <p className="text-body">Schedule it from your snapshot. We prepare a detailed report and go through it with you on a call, by phone, video or at your shop.</p>
+                <div className="text-ink">
+                  <Checklist
+                    ruled
+                    items={[
+                      'Everything in the snapshot, checked against your actual numbers',
+                      'Add-backs and owner earnings reviewed, so the range holds up',
+                      'Buyer risks in detail, and how to address each one',
+                      'How different offers would compare: cash at closing, earn-outs, seller financing',
+                      'What improvements could add to value, and your recommended path',
+                    ]}
+                  />
+                </div>
+                <p className="text-small text-muted">Schedule it once you have your snapshot.</p>
+              </>
+            }
+          />
         </div>
       </Section>
 
       <Section tone="cedar" labelledBy="contents-heading">
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-9">
           <h2 id="contents-heading" className="font-heading text-h2 font-bold">What’s in your snapshot</h2>
-          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-5">
-            {[
-              ['A value range', 'With the earnings, period and comparable sales behind it.'],
-              ['What a buyer would notice', 'Strengths that support the price and risks that could lower it.'],
-              ['Your top levers', 'Up to three, ranked, with why each matters now.'],
-              ['A suggested next step', 'Sell now, prepare first or plan ahead, based on your timing.'],
-              ['What improvements could add', 'When your numbers support it, a scenario showing how the levers could change value.'],
-            ].map(([title, text]) => (
-              <Card key={title} tone="rule" title={title}>
-                <p>{text}</p>
-              </Card>
-            ))}
-          </div>
+          <ProcessSteps
+            layout="labeled"
+            numbering="padded"
+            announceSteps={false}
+            steps={[
+              { title: 'A value range', description: 'With the earnings, period and comparable sales behind it.' },
+              { title: 'What a buyer would notice', description: 'Strengths that support the price and risks that could lower it.' },
+              { title: 'Your top levers', description: 'Up to three, ranked, with why each matters now.' },
+              { title: 'A suggested next step', description: 'Sell now, prepare first or plan ahead, based on your timing.' },
+              { title: 'What improvements could add', description: 'When your numbers support it, a scenario showing how the levers could change value.' },
+            ]}
+          />
         </div>
       </Section>
 
       <Section labelledBy="privacy-heading">
         <TwoColumnSplit
           align="start"
+          variant="ruled"
           first={
             <>
               <h2 id="privacy-heading" className="font-heading text-h2-sm font-bold">Your information stays yours</h2>

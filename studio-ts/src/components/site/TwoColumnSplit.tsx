@@ -14,14 +14,21 @@ export function TwoColumnSplit({
   second,
   ratio = 'even',
   align = 'center',
+  variant = 'plain',
   className,
 }: {
   first: React.ReactNode
   second: React.ReactNode
   ratio?: keyof typeof ratios
   align?: 'center' | 'start'
+  /**
+   * `divided`: a thin line between the columns on wide screens.
+   * `ruled`: a heavy ink rule above each column (Direction B).
+   */
+  variant?: 'plain' | 'divided' | 'ruled'
   className?: string
 }) {
+  const col = clsx('flex min-w-0 flex-col gap-5', variant === 'ruled' && 'border-t-2 border-ink pt-6')
   return (
     <div
       className={clsx(
@@ -31,8 +38,8 @@ export function TwoColumnSplit({
         className,
       )}
     >
-      <div className="flex min-w-0 flex-col gap-5">{first}</div>
-      <div className="flex min-w-0 flex-col gap-5">{second}</div>
+      <div className={col}>{first}</div>
+      <div className={clsx(col, variant === 'divided' && 'border-t border-line pt-12 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16')}>{second}</div>
     </div>
   )
 }

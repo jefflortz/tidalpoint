@@ -112,11 +112,20 @@ export function OpeningCard({
   )
 }
 
-export function Checklist({ items, dark = false }: { items: React.ReactNode[]; dark?: boolean }) {
+export function Checklist({
+  items,
+  dark = false,
+  ruled = false,
+}: {
+  items: React.ReactNode[]
+  dark?: boolean
+  /** Thin rules between items instead of spacing (Direction B, Value snapshot page). */
+  ruled?: boolean
+}) {
   return (
-    <ul className="flex flex-col gap-4">
+    <ul className={clsx('flex flex-col', ruled ? 'border-b border-line' : 'gap-4')}>
       {items.map((item, index) => (
-        <li key={index} className="flex items-start gap-3">
+        <li key={index} className={clsx('flex items-start gap-3', ruled && 'border-t border-line py-3')}>
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"

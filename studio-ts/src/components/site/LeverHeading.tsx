@@ -10,12 +10,18 @@ export function LeverHeading({
   id,
   title,
   dark = false,
+  label,
+  headingAs: Heading = 'h2',
   className,
 }: {
   number: number
   id: string
   title: React.ReactNode
   dark?: boolean
+  /** Small label above the title. Defaults to “Lever 1”, “Lever 2”… */
+  label?: React.ReactNode
+  /** h3 when the numbered headings sit under a section h2 (Value snapshot page). */
+  headingAs?: 'h2' | 'h3'
   className?: string
 }) {
   return (
@@ -30,10 +36,10 @@ export function LeverHeading({
         {String(number).padStart(2, '0')}
       </span>
       <div className="flex flex-col gap-0.5">
-        <p className={clsx('text-sm font-semibold tracking-wide', dark ? 'text-on-dark' : 'text-muted')}>Lever {number}</p>
-        <h2 id={id} className="font-heading text-h2 font-bold text-balance">
+        <p className={clsx('text-sm font-semibold tracking-wide', dark ? 'text-on-dark' : 'text-muted')}>{label ?? <>Lever {number}</>}</p>
+        <Heading id={id} className={clsx('font-heading font-bold text-balance', Heading === 'h2' ? 'text-h2' : 'text-h2-sm')}>
           {title}
-        </h2>
+        </Heading>
       </div>
     </div>
   )
