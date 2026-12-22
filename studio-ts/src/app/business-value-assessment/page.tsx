@@ -9,12 +9,10 @@ import {
   Checklist,
   CtaBand,
   PageOpening,
-  Placeholder,
   Section,
   SectionHeading,
   SiteButton,
   SiteShell,
-  SnapshotRequestForm,
   SnapshotSample,
   snapshotStartUrl,
   TwoColumnSplit,
@@ -28,17 +26,7 @@ export const metadata: Metadata = {
   openGraph: { title: 'Free Business Value Snapshot | Tidal Point Partners', description, url: '/business-value-assessment', type: 'website', images: [shareImage] },
 }
 
-const replyTime = <Placeholder>reply time</Placeholder>
-
 export default function AssessmentPage() {
-  // Wording follows the mockup's instant snapshot, which the assessment tool
-  // delivers. Until that tool is wired in, the request form on this page stands
-  // in, and its promises (“appears instantly”, “Tidal Point sees it only if you
-  // ask”) are not yet true. Safety net, like Placeholder: a production build
-  // fails while the stand-in form is still here.
-  if (process.env.VERCEL_ENV === 'production') {
-    throw new Error('The value snapshot page still uses the stand-in request form. Connect the assessment tool before launch.')
-  }
   const start = snapshotStartUrl
 
   return (
@@ -112,17 +100,6 @@ export default function AssessmentPage() {
               <p className="text-small">Schedule it once you have your snapshot.</p>
             </Card>
           </CardRow>
-        </div>
-      </Section>
-
-      <Section id="start" labelledBy="start-heading" className="scroll-mt-4">
-        <div className="flex flex-col gap-10">
-          <SectionHeading
-            id="start-heading"
-            title="Three short steps"
-            lead="“Not sure” is always an answer. If your numbers don’t support a range yet, the snapshot tells you what’s missing instead of guessing."
-          />
-          <SnapshotRequestForm replyTime={replyTime} />
         </div>
       </Section>
 
