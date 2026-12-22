@@ -5,11 +5,13 @@ import { shareImage } from '@/lib/share-image'
 import {
   Card,
   CardRow,
+  Checklist,
   CtaBand,
   Eyebrow,
   InsightsStrip,
   ListingSheets,
   PhotoBackdrop,
+  PhotoBlock,
   PhotoThumb,
   Section,
   SectionHeading,
@@ -229,6 +231,49 @@ export default async function Home() {
           </CardRow>
           {/* Client quote hidden until Jeff has a real, approved quote (Dec 22). Add it back with the QuoteBox block. */}
         </div>
+      </Section>
+
+      <Section tone="cedar" labelledBy="founder-heading">
+        <TwoColumnSplit
+          ratio="wide-second"
+          first={
+            <PhotoBlock
+              src="/images/people/jeff-lortz-2026.jpg"
+              alt="Jeff Lortz, founder of Tidal Point Partners"
+              ratio="square"
+              treatment="natural"
+              sizes="(min-width: 1024px) 400px, 280px"
+              className="w-full max-w-[17.5rem] lg:max-w-[25rem]"
+            />
+          }
+          second={
+            <>
+              <Eyebrow>Who you’ll work with</Eyebrow>
+              <h2 id="founder-heading" className="font-heading text-h2 font-bold text-balance">Meet Jeff Lortz</h2>
+              <p className="text-lead text-body">
+                Jeff leads every sale personally. Before founding Tidal Point, he ran companies for private-equity owners,
+                where the job was to grow what the business was worth and to answer to investors on it.
+              </p>
+              <div className="text-ink">
+                <Checklist
+                  items={[
+                    'Former CEO of two private-equity-backed companies',
+                    'Senior roles through acquisitions and an IPO',
+                    'Nuclear-trained US Navy officer',
+                  ]}
+                />
+              </div>
+              <p className="text-body">
+                That’s why we start where buyers start: what they’ll pay for, and what they’ll discount.
+              </p>
+              <div>
+                <SiteButton href="/about" variant="text">
+                  More about Jeff <span aria-hidden="true">→</span>
+                </SiteButton>
+              </div>
+            </>
+          }
+        />
       </Section>
 
       {insights.length > 0 && (
