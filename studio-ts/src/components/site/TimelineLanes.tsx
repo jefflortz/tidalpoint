@@ -29,7 +29,7 @@ export function TimelineLanes({ lanes, className }: { lanes: Lane[]; className?:
     <div className={clsx('flex flex-col gap-7', className)}>
       {lanes.map((lane) => (
         <div key={lane.label} className="flex flex-col gap-3 lg:flex-row lg:gap-5">
-          <h3 className="font-heading text-xl font-bold lg:w-[12.5rem] lg:shrink-0 lg:pt-3.5">
+          <h3 className="font-heading text-xl font-bold lg:w-[14rem] lg:shrink-0 lg:pt-3.5">
             {lane.label}
           </h3>
           <ol className="flex min-w-0 flex-1 flex-col gap-1.5 md:flex-row">
