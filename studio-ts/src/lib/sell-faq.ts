@@ -16,7 +16,7 @@ export const sellFaq = {
     question: 'How long does a sale take?',
   },
   later: {
-    question: 'What if I’m three to five years from selling?',
+    question: 'What if I’m two to three years from selling?',
     answer:
       'Then you have time to pull bigger levers. A Tidal Point value creation advisor can work with you until you’re ready, and we’ll sell the business when you are.',
   },

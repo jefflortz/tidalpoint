@@ -27,7 +27,7 @@ import { buildFaq, buildFaqLength } from '@/lib/build-faq'
 import { getFaqSchema } from '@/lib/faq-schema'
 import { getInsightLinks } from '@/lib/insight-links'
 
-const description = 'Selling in three to five years? Grow earnings, reduce how much the business depends on you and make it easier to buy, with a Tidal Point value creation advisor. Then we sell it.'
+const description = 'Selling in two to three years? Grow earnings, reduce how much the business depends on you and make it easier to buy, with a Tidal Point value creation advisor. Then we sell it.'
 export const metadata: Metadata = { title: 'Prepare Your Business for Sale | Planning Ahead', description, alternates: { canonical: '/build-business-value' }, openGraph: { title: 'Prepare Your Business for Sale | Tidal Point Partners', description, url: '/build-business-value', type: 'website', images: [shareImage] } }
 
 const levers = [
@@ -48,7 +48,7 @@ export default async function BuildBusinessValue() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqSchema(buildFaq)) }} />
 
       <PageOpening
-        eyebrow="Planning ahead · Selling in three to five years"
+        eyebrow="Planning ahead · Selling in 2 to 3 years"
         title="Build the value now. Sell it when you’re ready."
         backdrop={{ src: '/images/site/library/scaffolding.jpg', tone: 'marsh' }}
         lead="With a few years before a sale, you can pull bigger levers: grow earnings, reduce how much the business depends on you, and make it easier to buy. A Tidal Point value creation advisor works alongside you, and when the time comes, we sell it."
@@ -62,7 +62,7 @@ export default async function BuildBusinessValue() {
           <OpeningCard
             title="A good fit if:"
             items={[
-              'You expect to sell in three to five years',
+              'You expect to sell in two to three years',
               'The business still runs through you',
               'You’ve heard a number and want it to be higher',
               'You want a plan with measurable targets, not general coaching',

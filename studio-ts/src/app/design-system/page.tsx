@@ -130,7 +130,7 @@ export default function DesignSystemPage() {
         <CardRow columns={2}>
           <Card
             tone="ink"
-            eyebrow="Selling in the next year or two"
+            eyebrow="Ready to sell"
             title="Sell for more, on your timeline"
             titleSize="large"
             action={
@@ -146,7 +146,7 @@ export default function DesignSystemPage() {
           </Card>
           <Card
             tone="white"
-            eyebrow="Selling in three to five years"
+            eyebrow="Selling in 2 to 3 years"
             title="Build the value first, then sell it"
             titleSize="large"
             action={<SiteButton href="/build-business-value">See how planning ahead works</SiteButton>}
@@ -438,7 +438,7 @@ export default function DesignSystemPage() {
               answer: <Placeholder>Typical timeframe from preparation to closing, in plain terms.</Placeholder>,
             },
             {
-              question: 'What if I’m three to five years from selling?',
+              question: 'What if I’m two to three years from selling?',
               answer: (
                 <>
                   Then you have time to pull bigger levers. A Tidal Point value creation advisor can
@@ -541,7 +541,7 @@ export default function DesignSystemPage() {
           <TimelineLanes
             lanes={[
               {
-                label: 'Selling in 1–2 years',
+                label: 'Ready to sell',
                 stages: [
                   { title: 'Value snapshot', description: 'Your range and levers', tone: 'tint' },
                   { title: 'Prepare', description: 'Fix discounts in weeks', tone: 'sage' },
@@ -550,7 +550,7 @@ export default function DesignSystemPage() {
                 ],
               },
               {
-                label: 'Selling in 3–5 years',
+                label: 'Selling in 2 to 3 years',
                 stages: [
                   { title: 'Value snapshot', description: 'Your range and levers', tone: 'tint' },
                   { title: 'Value plan', description: 'Pick the levers worth pulling', tone: 'sage' },

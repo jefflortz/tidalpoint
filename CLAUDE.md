@@ -1,6 +1,6 @@
 # Tidal Point Partners Claude Instructions
 
-This project is the website for Tidal Point Partners, a business brokerage for owners of privately held businesses across Southern New England. The site is broker-first, with a clear path for owners selling in three to five years.
+This project is the website for Tidal Point Partners, a business brokerage for owners of privately held businesses across Southern New England. The site is broker-first, with a clear path for owners selling in two to three years. Timeline labels (Jeff, December 2026): “Ready to sell” and “Selling in 2 to 3 years”.
 
 The brand should feel professional, local, warm, practical, quietly premium, and trusted.
 

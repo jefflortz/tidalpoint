@@ -52,7 +52,7 @@ export default function About() {
         eyebrow="About Tidal Point Partners"
         title="A business brokerage built to get owners the highest price their business can support."
         backdrop={{ src: '/images/site/library/empty-office.jpg', tone: 'marsh' }}
-        lead="We work with owners of trades, service, distribution and light manufacturing businesses across Southeastern New England, most with $1–5M in revenue. Some are ready to sell now. Others are three to five years out and want to build value first. We sell businesses, and we help owners make them worth more before they do."
+        lead="We work with owners of trades, service, distribution and light manufacturing businesses across Southeastern New England, most with $1–5M in revenue. Some are ready to sell now. Others are two to three years out and want to build value first. We sell businesses, and we help owners make them worth more before they do."
       />
 
       <Section labelledBy="engagement-heading">
@@ -86,7 +86,7 @@ export default function About() {
           <CardRow columns={2}>
             <Card
               tone="white"
-              eyebrow="Selling in the next year or two"
+              eyebrow="Ready to sell"
               title="Business brokerage"
               titleSize="large"
               action={
@@ -110,7 +110,7 @@ export default function About() {
             </Card>
             <Card
               tone="ink"
-              eyebrow="Selling in three to five years"
+              eyebrow="Selling in 2 to 3 years"
               title="Value creation"
               titleSize="large"
               action={

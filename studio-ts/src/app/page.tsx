@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
 const lanes: Lane[] = [
   {
-    label: 'Selling in 1–2 years',
+    label: 'Ready to sell',
     stages: [
       { title: 'Value snapshot', description: 'Your range and levers', tone: 'tint' },
       { title: 'Prepare', description: 'Fix discounts in weeks', tone: 'sage' },
@@ -52,7 +52,7 @@ const lanes: Lane[] = [
     ],
   },
   {
-    label: 'Selling in 3–5 years',
+    label: 'Selling in 2 to 3 years',
     stages: [
       { title: 'Value snapshot', description: 'Your range and levers', tone: 'tint' },
       { title: 'Value plan', description: 'Pick the levers worth pulling', tone: 'sage' },
@@ -91,7 +91,7 @@ export default async function Home() {
         <CardRow columns={2}>
           <Card
             tone="ink"
-            eyebrow="Selling in the next year or two"
+            eyebrow="Ready to sell"
             title="Sell for more, on your timeline"
             titleAs="h2"
             titleSize="large"
@@ -105,7 +105,7 @@ export default async function Home() {
           </Card>
           <Card
             tone="white"
-            eyebrow={<span className="text-salt-marsh">Selling in three to five years</span>}
+            eyebrow={<span className="text-salt-marsh">Selling in 2 to 3 years</span>}
             title="Build the value first, then sell it"
             titleAs="h2"
             titleSize="large"
@@ -186,7 +186,7 @@ export default async function Home() {
           <SectionHeading
             id="timelines-heading"
             title="Same levers, different timelines"
-            lead="Selling soon, we work with the value already in the business. With three to five years, you can build more of it before you sell, and we’re still the firm that sells it."
+            lead="Ready to sell? We work with the value already in the business. With two to three years, you can build more of it before you sell, and we’re still the firm that sells it."
           />
           <TimelineLanes lanes={lanes} />
           <p className="text-body">Planning ahead isn’t a requirement for selling with us. If you’re ready now, we’ll sell now.</p>
