@@ -113,7 +113,7 @@ export default function PrivacyPolicy() {
             <a href="mailto:info@tidalpointpartners.com">info@tidalpointpartners.com</a>
           </p>
 
-          <p className="border-t border-line pt-5 text-small text-muted">Last updated: June 2026</p>
+          <p className="border-t border-line pt-5 text-small text-muted">Last updated: December 22, 2026</p>
         </Prose>
       </Section>
     </SiteShell>
