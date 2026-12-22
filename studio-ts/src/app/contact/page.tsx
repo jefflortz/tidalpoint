@@ -7,7 +7,6 @@ import {
   ContactForm,
   Eyebrow,
   PhotoBackdrop,
-  Placeholder,
   ProcessSteps,
   SiteButton,
   SiteContainer,
@@ -46,7 +45,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
               <ProcessSteps
                 layout="list"
                 steps={[
-                  { title: <>Jeff replies <Placeholder>within one business day</Placeholder> to set a time.</> },
+                  { title: 'Jeff replies to set a time.' },
                   { title: 'A conversation about your goals, timing and business, by phone, video or at your shop.' },
                   { title: 'If it makes sense, a value review and a recommended path. You decide.' },
                 ]}
