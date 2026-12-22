@@ -9,7 +9,6 @@ import {
   CtaBand,
   PageOpening,
   PersonBadge,
-  Placeholder,
   ProcessSteps,
   Section,
   SectionHeading,
@@ -122,11 +121,7 @@ export default function About() {
                 <PersonBadge
                   dark
                   name="A team of value creation advisors"
-                  detail={
-                    <>
-                      <Placeholder>Number</Placeholder> advisors, each a former owner or senior operator
-                    </>
-                  }
+                  detail="Each a former owner or senior operator"
                 />
               </div>
               <p>
