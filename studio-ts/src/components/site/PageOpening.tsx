@@ -1,4 +1,5 @@
 import clsx from 'clsx'
+import Image from 'next/image'
 
 import { SiteContainer } from './Container'
 import { PhotoBackdrop } from './PhotoBlock'
@@ -16,6 +17,7 @@ export function PageOpening({
   actions,
   aside,
   backdrop,
+  photo,
   children,
   className,
 }: {
@@ -31,11 +33,16 @@ export function PageOpening({
    * variants in `actions` when this is set.
    */
   backdrop?: { src: string; tone?: 'ink' | 'marsh' }
+  /**
+   * A full photo shown as shot behind the opening, darkened on the text side
+   * (Direction B, Jeff, December 2026). Pass light button variants in `actions`.
+   */
+  photo?: { src: string; position?: string }
   /** Extra content under the opening (e.g. the home page’s two path cards). */
   children?: React.ReactNode
   className?: string
 }) {
-  const dark = Boolean(backdrop)
+  const dark = Boolean(backdrop || photo)
   const tone = backdrop?.tone ?? 'ink'
   return (
     <section
@@ -46,7 +53,13 @@ export function PageOpening({
         className,
       )}
     >
-      {backdrop && <PhotoBackdrop src={backdrop.src} priority />}
+      {backdrop && !photo && <PhotoBackdrop src={backdrop.src} priority />}
+      {photo && (
+        <>
+          <Image src={photo.src} alt="" fill priority sizes="100vw" className="-z-20 object-cover" style={{ objectPosition: photo.position ?? 'center' }} />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/80 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(31,42,46,0.9)_0%,rgba(31,42,46,0.7)_50%,rgba(31,42,46,0.15)_85%)]" />
+        </>
+      )}
       <SiteContainer
         className={clsx(
           'flex flex-col gap-12 pt-14 pb-16 sm:pt-16 lg:pt-20 lg:pb-[4.5rem]',
@@ -62,7 +75,7 @@ export function PageOpening({
           <div className={clsx('flex min-w-0 flex-col gap-5 sm:gap-6', aside ? 'lg:flex-[1.4]' : 'max-w-[55rem]')}>
             {eyebrow && (
               // Cranberry light fails contrast on salt marsh over a photo; use soft white there.
-              <Eyebrow dark={dark} className={clsx(dark && tone === 'marsh' && 'text-on-dark!')}>
+              <Eyebrow dark={dark} className={clsx(dark && (tone === 'marsh' || photo) && 'text-on-dark!')}>
                 {eyebrow}
               </Eyebrow>
             )}

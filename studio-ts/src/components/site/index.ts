@@ -16,6 +16,7 @@ export {
 export { Placeholder } from './Placeholder'
 export { StatStrip } from './StatStrip'
 export { FounderNote } from './FounderNote'
+export { LeverTable, type BuyerLever } from './LeverTable'
 export { SectionHeading, Eyebrow } from './SectionHeading'
 export { PageOpening, OpeningCard, Checklist } from './PageOpening'
 export { TwoColumnSplit } from './TwoColumnSplit'

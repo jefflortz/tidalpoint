@@ -80,6 +80,7 @@ export function ProcessSteps({
               <span className="sr-only">Step {index + 1}: </span>
               {step.title}
             </StepHeading>
+            {step.tag && <p className="-mt-1 text-sm font-semibold text-muted">{step.tag}</p>}
             {step.description && <p className="text-small text-body">{step.description}</p>}
           </li>
         ))}
