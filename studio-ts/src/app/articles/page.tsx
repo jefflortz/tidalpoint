@@ -7,12 +7,10 @@ import { PageSchema } from '@/components/PageSchema'
 import {
   ArticleGrid,
   CtaBand,
-  Eyebrow,
   FeaturedArticle,
   NewsletterSignup,
-  PhotoBackdrop,
+  PageOpening,
   Section,
-  SiteContainer,
   SiteShell,
   TopicTabs,
   primaryAction,
@@ -86,18 +84,12 @@ export default async function Articles({
     <SiteShell>
       <PageSchema path="/articles" name="Insights" description={description} type="CollectionPage" />
 
-      <section className="relative isolate overflow-hidden bg-ink text-white">
-        <PhotoBackdrop src="/images/site/home-hvac-ductwork.jpg" priority />
-        <SiteContainer className="relative flex flex-col gap-[1.125rem] pt-14 pb-12 sm:pt-16 lg:pt-24 lg:pb-20">
-          <Eyebrow dark>Insights</Eyebrow>
-          <h1 className="max-w-[53.75rem] font-heading text-display font-bold text-balance">{title}</h1>
-          {tabs.length > 1 && (
-            <div className="pt-2">
-              <TopicTabs tabs={tabs} label="Filter insights by topic" dark />
-            </div>
-          )}
-        </SiteContainer>
-      </section>
+      <PageOpening
+        eyebrow="Insights"
+        title={title}
+        photo={{ src: '/images/site/home-hvac-ductwork.jpg', position: 'center 40%' }}
+        actions={tabs.length > 1 ? <TopicTabs tabs={tabs} label="Filter insights by topic" dark /> : undefined}
+      />
 
       <Section labelledBy="articles-heading" spacing="none">
         <div className="flex flex-col gap-14 pt-14 pb-20 sm:pt-16 lg:pb-24">
