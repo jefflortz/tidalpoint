@@ -7,13 +7,16 @@ import {
   Card,
   CardRow,
   CtaBand,
+  LeverHeading,
   PageOpening,
   PersonBadge,
+  Portrait,
   ProcessSteps,
   Section,
   SectionHeading,
   SiteButton,
   SiteShell,
+  TwoColumnSplit,
   snapshotAction,
 } from '@/components/site'
 import { getPersonSchema } from '../schema'
@@ -49,15 +52,80 @@ export default function About() {
       <PageOpening
         eyebrow="About Tidal Point Partners"
         title="A business brokerage built to get owners the highest price their business can support."
-        backdrop={{ src: '/images/site/library/empty-office.jpg', tone: 'marsh' }}
-        lead="We work with owners of trades, service, distribution and light manufacturing businesses across Southeastern New England, most with $1–5M in revenue. Some are ready to sell now. Others are two to three years out and want to build value first. We sell businesses, and we help owners make them worth more before they do."
+        lead="We work with owners of trades, service, distribution and light manufacturing businesses across New England, most with $1–5M in revenue. Some are ready to sell now. Others are two to three years out and want to build value first. We sell businesses, and we help owners make them worth more before they do."
+        aside={<Portrait src="/images/people/jeff-lortz-2026.jpg" alt="Jeff Lortz" name="Jeff Lortz" role="Founder" priority />}
       />
 
+      <Section labelledBy="why-heading">
+        <TwoColumnSplit
+          ratio="narrow-first"
+          align="start"
+          className="border-t-2 border-ink pt-6"
+          first={
+            <h2 id="why-heading" className="font-heading text-h2 font-bold">
+              Why Tidal Point
+            </h2>
+          }
+          second={
+            <p className="text-[1.25rem] leading-relaxed text-ink sm:text-[1.375rem]">
+              A well-run company moves like a tide: steady and predictable, season after season. Then something turns
+              it. You decide it’s time to sell, or the business reaches an inflection point, like closing a funding
+              round, launching a new product or entering a new market. Each of those moments changes what the business
+              is worth and who might want to buy it. We help owners understand what the turn means for the value of
+              their business, so the change happens on their terms.
+            </p>
+          }
+        />
+      </Section>
+
+      <Section tone="cedar" labelledBy="practices-heading">
+        <div className="flex flex-col gap-12 lg:gap-14">
+          <SectionHeading id="practices-heading" title="Two practices, one firm" />
+          <TwoColumnSplit
+            align="start"
+            variant="divided"
+            first={
+              <>
+                <LeverHeading number={1} id="brokerage-heading" headingAs="h3" label="Ready to sell" title="Business brokerage" />
+                <div className="text-ink">
+                  <PersonBadge ruled name="Led by Jeff Lortz, Founder" detail="Former CEO of two private-equity-backed companies" />
+                </div>
+                <p className="text-body">
+                  Jeff leads every sale personally, from preparing the business through closing. Before Tidal Point he
+                  ran companies whose value was judged by investors, held senior roles through acquisitions and an IPO,
+                  and served as a nuclear-trained US Navy officer.
+                </p>
+                <SiteButton href="/sell-your-business" variant="text" className="self-start">
+                  How we raise your sale price <span aria-hidden="true">→</span>
+                </SiteButton>
+              </>
+            }
+            second={
+              <>
+                <LeverHeading number={2} id="value-creation-heading" headingAs="h3" label="Selling in 2 to 3 years" title="Value creation" />
+                <div className="text-ink">
+                  <PersonBadge ruled name="A team of value creation advisors" detail="Each a former owner or senior operator" />
+                </div>
+                <p className="text-body">
+                  Your advisor builds a three-year plan with you, meets with your leadership team regularly and holds
+                  the work to measurable goals. We re-value the business each year, so progress shows up in the number
+                  that matters.
+                </p>
+                <SiteButton href="/build-business-value" variant="text" className="self-start">
+                  How planning ahead works <span aria-hidden="true">→</span>
+                </SiteButton>
+              </>
+            }
+          />
+        </div>
+      </Section>
+
       <Section labelledBy="engagement-heading">
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-9">
           <SectionHeading id="engagement-heading" title="How an engagement runs" />
           <ProcessSteps
             layout="labeled"
+            numbering="padded"
             steps={[
               {
                 title: 'Value snapshot',
@@ -78,76 +146,20 @@ export default function About() {
         </div>
       </Section>
 
-      <Section tone="cedar" labelledBy="practices-heading">
-        <div className="flex flex-col gap-10">
-          <SectionHeading id="practices-heading" title="Two practices, one firm" />
-          <CardRow columns={2}>
-            <Card
-              tone="white"
-              eyebrow="Ready to sell"
-              title="Business brokerage"
-              titleSize="large"
-              action={
-                <SiteButton href="/sell-your-business" variant="text">
-                  How we raise your sale price <span aria-hidden="true">→</span>
-                </SiteButton>
-              }
-            >
-              <div className="text-ink">
-                <PersonBadge
-                  photo={{ src: '/images/people/jeff-lortz.jpg', alt: 'Jeff Lortz' }}
-                  name="Led by Jeff Lortz, Founder"
-                  detail="Former CEO of two private-equity-backed companies"
-                />
-              </div>
-              <p>
-                Jeff leads every sale personally, from preparing the business through closing. Before Tidal Point he
-                ran companies whose value was judged by investors, held senior roles through acquisitions and an IPO,
-                and served as a nuclear-trained US Navy officer.
-              </p>
-            </Card>
-            <Card
-              tone="ink"
-              eyebrow="Selling in 2 to 3 years"
-              title="Value creation"
-              titleSize="large"
-              action={
-                <SiteButton href="/build-business-value" variant="text-light">
-                  How planning ahead works <span aria-hidden="true">→</span>
-                </SiteButton>
-              }
-            >
-              <div className="text-white">
-                <PersonBadge
-                  dark
-                  name="A team of value creation advisors"
-                  detail="Each a former owner or senior operator"
-                />
-              </div>
-              <p>
-                Your advisor builds a three-year plan with you, meets with your leadership team regularly and holds
-                the work to measurable goals. We re-value the business each year, so progress shows up in the number
-                that matters.
-              </p>
-            </Card>
-          </CardRow>
-        </div>
-      </Section>
-
-      <Section labelledBy="standards-heading">
+      <Section tone="cedar" labelledBy="standards-heading">
         <div className="flex flex-col gap-10">
           <SectionHeading id="standards-heading" title="What we hold ourselves to" />
           <CardRow columns={3} gap="wide">
-            <Card tone="rule" title="Show the reasoning" photo="/images/site/library/calculator.jpg">
+            <Card tone="rule" title="Show the reasoning">
               <p>
                 Every value range comes with the earnings and assumptions behind it. If we can’t support a number, we
                 say what’s missing.
               </p>
             </Card>
-            <Card tone="rule" title="Your timing, your decision" photo="/images/site/library/conveyor.jpg">
+            <Card tone="rule" title="Your timing, your decision">
               <p>We recommend a path. You choose it. A valuation never commits you to selling or hiring us.</p>
             </Card>
-            <Card tone="rule" title="Confidential by default" photo="/images/site/library/flanges.jpg">
+            <Card tone="rule" title="Confidential by default">
               <p>What you tell us stays with us. Nothing goes to a buyer or partner without your written OK.</p>
             </Card>
           </CardRow>

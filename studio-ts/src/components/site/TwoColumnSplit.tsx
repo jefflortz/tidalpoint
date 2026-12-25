@@ -4,6 +4,8 @@ const ratios = {
   even: 'lg:grid-cols-2',
   'wide-first': 'lg:grid-cols-[1.25fr_1fr]',
   'wide-second': 'lg:grid-cols-[1fr_1.25fr]',
+  /** A heading column beside a wide text column (About: “Why Tidal Point”). */
+  'narrow-first': 'lg:grid-cols-[18rem_1fr]',
 }
 
 /**

@@ -10,14 +10,17 @@ export function PersonBadge({
   name,
   detail,
   dark = false,
+  ruled = false,
 }: {
+  /** Thin rules above and below (About, Direction B). */
+  ruled?: boolean
   photo?: { src: string; alt: string }
   name: React.ReactNode
   detail?: React.ReactNode
   dark?: boolean
 }) {
   return (
-    <div className="flex items-center gap-4">
+    <div className={clsx('flex items-center gap-4', ruled && clsx('border-y py-3', dark ? 'border-white/20' : 'border-line'))}>
       {photo && (
         <Image
           src={photo.src}

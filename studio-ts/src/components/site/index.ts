@@ -56,4 +56,5 @@ export {
 } from './LocationBlocks'
 export { ArticleHeader, ArticlePhotoFrame, ArticleColumn, ArticleNote, articleTextLink } from './ArticleLayout'
 export { PersonBadge } from './PersonBadge'
+export { Portrait } from './Portrait'
 export { Prose } from './Prose'
