@@ -61,12 +61,12 @@ export default async function Home() {
 
       <section className="relative isolate overflow-hidden bg-ink text-white" aria-labelledby="home-heading">
         <Image
-          src="/images/locations/plymouth-south-shore.jpg"
+          src="/images/site/library/owner-shop-floor.jpg"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="-z-20 object-cover object-[center_55%]"
+          className="-z-20 object-cover object-[75%_30%]"
         />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/75 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(31,42,46,0.88)_0%,rgba(31,42,46,0.66)_45%,rgba(31,42,46,0.08)_82%)]" />
         <SiteContainer className="relative flex flex-col gap-5 pt-20 pb-28 sm:gap-6 sm:pt-24 sm:pb-36 lg:pt-28 lg:pb-40">
@@ -82,16 +82,15 @@ export default async function Home() {
             <SiteButton href={snapshotAction.href} variant="text-light">{snapshotAction.label}</SiteButton>
           </div>
         </SiteContainer>
-        <p className="absolute top-4 right-8 hidden text-caption text-white/80 lg:block">Plymouth, Massachusetts</p>
       </section>
 
       <Section tone="cedar" spacing="none">
         <div className="flex flex-col gap-12 pb-14 sm:pb-16 lg:pb-20">
           <FounderNote
-            className="relative z-10 -mt-16 sm:-mt-20"
+            className="mt-10 sm:mt-12"
             photo="/images/people/jeff-lortz-2026.jpg"
             name="Jeff Lortz"
-            quote="I live and work here. I ran two private-equity-backed companies, so I know what buyers pay for and what they discount. I lead every sale myself, from the first conversation to the closing table."
+            quote="You built this business over years. Selling it should get you every dollar it’s worth, on your timing and in confidence. I’ve run companies and sat across the table from buyers, so I know what makes them pay more and what makes them walk away. I’ll handle your sale myself, start to finish."
             details={<>founder · Certified Business Intermediary (Legacy Business Brokers) · <a href="tel:+17742034525" className="hover:underline">(774) 203-4525</a></>}
           />
           <StatStrip
