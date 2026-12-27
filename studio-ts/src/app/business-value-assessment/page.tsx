@@ -18,7 +18,7 @@ import {
   TwoColumnSplit,
 } from '@/components/site'
 
-const description = 'Get an instant snapshot report: a value range, what a buyer would notice and the levers most likely to raise your price. Free. Schedule a detailed review when you want more.'
+const description = 'Get an instant snapshot report: a value range, what a buyer would notice and the levers most likely to raise your price. Free. Schedule an Exit Readiness Review when you want more.'
 export const metadata: Metadata = {
   title: { absolute: 'Free Business Value Snapshot | What Is Your Business Worth?' },
   description,
@@ -38,7 +38,7 @@ export default function AssessmentPage() {
         title="What is your business worth today, and what could raise it?"
         lead={
           <>
-            Answer a few minutes of questions and your free snapshot report appears instantly: a value range, what a buyer would notice and the levers most likely to raise your price. Want more? Schedule a detailed review and we’ll go through the numbers with you on a call.
+            Answer a few minutes of questions and your free snapshot report appears instantly: a value range, what a buyer would notice and the levers most likely to raise your price. Want more? Schedule an Exit Readiness Review and we’ll go through the numbers with you on a call.
           </>
         }
         actions={
@@ -55,7 +55,7 @@ export default function AssessmentPage() {
           <SectionHeading
             id="levels-heading"
             title="Two levels of detail"
-            lead="Start with your instant snapshot report. When you want the full picture, schedule a detailed review."
+            lead="Start with your instant snapshot report. When you want the full picture, schedule an Exit Readiness Review."
           />
           <TwoColumnSplit
             align="start"
@@ -80,7 +80,7 @@ export default function AssessmentPage() {
             }
             second={
               <>
-                <LeverHeading layout="stacked" number={2} id="review-heading" headingAs="h3" label="Scheduled detailed review · Free" title="Exit Readiness Review" />
+                <LeverHeading layout="stacked" number={2} id="review-heading" headingAs="h3" label="Scheduled · Free" title="Exit Readiness Review" />
                 <p className="text-body">Schedule it from your snapshot. We prepare a detailed report and go through it with you on a call, by phone, video or at your shop.</p>
                 <div className="text-ink">
                   <Checklist
@@ -126,13 +126,13 @@ export default function AssessmentPage() {
           first={
             <>
               <h2 id="privacy-heading" className="font-heading text-h2-sm font-bold">Your information stays yours</h2>
-              <p className="text-body">Your snapshot is private. Tidal Point sees it only if you schedule a detailed review or choose to share it, and you can withdraw that at any time. We won’t call you unless you ask us to.</p>
+              <p className="text-body">Your snapshot is private. Tidal Point sees it only if you schedule an Exit Readiness Review or choose to share it, and you can withdraw that at any time. We won’t call you unless you ask us to.</p>
             </>
           }
           second={
             <>
               <h2 className="font-heading text-h2-sm font-bold">What happens next is up to you</h2>
-              <p className="text-body">Keep the snapshot for reference, or schedule a detailed review. Scheduling one shares your snapshot with us so we can prepare your Exit Readiness Review and go through it with you on a call.</p>
+              <p className="text-body">Keep the snapshot for reference, or schedule an Exit Readiness Review. Scheduling one shares your snapshot with us so we can prepare for it and go through it with you on a call.</p>
             </>
           }
         />

@@ -89,7 +89,7 @@ If a page needs something these don't cover, extend a block or add a new one her
 - Logo files are in `studio-ts/public/`. Jeff's headshot appears on the About page and in the home page “Meet Jeff Lortz” section (Jeff, December 2026; that section uses `public/images/people/jeff-lortz-2026.jpg`). Don't add it anywhere else.
 - Keep existing articles and their addresses.
 - Insights topics are Selling, Valuation, Value creation and Local markets (`src/lib/topics.ts`). An article whose Sanity category has one of those names is filed there; any other category counts as Value creation. A topic tab appears once it has an article.
-- Value snapshot wording (Jeff, December 2026; replaces the mockup's variations): the free snapshot report appears instantly, and a detailed review can be scheduled, where we prepare the Exit Readiness Review (Jeff, December 26: renamed from “Business Value & Options Report”, then from “Exit Readiness Report”) and go through it with the owner on a call. Use “instant snapshot report” and “schedule a detailed review” consistently.
+- Value snapshot wording (Jeff, December 2026; replaces the mockup's variations): the free snapshot report appears instantly, and an Exit Readiness Review can be scheduled, where we prepare and go through it with the owner on a call (Jeff, December 26: renamed from “Business Value & Options Report”; the snapshot tool uses the same name). Use “instant snapshot report” and “schedule an Exit Readiness Review” consistently.
 - Region page wording lives in `src/lib/regions.ts`. Wording marked `draft` shows as a placeholder until Jeff approves it.
 
 ### Legacy Business Brokers (Jeff, December 2026)

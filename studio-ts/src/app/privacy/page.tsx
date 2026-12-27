@@ -74,7 +74,7 @@ export default function PrivacyPolicy() {
           </p>
           <p>
             <strong>If you share your snapshot,</strong> we keep the snapshot, your answers and your contact details so
-            Jeff Lortz can contact you about a detailed review. Your contact details and a summary go into our customer
+            Jeff Lortz can contact you about an Exit Readiness Review. Your contact details and a summary go into our customer
             records system, HubSpot. We keep shared snapshots for 2 years after our last contact with you, unless you
             ask us to delete them sooner.
           </p>

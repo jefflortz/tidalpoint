@@ -132,8 +132,8 @@ export default function About() {
                 description: 'A few minutes of questions. Your snapshot report, with your value range and top levers, appears instantly.',
               },
               {
-                title: 'Detailed review',
-                description: 'Schedule one when you’re ready. We prepare your Exit Readiness Review and go through it with you on a call.',
+                title: 'Exit Readiness Review',
+                description: 'Schedule one when you’re ready. We prepare it and go through it with you on a call.',
               },
               { title: 'Choose a path', description: 'Sell now, build value first, or wait. There is no obligation either way.' },
               {
