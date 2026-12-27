@@ -133,7 +133,7 @@ export default function About() {
               },
               {
                 title: 'Detailed review',
-                description: 'Schedule one when you’re ready. We prepare your Exit Readiness Report and go through it with you on a call.',
+                description: 'Schedule one when you’re ready. We prepare your Exit Readiness Review and go through it with you on a call.',
               },
               { title: 'Choose a path', description: 'Sell now, build value first, or wait. There is no obligation either way.' },
               {

@@ -147,7 +147,7 @@ export default async function SellYourBusiness() {
           <h2 id="process-heading" className="font-heading text-h2 font-bold">From first conversation to closing</h2>
           <ProcessSteps
             steps={[
-              { title: 'Value and levers', description: 'Your range, your levers and an Exit Readiness Report.' },
+              { title: 'Value and levers', description: 'Your range, your levers and an Exit Readiness Review.' },
               { title: 'Prepare', description: 'Fix the discounts and build the value creation plan.' },
               { title: 'Go to market', description: 'Anonymous profile, direct outreach, screened buyers.' },
               { title: 'Negotiate', description: 'Compare offers on more than price and set terms.' },

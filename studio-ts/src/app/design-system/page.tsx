@@ -381,7 +381,7 @@ export default function DesignSystemPage() {
         <ProcessSteps
           className="mt-12"
           steps={[
-            { title: 'Value and levers', description: 'Your range, your levers and an Exit Readiness Report.' },
+            { title: 'Value and levers', description: 'Your range, your levers and an Exit Readiness Review.' },
             { title: 'Prepare', description: 'Fix the discounts and build the value creation plan.' },
             { title: 'Go to market', description: 'Anonymous profile, direct outreach, screened buyers.' },
             { title: 'Negotiate', description: 'Compare offers on more than price and set terms.' },
@@ -431,7 +431,7 @@ export default function DesignSystemPage() {
             },
             {
               question: 'What’s my business worth?',
-              answer: 'The free Business Value Snapshot gives you a first range right away. Ask for the detailed Exit Readiness Report and we’ll review it with you on a call: reviewed numbers, likely buyer concerns and how different offers would compare at closing.',
+              answer: 'The free Business Value Snapshot gives you a first range right away. Ask for the detailed Exit Readiness Review and we’ll review it with you on a call: reviewed numbers, likely buyer concerns and how different offers would compare at closing.',
             },
             {
               question: 'How long does a sale take?',
