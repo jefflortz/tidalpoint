@@ -86,7 +86,7 @@ export default function About() {
             variant="divided"
             first={
               <>
-                <LeverHeading number={1} id="brokerage-heading" headingAs="h3" label="Ready to sell" title="Business brokerage" />
+                <LeverHeading layout="stacked" number={1} id="brokerage-heading" headingAs="h3" label="Ready to sell" title="Business brokerage" />
                 <div className="text-ink">
                   <PersonBadge ruled name="Led by Jeff Lortz, Founder" detail="Former CEO of two private-equity-backed companies" />
                 </div>
@@ -102,7 +102,7 @@ export default function About() {
             }
             second={
               <>
-                <LeverHeading number={2} id="value-creation-heading" headingAs="h3" label="Selling in 2 to 3 years" title="Value creation" />
+                <LeverHeading layout="stacked" number={2} id="value-creation-heading" headingAs="h3" label="Selling in 2 to 3 years" title="Value creation" />
                 <div className="text-ink">
                   <PersonBadge ruled name="A team of value creation advisors" detail="Each a former owner or senior operator" />
                 </div>

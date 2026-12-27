@@ -12,8 +12,16 @@ export function LeverHeading({
   dark = false,
   label,
   headingAs: Heading = 'h2',
+  layout = 'inline',
   className,
 }: {
+  /**
+   * `inline`: the number beside the label and title (Selling page levers).
+   * `stacked`: the number on its own line, with the label and title below it,
+   * all flush left with the text that follows (two-column layouts on the
+   * Value snapshot and About pages, Jeff, December 26).
+   */
+  layout?: 'inline' | 'stacked'
   number: number
   id: string
   title: React.ReactNode
@@ -25,7 +33,7 @@ export function LeverHeading({
   className?: string
 }) {
   return (
-    <div className={clsx('flex items-baseline gap-5', className)}>
+    <div className={clsx('flex', layout === 'stacked' ? 'flex-col gap-3' : 'items-baseline gap-5', className)}>
       <span
         aria-hidden="true"
         className={clsx(

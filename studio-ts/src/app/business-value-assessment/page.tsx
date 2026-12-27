@@ -62,7 +62,7 @@ export default function AssessmentPage() {
             variant="divided"
             first={
               <>
-                <LeverHeading number={1} id="snapshot-heading" headingAs="h3" label="Instant report · Free" title="Business Value Snapshot" />
+                <LeverHeading layout="stacked" number={1} id="snapshot-heading" headingAs="h3" label="Instant report · Free" title="Business Value Snapshot" />
                 <p className="text-body">Delivered the moment you finish the questions. No call, no waiting.</p>
                 <div className="text-ink">
                   <Checklist
@@ -80,7 +80,7 @@ export default function AssessmentPage() {
             }
             second={
               <>
-                <LeverHeading number={2} id="review-heading" headingAs="h3" label="Scheduled detailed review · Free" title="Business Value & Options Report" />
+                <LeverHeading layout="stacked" number={2} id="review-heading" headingAs="h3" label="Scheduled detailed review · Free" title="Business Value & Options Report" />
                 <p className="text-body">Schedule it from your snapshot. We prepare a detailed report and go through it with you on a call, by phone, video or at your shop.</p>
                 <div className="text-ink">
                   <Checklist
