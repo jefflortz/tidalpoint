@@ -80,7 +80,7 @@ export default function AssessmentPage() {
             }
             second={
               <>
-                <LeverHeading layout="stacked" number={2} id="review-heading" headingAs="h3" label="Scheduled detailed review · Free" title="Business Value & Options Report" />
+                <LeverHeading layout="stacked" number={2} id="review-heading" headingAs="h3" label="Scheduled detailed review · Free" title="Exit Readiness Report" />
                 <p className="text-body">Schedule it from your snapshot. We prepare a detailed report and go through it with you on a call, by phone, video or at your shop.</p>
                 <div className="text-ink">
                   <Checklist
@@ -132,7 +132,7 @@ export default function AssessmentPage() {
           second={
             <>
               <h2 className="font-heading text-h2-sm font-bold">What happens next is up to you</h2>
-              <p className="text-body">Keep the snapshot for reference, or schedule a detailed review. Scheduling one shares your snapshot with us so we can prepare your Business Value &amp; Options Report and go through it with you on a call.</p>
+              <p className="text-body">Keep the snapshot for reference, or schedule a detailed review. Scheduling one shares your snapshot with us so we can prepare your Exit Readiness Report and go through it with you on a call.</p>
             </>
           }
         />
