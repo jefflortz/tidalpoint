@@ -62,7 +62,7 @@ export default async function BuildBusinessValue() {
       <PageOpening
         eyebrow="Value creation advisory · Selling in 2 to 3 years"
         title="Build the value now. Sell it when you’re ready."
-        photo={{ src: '/images/site/library/scaffolding.jpg', position: 'center 40%' }}
+        photo={{ src: 'https://cdn.sanity.io/images/5w70fpy3/production/6fd5cfccfea34aac5f52f25434f32620ccbd8af0-2560x1440.jpg', position: 'center' }}
         lead="With a few years before a sale, you can pull bigger levers: grow earnings, reduce how much the business depends on you, and make it easier to buy. A Tidal Point value creation advisor works alongside you, and when the time comes, we sell it."
         actions={
           <>
