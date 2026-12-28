@@ -86,7 +86,7 @@ export default async function Home() {
             photo="/images/people/jeff-lortz-2026.jpg"
             name="Jeff Lortz"
             quote="You built this business over years. Selling it should get you every dollar it’s worth, on your timing and in confidence. I’ve run companies and sat across the table from buyers, so I know what makes them pay more and what makes them walk away. I’ll handle your sale myself, start to finish."
-            details={<>Managing Partner, Tidal Point Partners · Certified Business Intermediary (Legacy Business Brokers) · <a href="tel:+17742034525" className="hover:underline">(774) 203-4525</a></>}
+            details="Managing Partner, Tidal Point Partners"
           />
           <StatStrip
             variant="inline"
