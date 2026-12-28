@@ -13,7 +13,7 @@ import {
   SectionHeading,
   SiteButton,
   SiteShell,
-  SnapshotSample,
+  SnapshotPreview,
   snapshotStartUrl,
   TwoColumnSplit,
 } from '@/components/site'
@@ -47,7 +47,7 @@ export default function AssessmentPage() {
             <p className="text-small text-muted">Free. Private unless you choose to share it. Not a formal appraisal.</p>
           </div>
         }
-        aside={<SnapshotSample />}
+        aside={<SnapshotPreview variant="phone" priority className="mx-auto max-w-[24rem] lg:max-w-none" />}
       />
 
       <Section labelledBy="levels-heading">
@@ -70,7 +70,7 @@ export default function AssessmentPage() {
                     items={[
                       'A value range, with the earnings and comparable sales behind it',
                       'What a buyer would notice, good and bad',
-                      'Your top three levers, ranked',
+                      'Up to three levers, ranked',
                       'A suggested next step',
                     ]}
                   />
@@ -104,6 +104,7 @@ export default function AssessmentPage() {
       <Section tone="cedar" labelledBy="contents-heading">
         <div className="flex flex-col gap-9">
           <h2 id="contents-heading" className="font-heading text-h2 font-bold">What’s in your snapshot</h2>
+          <SnapshotPreview variant="desktop" className="hidden md:flex" />
           <ProcessSteps
             layout="labeled"
             numbering="padded"
@@ -113,7 +114,6 @@ export default function AssessmentPage() {
               { title: 'What a buyer would notice', description: 'Strengths that support the price and risks that could lower it.' },
               { title: 'Your top levers', description: 'Up to three, ranked, with why each matters now.' },
               { title: 'A suggested next step', description: 'Sell now, prepare first or plan ahead, based on your timing.' },
-              { title: 'What improvements could add', description: 'When your numbers support it, a scenario showing how the levers could change value.' },
             ]}
           />
         </div>

@@ -21,7 +21,7 @@ import {
   SiteButton,
   SiteShell,
   SnapshotRequestForm,
-  SnapshotSample,
+  SnapshotPreview,
   TimelineLanes,
   TwoColumnSplit,
   ValueChart,
@@ -530,7 +530,7 @@ export default function DesignSystemPage() {
               title="Start with your number, and your levers."
             />
           }
-          second={<SnapshotSample className="lg:ml-auto lg:max-w-[28.75rem]" />}
+          second={<SnapshotPreview variant="panel" dark />}
         />
       </Section>
 

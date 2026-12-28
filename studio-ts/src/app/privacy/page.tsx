@@ -66,6 +66,8 @@ export default function PrivacyPolicy() {
           <p>
             When you use our business value snapshot at value.tidalpointpartners.com, your answers are used to prepare
             your snapshot on the page. Nothing is saved or sent to Tidal Point Partners unless you choose to share it.
+            Like the rest of our website, this page uses Google Analytics to count visits and which steps people reach.
+            Your answers are never sent to it.
           </p>
           <p>
             <strong>AI service.</strong> Some questions are chosen with the help of an AI service, OpenAI. It sees your

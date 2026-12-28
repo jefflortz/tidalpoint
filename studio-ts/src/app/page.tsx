@@ -16,7 +16,7 @@ import {
   SiteButton,
   SiteContainer,
   SiteShell,
-  SnapshotSample,
+  SnapshotPreview,
   StatStrip,
   TwoColumnSplit,
   ValueChart,
@@ -179,7 +179,7 @@ export default async function Home() {
 
       <Section tone="ink" id="snapshot" labelledBy="snapshot-heading" backdrop="/images/site/library/calculator.jpg">
         <TwoColumnSplit
-          ratio="wide-first"
+          ratio="even"
           first={
             <>
               <Eyebrow dark>Free Business Value Snapshot</Eyebrow>
@@ -195,7 +195,7 @@ export default async function Home() {
               </div>
             </>
           }
-          second={<SnapshotSample className="lg:ml-auto lg:max-w-[28.75rem]" />}
+          second={<SnapshotPreview variant="panel" dark />}
         />
       </Section>
 
