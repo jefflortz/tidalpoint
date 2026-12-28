@@ -10,7 +10,7 @@ export const sellFaq = {
   worth: {
     question: 'What’s my business worth?',
     answer:
-      'The free Business Value Snapshot gives you an instant snapshot report. Schedule an Exit Readiness Review and we’ll go through it with you on a call: checked numbers, likely buyer concerns and how different offers would compare at closing.',
+      'The free Business Value Snapshot gives you an instant snapshot report. Schedule an Exit Readiness Review and we’ll go through it with you on a call: checked numbers, likely buyer concerns and how different offers would compare at closing. Smaller owner-run businesses are usually valued on seller’s discretionary earnings (SDE). Larger businesses, and most sales to investors, are valued on EBITDA, with a normal level of working capital included in the price.',
   },
   later: {
     question: 'What if I’m two to three years from selling?',

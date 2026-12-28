@@ -116,6 +116,7 @@ export default function AssessmentPage() {
               { title: 'A suggested next step', description: 'Sell now, prepare first or plan ahead, based on your timing.' },
             ]}
           />
+          <p className="max-w-[48rem] text-small text-muted">Smaller owner-run businesses are usually valued on seller’s discretionary earnings (SDE). Larger businesses, and most sales to investors, are valued on EBITDA, with a normal level of working capital included in the price.</p>
         </div>
       </Section>
 

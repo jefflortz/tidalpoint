@@ -47,8 +47,8 @@ const homeLevers = levers.map((lever) =>
 
 const priceLevers = [
   ['Remove the discounts', 'Before listing, we fix what buyers would mark down: owner-held relationships, unsupported add-backs, messy books.'],
-  ['Sell the upside', 'We package the growth a buyer can realistically capture, so offers reflect what the business can become.'],
-  ['Create competition', 'Through the Legacy Business Brokers platform, your business can reach more than 2,400 registered buyers, under NDA.'],
+  ['Sell the upside', 'We document the growth already underway and the opportunities a buyer can realistically capture, so buyers have evidence to price it.'],
+  ['Create competition', 'Through the Legacy Business Brokers platform, which Tidal Point licenses, your business can reach more than 2,400 registered buyers, under NDA.'],
 ]
 
 export default async function Home() {
@@ -95,7 +95,7 @@ export default async function Home() {
           />
           <StatStrip
             variant="inline"
-            title={<>Tidal Point sells through the <strong className="text-ink">Legacy Business Brokers</strong> platform, so your sale reaches a national network of buyers.</>}
+            title={<>Tidal Point licenses the <strong className="text-ink">Legacy Business Brokers</strong> platform, so your sale reaches a national network of buyers.</>}
             stats={[
               { value: '2,400+', label: 'registered buyers' },
               { value: '30+', label: 'licensed brokers' },

@@ -122,7 +122,7 @@ export default async function SellYourBusiness() {
           first={
             <>
               <LeverHeading number={3} id="lever-3-heading" title="Create competition" />
-              <p className="text-lg text-body">A listing waits for whoever calls. We go looking for the buyers most likely to value your business, screen them before your name is shared, and compare offers on what you actually take home. Through the Legacy Business Brokers platform, we can put your business in front of more than 2,400 registered buyers, under NDA.</p>
+              <p className="text-lg text-body">A listing waits for whoever calls. We go looking for the buyers most likely to value your business, screen them before your name is shared, and compare offers on what you actually take home. Through the Legacy Business Brokers platform, which Tidal Point licenses, we can put your business in front of more than 2,400 registered buyers, under NDA.</p>
             </>
           }
           second={
