@@ -32,9 +32,9 @@ export function StatStrip({
   if (variant === 'inline') {
     return (
       <div className={clsx('flex flex-col gap-4', className)}>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-baseline lg:gap-12">
-          <p className="text-small text-body lg:w-[19rem] lg:shrink-0">{title}</p>
-          <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
+        <div className="flex flex-col gap-6 xl:flex-row xl:items-baseline xl:gap-12">
+          <p className="max-w-[36rem] text-small text-body xl:w-[19rem] xl:max-w-none xl:shrink-0">{title}</p>
+          <dl className="grid min-w-0 flex-1 grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label} className="flex flex-col border-l border-line pl-5">
                 <dt className="order-2 text-small text-muted">{stat.label}</dt>
