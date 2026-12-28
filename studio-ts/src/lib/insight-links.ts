@@ -7,17 +7,19 @@ export const toInsightLink = (article: ArticleSummary): InsightLink => ({
   title: article.title,
   href: article.href,
   image: article.featuredImage || undefined,
+  description: article.description || undefined,
+  date: article.date || undefined,
 })
 
 /**
- * Three real articles for an insights strip: featured ones first, then the newest.
+ * The three most recent articles for an insights strip (Jeff, December 28).
  * Returns an empty list if Sanity can’t be reached, so the page still renders.
  */
 export async function getInsightLinks(count = 3): Promise<InsightLink[]> {
   try {
     const articles = await getArticles()
     return [...articles]
-      .sort((a, b) => Number(b.featured) - Number(a.featured))
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
       .slice(0, count)
       .map(toInsightLink)
   } catch (error) {

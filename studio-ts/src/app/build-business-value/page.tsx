@@ -17,7 +17,7 @@ import {
   SiteShell,
   planningAction,
   snapshotAction,
-  LeverTable,
+  LeverExplorer,
   TimelineLanes,
   type Lane,
 } from '@/components/site'
@@ -99,9 +99,9 @@ export default async function BuildBusinessValue() {
           <SectionHeading
             id="levers-heading"
             title="The levers, through a buyer’s eyes"
-            lead="Buyers pay less for risk they can see. Each lever answers a question a buyer will ask. Your snapshot and value plan decide which matter most for your business; most engagements focus on three to five."
+            lead="Buyers pay less for risk they can see. Each lever answers a question a buyer will ask. Your snapshot and value plan decide which matter most for your business; most engagements focus on three to five. Choose a lever to see it the way a buyer does."
           />
-          <LeverTable levers={buyerLevers} />
+          <LeverExplorer levers={buyerLevers} />
         </div>
       </Section>
 

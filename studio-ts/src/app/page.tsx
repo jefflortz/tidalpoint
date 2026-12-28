@@ -23,7 +23,6 @@ import {
   primaryAction,
   snapshotAction,
 } from '@/components/site'
-import { levers } from '@/lib/levers'
 import { getInsightLinks } from '@/lib/insight-links'
 import { getHomePageSchema, homeDescription } from './schema'
 
@@ -39,11 +38,6 @@ export const metadata: Metadata = {
   },
 }
 
-// Workforce productivity uses the conveyor on the home page, as in the
-// approved mockup (Jeff, December 2026).
-const homeLevers = levers.map((lever) =>
-  lever.title === 'Workforce productivity' ? { ...lever, photo: '/images/site/library/conveyor.jpg' } : lever,
-)
 
 const priceLevers = [
   ['Remove the discounts', 'Before listing, we fix what buyers would mark down: owner-held relationships, unsupported add-backs, messy books.'],
@@ -67,6 +61,7 @@ export default async function Home() {
           priority
           sizes="100vw"
           className="-z-20 object-cover object-[75%_30%]"
+          data-parallax=""
         />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/75 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(31,42,46,0.88)_0%,rgba(31,42,46,0.66)_45%,rgba(31,42,46,0.08)_82%)]" />
         <SiteContainer className="relative flex flex-col gap-5 pt-20 pb-28 sm:gap-6 sm:pt-24 sm:pb-36 lg:pt-28 lg:pb-40">
@@ -171,6 +166,12 @@ export default async function Home() {
                   How we raise your sale price <span aria-hidden="true">→</span>
                 </SiteButton>
               </p>
+              <p className="border-t border-line pt-5 text-body">
+                Selling in 2 to 3 years?{' '}
+                <SiteButton href="/build-business-value#levers-heading" variant="text" className="font-semibold">
+                  See the six levers we work on <span aria-hidden="true">→</span>
+                </SiteButton>
+              </p>
             </>
           }
           second={<ValueChart />}
@@ -199,32 +200,9 @@ export default async function Home() {
         />
       </Section>
 
-      <Section tone="cedar" labelledBy="levers-heading">
-        <div className="flex flex-col gap-9">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-            <SectionHeading
-              id="levers-heading"
-              eyebrow="Value creation advisory"
-              title="The levers we work on"
-              lead="Selling in 2 to 3 years? A Tidal Point value creation advisor works with you and your team on the levers buyers pay for. Your snapshot and value plan decide which matter most for your business. Most engagements focus on three to five."
-            />
-            <SiteButton href="/build-business-value" variant="text" className="shrink-0 font-semibold">
-              See how planning ahead works <span aria-hidden="true">→</span>
-            </SiteButton>
-          </div>
-          <CardRow columns={3}>
-            {homeLevers.map(({ title, photo, description }) => (
-              <Card key={title} tone="white" title={title} photo={photo} photoTreatment="natural" className="!p-6 !shadow-none border border-line border-t-0">
-                <p>{description}</p>
-              </Card>
-            ))}
-          </CardRow>
-        </div>
-      </Section>
-
       {insights.length > 0 && (
         <Section spacing="compact" labelledBy="insights-heading">
-          <InsightsStrip id="insights-heading" title="Insights for owners" items={insights} images={false} />
+          <InsightsStrip id="insights-heading" title="Insights for owners" items={insights} />
         </Section>
       )}
 

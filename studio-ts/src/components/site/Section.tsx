@@ -47,6 +47,7 @@ export function Section({
       {backdrop && isDarkTone(tone) && <PhotoBackdrop src={backdrop} />}
       <SiteContainer
         width={width}
+        data-reveal=""
         className={clsx(
           backdrop && isDarkTone(tone) && 'relative',
           spacing === 'default' && 'py-16 sm:py-20 lg:py-24',

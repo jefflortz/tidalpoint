@@ -15,13 +15,14 @@ export function SiteContainer({
   width = 'site',
   className,
   children,
+  ...rest
 }: {
   width?: Width
   className?: string
   children: React.ReactNode
-}) {
+} & Omit<React.HTMLAttributes<HTMLDivElement>, 'className' | 'children'>) {
   return (
-    <div className={clsx('mx-auto w-full px-6 sm:px-8', widths[width], className)}>
+    <div {...rest} className={clsx('mx-auto w-full px-6 sm:px-8', widths[width], className)}>
       {children}
     </div>
   )

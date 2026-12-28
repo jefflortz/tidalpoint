@@ -6,6 +6,7 @@ import clsx from 'clsx'
 
 import '@/styles/tailwind.css'
 import { Analytics } from './Analytics'
+import { Motion } from '@/components/site/Motion'
 import {DraftModeBanner} from '@/components/DraftModeBanner'
 import { shareImage } from '@/lib/share-image'
 import { getOrganizationSchema, siteDescription } from './schema'
@@ -108,6 +109,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         {previewing && <VisualEditing />}
         {previewing && <DraftModeBanner />}
         <Analytics />
+        <Motion />
       </body>
     </html>
   )

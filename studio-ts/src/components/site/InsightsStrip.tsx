@@ -1,16 +1,28 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import clsx from 'clsx'
 
 import { SiteButton } from './Button'
-import { CardRow } from './CardRow'
 import { SectionHeading } from './SectionHeading'
 
-export type InsightLink = { category: string; title: string; href: string; image?: string }
+export type InsightLink = {
+  category: string
+  title: string
+  href: string
+  image?: string
+  description?: string
+  date?: string
+}
+
+const formatDate = (date?: string) =>
+  date
+    ? new Date(`${date.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    : undefined
 
 /**
- * Three linked article titles with a topic label and a link to the hub.
- * Pass Sanity articles as { category, title, href }.
+ * The three most recent articles as text cards: topic, title, short
+ * description and a “Read the article” link (Jeff, December 28: no photos,
+ * cards that lift slightly on hover). Pass Sanity articles through
+ * `getInsightLinks`.
  */
 export function InsightsStrip({
   title = 'Insights for owners',
@@ -18,7 +30,6 @@ export function InsightsStrip({
   items,
   allHref = '/articles',
   allLabel = 'All insights',
-  images = true,
 }: {
   title?: string
   /** Heading id, so the surrounding section can point to it. */
@@ -26,7 +37,7 @@ export function InsightsStrip({
   items: InsightLink[]
   allHref?: string
   allLabel?: string
-  /** Show each article's photo. Turn off on photo-heavy pages (Home). */
+  /** Kept for older call sites; the cards no longer show photos. */
   images?: boolean
 }) {
   return (
@@ -41,28 +52,33 @@ export function InsightsStrip({
           </SiteButton>
         }
       />
-      <CardRow columns={3} gap="wide">
-        {items.slice(0, 3).map((item) => (
-          <Link
-            key={item.href + item.title}
-            href={item.href}
-            className={clsx(
-              'group flex flex-col gap-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-salt-marsh',
-              !(images && item.image) && 'border-t-2 border-ink pt-4',
-            )}
-          >
-            {images && item.image && (
-              <span className="photo-wash relative mb-2 block aspect-[16/10] overflow-hidden rounded-card bg-photo-slot">
-                <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+      <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        {items.slice(0, 3).map((item, index) => (
+          <li key={item.href + item.title} data-reveal="" style={{ transitionDelay: `${index * 90}ms` }} className="flex">
+            <Link
+              href={item.href}
+              className={clsx(
+                'group flex w-full flex-col rounded-card border border-line border-t-[3px] border-t-ink bg-white p-6 text-ink shadow-[0_1px_2px_rgba(31,42,46,0.06)] sm:p-7',
+                'transition duration-300 ease-out hover:-translate-y-1 hover:border-t-salt-marsh hover:shadow-[0_18px_36px_-18px_rgba(31,42,46,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+                'focus-visible:-translate-y-1 focus-visible:border-t-salt-marsh focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-salt-marsh',
+              )}
+            >
+              <span className="text-sm font-semibold text-cranberry">
+                {item.category}
+                {formatDate(item.date) && <span className="font-normal text-muted"> · {formatDate(item.date)}</span>}
               </span>
-            )}
-            <span className="text-sm font-semibold text-cranberry">{item.category}</span>
-            <span className="font-heading text-[1.3125rem] leading-snug font-bold group-hover:text-salt-marsh group-hover:underline group-hover:underline-offset-4">
-              {item.title}
-            </span>
-          </Link>
+              <h3 className="mt-3 font-heading text-[1.375rem] leading-snug font-bold text-balance">{item.title}</h3>
+              {item.description && <p className="mt-3 line-clamp-4 flex-1 text-small text-body">{item.description}</p>}
+              <span className="mt-6 font-semibold text-salt-marsh">
+                Read the article{' '}
+                <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
+                  →
+                </span>
+              </span>
+            </Link>
+          </li>
         ))}
-      </CardRow>
+      </ul>
     </div>
   )
 }

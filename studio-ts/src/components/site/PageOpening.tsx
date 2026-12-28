@@ -56,7 +56,7 @@ export function PageOpening({
       {backdrop && !photo && <PhotoBackdrop src={backdrop.src} priority />}
       {photo && (
         <>
-          <Image src={photo.src} alt="" fill priority sizes="100vw" className="-z-20 object-cover" style={{ objectPosition: photo.position ?? 'center' }} />
+          <Image src={photo.src} alt="" fill priority sizes="100vw" className="-z-20 object-cover" style={{ objectPosition: photo.position ?? 'center' }} data-parallax="" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/80 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(31,42,46,0.9)_0%,rgba(31,42,46,0.7)_50%,rgba(31,42,46,0.15)_85%)]" />
         </>
       )}
