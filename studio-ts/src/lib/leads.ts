@@ -13,19 +13,19 @@ export const revenueOptions = [
   'Prefer not to say',
 ] as const
 
-/** “When might you sell?” on the Talk to us form (mockup wording). */
+/** “When might you sell?” on the Talk to us form (Jeff, December 28). */
 export const contactTimingOptions = [
-  'Within 12 months',
-  'In 1–2 years',
-  'In 3–5 years',
+  'Ready to sell',
+  'Selling in 2 to 3 years',
+  'More than 3 years out',
   'Not sure yet',
 ] as const
 
-/** “When might you sell?” on the snapshot request (mockup wording). */
+/** “When might you sell?” on the snapshot request (Jeff, December 28). */
 export const snapshotTimingOptions = [
-  'Within 12 months',
-  'In 1–3 years',
-  'In 3–5 years',
+  'Ready to sell',
+  'Selling in 2 to 3 years',
+  'More than 3 years out',
   'Not sure yet',
 ] as const
 
