@@ -6,7 +6,10 @@ import { PageSchema } from '@/components/PageSchema'
 import {
   CtaBand,
   PageOpening,
+  PhoneCallout,
+  PlanPaths,
   RegionCards,
+  Section,
   SiteButton,
   SiteContainer,
   SiteShell,
@@ -50,25 +53,47 @@ export default async function LocationsPage() {
       <PageOpening
         eyebrow="Where we work"
         title="Selling a business in Southern New England"
-        backdrop={{ src: '/images/site/library/warehouse-aisle.jpg', tone: 'marsh' }}
         lead="We’re based in Plymouth and work with owners across the South Coast, the South Shore, Cape Cod and the rest of Southeastern New England. Local buyers, local lenders and local conditions all shape what a business will sell for."
         actions={
           <>
-            <SiteButton href={primaryAction.href} variant="light">{primaryAction.label}</SiteButton>
-            <SiteButton href={snapshotAction.href} variant="text-light">
+            <SiteButton href={primaryAction.href}>{primaryAction.label}</SiteButton>
+            <SiteButton href={snapshotAction.href} variant="text">
               Or get your free value snapshot
             </SiteButton>
           </>
         }
+        aside={<PhoneCallout className="lg:mt-24" />}
       />
 
       {cards.length > 0 && (
-        <section aria-label="Regions" className="bg-cedar">
-          <SiteContainer className="pb-16 sm:pb-20 lg:pb-24">
-            <RegionCards regions={cards} />
+        <section aria-label="Regions" className="bg-white">
+          <SiteContainer className="py-16 sm:py-20 lg:pb-24">
+            <RegionCards regions={cards} layout="large" />
           </SiteContainer>
         </section>
       )}
+
+      <Section tone="cedar" labelledBy="plans-heading">
+        <div className="flex flex-col gap-10">
+          <h2 id="plans-heading" className="font-heading text-h2-sm font-bold text-balance">Where are you in your plans?</h2>
+          <PlanPaths
+            paths={[
+              {
+                eyebrow: 'Ready to sell',
+                title: 'Sell for more, on your timeline',
+                lead: 'We fix what buyers would discount, show them the upside already in your business, and run a competitive sale through closing.',
+                link: { href: '/sell-your-business', label: 'How we raise your sale price' },
+              },
+              {
+                eyebrow: 'Selling in 2 to 3 years',
+                title: 'Build the value first, then sell it',
+                lead: 'A Tidal Point advisor helps you pull the biggest levers now, so the business is worth more, and easier to sell, when you’re ready.',
+                link: { href: '/build-business-value', label: 'See how planning ahead works' },
+              },
+            ]}
+          />
+        </div>
+      </Section>
 
       <CtaBand
         title="Wherever you are in the region, start here."

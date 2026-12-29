@@ -56,6 +56,7 @@ export {
   RegionCards,
   type RegionCardData,
 } from './LocationBlocks'
+export { PlanPaths, type PlanPath } from './PlanPaths'
 export { ArticleHeader, ArticlePhotoFrame, ArticleColumn, ArticleNote, articleTextLink } from './ArticleLayout'
 export { PersonBadge } from './PersonBadge'
 export { Portrait } from './Portrait'

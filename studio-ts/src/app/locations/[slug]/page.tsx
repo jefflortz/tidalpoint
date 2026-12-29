@@ -9,15 +9,18 @@ import {
   LocationHero,
   LocationTrail,
   Placeholder,
+  PlanPaths,
+  ProcessSteps,
   Section,
-  SectionHeading,
   SiteButton,
   SiteShell,
   TownsBox,
+  TwoColumnSplit,
   primaryAction,
   snapshotAction,
 } from '@/components/site'
 import { getInsightLinks } from '@/lib/insight-links'
+import { levers as valueLevers } from '@/lib/levers'
 import { getRegion, regionCtaLead, sharedLevers, type RegionText } from '@/lib/regions'
 import { getLocationPage, getLocationSlugs } from '@/sanity/content'
 
@@ -118,40 +121,64 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       />
 
       <Section labelledBy="buyers-heading">
-        <div className="flex flex-col gap-12 lg:flex-row lg:gap-16">
-          <div className="flex min-w-0 flex-col gap-4 lg:flex-[1_1_30rem]">
-            <h2 id="buyers-heading" className="font-heading text-h2-sm font-bold text-balance">
-              {region.buyersTitle}
-            </h2>
-            <p className="text-lead text-body">
-              <Copy value={region.buyers} />
-            </p>
-            {/* Local market note hidden until Jeff writes one per region (Dec 22). */}
-          </div>
-          {towns.length > 0 && (
-            <div className="min-w-0 lg:flex-[1_1_21rem] lg:self-start">
-              <TownsBox title={region.townsTitle} towns={towns} />
-            </div>
-          )}
-        </div>
+        <TwoColumnSplit
+          ratio="wide-first"
+          align="start"
+          variant="divided"
+          className="border-t-2 border-ink pt-8"
+          first={
+            <>
+              <h2 id="buyers-heading" className="font-heading text-h2-sm font-bold text-balance">
+                {region.buyersTitle}
+              </h2>
+              <p className="text-lead text-body">
+                <Copy value={region.buyers} />
+              </p>
+              {/* Local market note hidden until Jeff writes one per region (Dec 22). */}
+            </>
+          }
+          second={towns.length > 0 ? <TownsBox title={region.townsTitle} towns={towns} ruled /> : null}
+        />
       </Section>
 
-      <Section tone="cedar" labelledBy="levers-heading">
+      <Section tone="cedar" labelledBy="plans-heading">
         <div className="flex flex-col gap-10">
-          <SectionHeading id="levers-heading" title="How we raise your price here" />
-          <ul className="grid gap-8 md:grid-cols-3">
-            {levers.map((lever) => (
-              <li key={lever.title} className="flex flex-col gap-2 border-t-2 border-ink pt-4">
-                <h3 className="font-heading text-h3 font-bold">{lever.title}</h3>
-                <p className="text-body">{lever.body}</p>
-              </li>
-            ))}
-          </ul>
-          <p>
-            <SiteButton href="/sell-your-business" variant="text">
-              How we raise your sale price <span aria-hidden="true">→</span>
-            </SiteButton>
-          </p>
+          <h2 id="plans-heading" className="font-heading text-h2-sm font-bold text-balance">Where are you in your plans?</h2>
+          <PlanPaths
+            layout="detailed"
+            paths={[
+              {
+                eyebrow: 'Ready to sell',
+                title: 'How we raise your price here',
+                lead: 'We fix what buyers would discount, show them the upside already in your business, and run a competitive sale through closing.',
+                list: (
+                  <ProcessSteps
+                    layout="list"
+                    ruled
+                    numbering="padded"
+                    announceSteps={false}
+                    steps={levers.map((lever) => ({ title: lever.title, description: lever.body }))}
+                  />
+                ),
+                link: { href: '/sell-your-business', label: 'How we raise your sale price' },
+              },
+              {
+                eyebrow: 'Selling in 2 to 3 years',
+                title: 'Build the value first, then sell it',
+                lead: 'A Tidal Point advisor helps you pull the biggest levers now, so the business is worth more, and easier to sell, when you’re ready.',
+                list: (
+                  <ProcessSteps
+                    layout="list"
+                    ruled
+                    numbering="padded"
+                    announceSteps={false}
+                    steps={valueLevers.map((lever) => ({ title: lever.title }))}
+                  />
+                ),
+                link: { href: '/build-business-value#levers-heading', label: 'See how planning ahead works' },
+              },
+            ]}
+          />
         </div>
       </Section>
 

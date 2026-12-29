@@ -58,7 +58,7 @@ export function ProcessSteps({
               {label(index)}
             </span>
             <div>
-              <span className="sr-only">Step {index + 1}: </span>
+              {announceSteps && <span className="sr-only">Step {index + 1}: </span>}
               <p className={clsx('font-semibold', dark ? 'text-white' : 'text-ink')}>{step.title}</p>
               {step.description && (
                 <p className={clsx('text-small', dark ? 'text-on-dark' : 'text-body')}>

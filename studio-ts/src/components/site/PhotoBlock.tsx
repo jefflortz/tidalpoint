@@ -27,6 +27,7 @@ export function PhotoBlock({
   caption,
   priority = false,
   treatment = 'wash',
+  position,
   className,
 }: {
   src?: string
@@ -40,6 +41,8 @@ export function PhotoBlock({
   priority?: boolean
   /** Cedar wash (default) for site photos; `natural` for region photos. */
   treatment?: 'wash' | 'natural'
+  /** Which part of the photo stays in view when it's cropped, e.g. 'center 60%'. */
+  position?: string
   className?: string
 }) {
   return (
@@ -52,7 +55,7 @@ export function PhotoBlock({
         )}
       >
         {src ? (
-          <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+          <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" style={position ? { objectPosition: position } : undefined} />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-photo-slot p-4 text-center text-small text-body">
             <p>
