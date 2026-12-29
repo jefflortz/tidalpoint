@@ -134,9 +134,6 @@ export default function WhatIsMyBusinessWorth() {
             <strong>2.29 to 2.96</strong>, its value range is <strong>$960K to $1.25M</strong>.
           </p>
           <SnapshotPreview variant="panel" sizes="(min-width: 800px) 47.5rem, 100vw" />
-          <p>
-            The gap between those two numbers is the part of the price an owner can still influence before a sale.
-          </p>
 
           <h2 className={h2}>What buyers discount, and what raises the price</h2>
           <p>
