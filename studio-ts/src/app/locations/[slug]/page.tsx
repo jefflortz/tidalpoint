@@ -121,6 +121,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       />
 
       <Section labelledBy="buyers-heading">
+        {towns.length > 0 ? (
         <TwoColumnSplit
           ratio="wide-first"
           align="start"
@@ -137,8 +138,21 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               {/* Local market note hidden until Jeff writes one per region (Dec 22). */}
             </>
           }
-          second={towns.length > 0 ? <TownsBox title={region.townsTitle} towns={towns} ruled /> : null}
+          second={<TownsBox title={region.townsTitle} towns={towns} ruled />}
         />
+        ) : (
+          <div className="flex max-w-[47.5rem] flex-col gap-5 border-t-2 border-ink pt-8">
+            <>
+              <h2 id="buyers-heading" className="font-heading text-h2-sm font-bold text-balance">
+                {region.buyersTitle}
+              </h2>
+              <p className="text-lead text-body">
+                <Copy value={region.buyers} />
+              </p>
+              {/* Local market note hidden until Jeff writes one per region (Dec 22). */}
+            </>
+          </div>
+        )}
       </Section>
 
       <Section tone="cedar" labelledBy="plans-heading">
