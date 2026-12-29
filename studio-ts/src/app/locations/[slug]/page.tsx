@@ -4,6 +4,7 @@ import { shareImage } from '@/lib/share-image'
 import { notFound } from 'next/navigation'
 
 import {
+  FaqList,
   CtaBand,
   InsightsStrip,
   LocationHero,
@@ -24,6 +25,8 @@ import { levers as valueLevers } from '@/lib/levers'
 import { getRegion, regionCtaLead, sharedLevers, type RegionText } from '@/lib/regions'
 import { getLocationPage, getLocationSlugs } from '@/sanity/content'
 import { fitTitle } from '@/app/schema'
+import { getFaqSchema } from '@/lib/faq-schema'
+import { getRegionFaq } from '@/lib/region-faq'
 
 const siteUrl = 'https://tidalpointpartners.com'
 
@@ -72,6 +75,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
 
   const url = `${siteUrl}/locations/${slug}`
   const towns = region.towns ?? page.areasServed ?? []
+  const faq = getRegionFaq(region, towns)
   const schema = [
     {
       '@context': 'https://schema.org',
@@ -115,7 +119,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
 
   return (
     <SiteShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([...schema, getFaqSchema(faq)]) }} />
 
       <LocationHero
         trail={<LocationTrail region={region.name} />}
@@ -207,6 +211,13 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               },
             ]}
           />
+        </div>
+      </Section>
+
+      <Section width="narrow" spacing="compact" labelledBy="faq-heading">
+        <div className="flex flex-col gap-7">
+          <h2 id="faq-heading" className="font-heading text-h2-sm font-bold">Common questions</h2>
+          <FaqList items={faq.map(([question, answer]) => ({ question, answer: <p>{answer}</p> }))} />
         </div>
       </Section>
 

@@ -3,9 +3,12 @@ import type { Metadata } from 'next'
 import { shareImage } from '@/lib/share-image'
 
 import { PageSchema } from '@/components/PageSchema'
+import { getFaqSchema } from '@/lib/faq-schema'
+import { snapshotFaq } from '@/lib/snapshot-faq'
 import {
   Checklist,
   CtaBand,
+  FaqList,
   LeverHeading,
   PageOpening,
   ProcessSteps,
@@ -32,6 +35,7 @@ export default function AssessmentPage() {
   return (
     <SiteShell>
       <PageSchema path="/business-value-assessment" name="Free Business Value Snapshot" description={description} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqSchema(snapshotFaq)) }} />
 
       <PageOpening
         eyebrow="Free Business Value Snapshot"
@@ -137,6 +141,13 @@ export default function AssessmentPage() {
             </>
           }
         />
+      </Section>
+
+      <Section tone="cedar" width="narrow" spacing="compact" labelledBy="faq-heading">
+        <div className="flex flex-col gap-7">
+          <h2 id="faq-heading" className="font-heading text-h2-sm font-bold">Common questions</h2>
+          <FaqList items={snapshotFaq.map(([question, answer]) => ({ question, answer: <p>{answer}</p> }))} />
+        </div>
       </Section>
 
       <CtaBand

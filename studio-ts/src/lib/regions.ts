@@ -8,6 +8,9 @@ export type Region = {
   slug: string
   /** Card and breadcrumb name. */
   name: string
+  /** For the region's questions: “Do you work with businesses {faqIn}?” and “owners across {faqAcross}”. */
+  faqIn: string
+  faqAcross: string
   /** Towns on the Locations hub card (mockup wording). */
   hubTowns: string
   /** Towns on the region page. Leave out to use the list in Sanity. */
@@ -48,6 +51,8 @@ export const regions: Region[] = [
   {
     slug: 'south-coast-massachusetts',
     name: 'South Coast',
+    faqIn: 'on the South Coast',
+    faqAcross: 'the South Coast',
     hubTowns: 'Fall River, New Bedford, Dartmouth, Westport, Wareham',
     towns: [
       'Fall River',
@@ -89,6 +94,8 @@ export const regions: Region[] = [
   {
     slug: 'plymouth-south-shore',
     name: 'Plymouth & the South Shore',
+    faqIn: 'in Plymouth and on the South Shore',
+    faqAcross: 'Plymouth and the South Shore',
     hubTowns: 'Plymouth, Kingston, Duxbury, Marshfield, Hingham',
     photo: 'a main street on the South Shore',
     image: {
@@ -116,6 +123,8 @@ export const regions: Region[] = [
   {
     slug: 'cape-cod',
     name: 'Cape Cod',
+    faqIn: 'on Cape Cod',
+    faqAcross: 'Cape Cod',
     hubTowns: 'Bourne, Falmouth, Barnstable, Yarmouth, Mashpee',
     photo: 'a year-round Cape business at work',
     // Jeff's exception to the no-lighthouse rule, for this page only.
@@ -145,6 +154,8 @@ export const regions: Region[] = [
   {
     slug: 'southeastern-new-england',
     name: 'Southeastern New England',
+    faqIn: 'in Southeastern New England',
+    faqAcross: 'Southeastern New England',
     hubTowns: 'Rhode Island, Bristol County and beyond',
     townsTitle: 'Areas we serve',
     photo: 'a light manufacturing floor in the region',

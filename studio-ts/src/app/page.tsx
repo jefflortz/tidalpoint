@@ -5,6 +5,7 @@ import { shareImage } from '@/lib/share-image'
 import Image from 'next/image'
 
 import {
+  FaqList,
   Card,
   CardRow,
   CtaBand,
@@ -23,6 +24,8 @@ import {
   primaryAction,
   snapshotAction,
 } from '@/components/site'
+import { getFaqSchema } from '@/lib/faq-schema'
+import { homeFaq } from '@/lib/home-faq'
 import { getInsightLinks } from '@/lib/insight-links'
 import { getHomePageSchema, homeDescription } from './schema'
 
@@ -52,6 +55,7 @@ export default async function Home() {
   return (
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqSchema(homeFaq)) }} />
 
       <section className="relative isolate overflow-hidden bg-ink text-white" aria-labelledby="home-heading">
         <Image
@@ -198,6 +202,13 @@ export default async function Home() {
           }
           second={<SnapshotPreview variant="panel" dark />}
         />
+      </Section>
+
+      <Section tone="cedar" width="narrow" spacing="compact" labelledBy="faq-heading">
+        <div className="flex flex-col gap-7">
+          <h2 id="faq-heading" className="font-heading text-h2-sm font-bold">Common questions</h2>
+          <FaqList items={homeFaq.map(([question, answer]) => ({ question, answer: <p>{answer}</p> }))} />
+        </div>
       </Section>
 
       {insights.length > 0 && (
