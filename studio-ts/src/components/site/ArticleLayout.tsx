@@ -21,6 +21,7 @@ export function ArticleHeader({
   byline,
   backdrop,
   backdropTone = 'marsh',
+  actions,
 }: {
   topic: { label: string; href?: string }
   title: React.ReactNode
@@ -29,6 +30,8 @@ export function ArticleHeader({
   /** The article photo, shown faintly behind a salt marsh band (Idea 5). */
   backdrop?: string
   backdropTone?: 'ink' | 'marsh'
+  /** Buttons under the lead (valuation guide: the snapshot, Jeff, December 29). */
+  actions?: React.ReactNode
 }) {
   const dark = Boolean(backdrop)
   const link = dark ? darkTextLink : articleTextLink
@@ -61,6 +64,7 @@ export function ArticleHeader({
         </h1>
         {lead && <p className={clsx('text-article-lead', dark ? 'text-on-dark' : 'text-body')}>{lead}</p>}
         {byline && <p className={clsx('text-small', dark ? 'text-on-dark' : 'text-muted')}>{byline}</p>}
+        {actions && <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-1">{actions}</div>}
       </header>
     </SiteContainer>
   )

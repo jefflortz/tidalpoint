@@ -69,6 +69,11 @@ export default function WhatIsMyBusinessWorth() {
           backdrop="/images/site/valuation-guide-factory.jpg"
           backdropTone="ink"
           lead="Your business is worth more than a formula. Earnings matter, but so do the quality of those earnings, the role you play and the risks a buyer will inherit."
+          actions={
+            <SiteButton href={snapshotAction.href} variant="light">
+              {snapshotAction.label}
+            </SiteButton>
+          }
         />
 
         <ArticleColumn className="text-article">
@@ -134,6 +139,11 @@ export default function WhatIsMyBusinessWorth() {
             <strong>2.29 to 2.96</strong>, its value range is <strong>$960K to $1.25M</strong>.
           </p>
           <SnapshotPreview variant="panel" sizes="(min-width: 800px) 47.5rem, 100vw" />
+          <SnapshotPrompt
+            title="See your own number"
+            lead="Your instant snapshot report shows your value range, what a buyer would notice and the levers most likely to raise your price. Free."
+            action={snapshotAction}
+          />
 
           <h2 className={h2}>What buyers discount, and what raises the price</h2>
           <p>
