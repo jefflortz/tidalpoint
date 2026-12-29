@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import { shareImage } from '@/lib/share-image'
 
@@ -120,7 +121,7 @@ export default function AssessmentPage() {
               { title: 'A suggested next step', description: 'Sell now, prepare first or plan ahead, based on your timing.' },
             ]}
           />
-          <p className="max-w-[48rem] text-small text-muted">Smaller owner-run businesses are usually valued on seller’s discretionary earnings (SDE). Larger businesses, and most sales to investors, are valued on EBITDA, with a normal level of working capital included in the price.</p>
+          <p className="max-w-[48rem] text-small text-muted">Smaller owner-run businesses are usually valued on seller’s discretionary earnings (SDE). Larger businesses, and most sales to investors, are valued on EBITDA, with a normal level of working capital included in the price. <Link href="/resources/what-is-my-business-worth" className="font-semibold text-salt-marsh underline underline-offset-4 hover:text-ink">Read the valuation guide</Link>.</p>
         </div>
       </Section>
 
@@ -146,7 +147,19 @@ export default function AssessmentPage() {
       <Section tone="cedar" width="narrow" spacing="compact" labelledBy="faq-heading">
         <div className="flex flex-col gap-7">
           <h2 id="faq-heading" className="font-heading text-h2-sm font-bold">Common questions</h2>
-          <FaqList items={snapshotFaq.map(([question, answer]) => ({ question, answer: <p>{answer}</p> }))} />
+          <FaqList
+            items={snapshotFaq.map(([question, answer], index) => ({
+              question,
+              answer:
+                index === 2 ? (
+                  <p>
+                    {answer} <Link href="/resources/what-is-my-business-worth">Read the full valuation guide</Link>.
+                  </p>
+                ) : (
+                  <p>{answer}</p>
+                ),
+            }))}
+          />
         </div>
       </Section>
 

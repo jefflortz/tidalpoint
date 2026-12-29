@@ -10,6 +10,7 @@ const columns = [
     links: [
       { label: 'How we raise your price', href: '/sell-your-business' },
       { label: 'Free value snapshot', href: '/business-value-assessment' },
+      { label: 'What’s my business worth?', href: '/resources/what-is-my-business-worth' },
       { label: 'Talk to us', href: '/contact' },
     ],
   },

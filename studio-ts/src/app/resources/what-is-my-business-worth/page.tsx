@@ -8,16 +8,23 @@ import {
   ArticleHeader,
   ArticleNote,
   CtaBand,
+  FaqList,
+  PlanPaths,
+  ProcessSteps,
   SiteButton,
   SiteShell,
+  SnapshotPreview,
   SnapshotPrompt,
   articleTextLink,
   snapshotAction,
 } from '@/components/site'
 import { fitTitle } from '@/app/schema'
+import { getFaqSchema } from '@/lib/faq-schema'
+import { buyerLevers } from '@/lib/levers'
+import { valuationFaq } from '@/lib/valuation-faq'
 
 const description =
-  'Learn how buyers evaluate earnings, owner dependence, customers, systems, risk and growth—and choose the right next step.'
+  'How buyers value a privately held business: SDE or EBITDA, the multiple and what moves it, a worked example, and what raises your price.'
 
 export const metadata: Metadata = {
   title: fitTitle('What Is My Business Worth? Business Valuation Guide'),
@@ -32,7 +39,8 @@ export const metadata: Metadata = {
   },
 }
 
-// Wording kept from the existing valuation guide (no mockup for this page).
+// Valuation guide, expanded from the original page with approved site wording
+// (Jeff, December 29). The HVAC example matches the snapshot output exactly.
 const factors = [
   ['Earnings and cash flow', 'Buyers assess the quality, reliability and transferability of financial performance.'],
   ['Owner dependence', 'A business that relies on one person carries transition and continuity risk.'],
@@ -42,7 +50,7 @@ const factors = [
   ['Market and deal structure', 'Industry conditions, buyer type and transaction terms can change the result.'],
 ]
 
-const h2 = 'mt-4 font-heading text-article-h2 font-bold'
+const h2 = 'mt-6 font-heading text-article-h2 font-bold text-balance'
 
 export default function WhatIsMyBusinessWorth() {
   return (
@@ -52,6 +60,7 @@ export default function WhatIsMyBusinessWorth() {
         name="What Is My Business Worth?"
         description={description}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqSchema(valuationFaq)) }} />
 
       <article>
         <ArticleHeader
@@ -63,7 +72,43 @@ export default function WhatIsMyBusinessWorth() {
         />
 
         <ArticleColumn className="text-article">
-          <h2 className={h2}>What influences business value</h2>
+          <aside aria-labelledby="short-heading" className="flex flex-col gap-3 border-t-2 border-ink pt-5">
+            <h2 id="short-heading" className="font-heading text-xl font-bold">The short answer</h2>
+            <p>
+              Most privately held businesses sell for a multiple of their earnings. Smaller owner-run businesses are
+              usually valued on seller’s discretionary earnings (SDE). Larger businesses, and most sales to investors,
+              are valued on EBITDA. The multiple reflects risk: the more a buyer can see and trust, the more they pay.
+            </p>
+          </aside>
+
+          <h2 className={h2}>How buyers put a number on a business</h2>
+          <p>
+            Buyers pay for earnings times a multiple, and the multiple reflects risk. A typical listing shows last
+            year’s numbers and leaves buyers to guess at the rest. When buyers guess, they discount.
+          </p>
+          <p>
+            So two businesses with the same earnings can sell for very different prices. The one with documented
+            numbers, a team that keeps the work moving and customers who will stay after the sale earns the higher
+            multiple.
+          </p>
+
+          <h2 className={h2}>Which earnings: SDE or EBITDA?</h2>
+          <p>
+            <strong>Seller’s discretionary earnings (SDE)</strong> is the profit the business produces for one
+            owner-operator: net profit, plus the owner’s own pay and benefits, plus one-time or personal costs run
+            through the business. It is the usual measure for smaller owner-run businesses, where the buyer is often
+            the next owner-operator.
+          </p>
+          <p>
+            <strong>EBITDA</strong> is earnings before interest, taxes, depreciation and amortization, after paying a
+            market salary for the person who runs the business. Larger businesses, and most sales to investors, are
+            valued on EBITDA, with a normal level of working capital included in the price.
+          </p>
+          <p>
+            Either way, every add-back has to hold up. Buyers mark down add-backs they can’t check.
+          </p>
+
+          <h2 className={h2}>What moves the multiple</h2>
           <dl className="flex flex-col gap-5">
             {factors.map(([title, body]) => (
               <div key={title} className="flex flex-col gap-1 border-t border-line pt-4">
@@ -72,10 +117,51 @@ export default function WhatIsMyBusinessWorth() {
               </div>
             ))}
           </dl>
+          <p>Buyers turn those factors into questions. These are the ones we hear most:</p>
+          <ul className="flex flex-col border-b border-line">
+            {buyerLevers.map((lever) => (
+              <li key={lever.title} className="flex flex-col gap-0.5 border-t border-line py-3 sm:flex-row sm:gap-5">
+                <span className="font-semibold text-ink sm:w-48 sm:shrink-0">{lever.title}</span>
+                <span className="text-body">“{lever.worry}”</span>
+              </li>
+            ))}
+          </ul>
 
-          <div className="flex flex-col gap-2">
+          <h2 className={h2}>A worked example</h2>
+          <p>
+            Here is what the free snapshot shows for a fictional HVAC service company whose owner plans to sell in
+            two to three years. With <strong>$420K</strong> of owner earnings and a multiple of{' '}
+            <strong>2.29 to 2.96</strong>, its value range is <strong>$960K to $1.25M</strong>.
+          </p>
+          <SnapshotPreview variant="panel" sizes="(min-width: 800px) 47.5rem, 100vw" />
+          <p>
+            The gap between those two numbers is the part of the price an owner can still influence before a sale.
+          </p>
+
+          <h2 className={h2}>What buyers discount, and what raises the price</h2>
+          <p>
+            When buyers guess, they discount. We raise the price in three ways:
+          </p>
+          <ProcessSteps
+            layout="list"
+            ruled
+            numbering="padded"
+            announceSteps={false}
+            steps={[
+              { title: 'Remove the discounts', description: 'Before listing, we fix what buyers would mark down: owner-held relationships, unsupported add-backs, messy books.' },
+              { title: 'Sell the upside', description: 'We document the growth already underway and the opportunities a buyer can realistically capture, so buyers have evidence to price it.' },
+              { title: 'Create competition', description: 'Through the Legacy Business Brokers platform, which Tidal Point licenses, your business can reach more than 2,400 registered buyers, under NDA. (Network figure from Legacy Business Brokers.)' },
+            ]}
+          />
+          <p>
+            <SiteButton href="/sell-your-business" variant="text">
+              How we raise your sale price <span aria-hidden="true">→</span>
+            </SiteButton>
+          </p>
+
+          <div className="mt-6 flex flex-col gap-2">
             <p className="text-small font-semibold text-cranberry">A useful starting point</p>
-            <h2 className={h2.replace('mt-4 ', '')}>Indicative discussion is not a formal appraisal.</h2>
+            <h2 className="font-heading text-article-h2 font-bold text-balance">An estimate is not a formal appraisal.</h2>
           </div>
           <p>
             An indicative range depends on the information you provide and the availability of relevant evidence.
@@ -88,46 +174,34 @@ export default function WhatIsMyBusinessWorth() {
             responsible next step depends on whether you are ready to sell or planning ahead.
           </p>
 
-          <div className="grid gap-5 pt-2 sm:grid-cols-2">
-            <section aria-labelledby="ready-heading" className="flex flex-col gap-2 rounded-card bg-cedar p-6">
-              <p className="text-small font-semibold text-cranberry">Ready to sell</p>
-              <h3 id="ready-heading" className="font-heading text-h3 font-bold">
-                Discuss business value in the context of a confidential sale.
-              </h3>
-              <p className="text-copy text-body">
-                Explore buyer interest, readiness and the path to market with a business broker who manages
-                the sale through closing.
-              </p>
-              <p className="mt-auto pt-2 text-copy">
-                <SiteButton href="/sell-your-business" variant="text">
-                  Explore selling your business <span aria-hidden="true">→</span>
-                </SiteButton>
-              </p>
-            </section>
-            <section aria-labelledby="ahead-heading" className="flex flex-col gap-2 rounded-card bg-cedar p-6">
-              <p className="text-small font-semibold text-cranberry">Planning ahead</p>
-              <h3 id="ahead-heading" className="font-heading text-h3 font-bold">
-                Identify the changes that could make your business stronger.
-              </h3>
-              <p className="text-copy text-body">
-                Assess value drivers and risks, create a focused 12-month roadmap and prepare for a future sale
-                without rushing into the market.
-              </p>
-              <p className="mt-auto pt-2 text-copy">
-                <SiteButton href="/build-business-value" variant="text">
-                  Explore building business value <span aria-hidden="true">→</span>
-                </SiteButton>
-              </p>
-            </section>
-          </div>
+          <PlanPaths
+            className="pt-2"
+            paths={[
+              {
+                eyebrow: 'Ready to sell',
+                title: 'Sell for more, on your timeline',
+                lead: 'We fix what buyers would discount, show them the upside already in your business, and run a competitive sale through closing.',
+                link: { href: '/sell-your-business', label: 'How we raise your sale price' },
+              },
+              {
+                eyebrow: 'Selling in 2 to 3 years',
+                title: 'Build the value first, then sell it',
+                lead: 'A Tidal Point advisor helps you pull the biggest levers now, so the business is worth more, and easier to sell, when you’re ready.',
+                link: { href: '/build-business-value', label: 'See how planning ahead works' },
+              },
+            ]}
+          />
 
           <div className="pt-4">
             <SnapshotPrompt
               title="Curious what your business is worth?"
-              lead="Get your free snapshot report instantly."
+              lead="Get your free snapshot report instantly, then schedule an Exit Readiness Review when you want more."
               action={snapshotAction}
             />
           </div>
+
+          <h2 id="faq-heading" className={h2}>Common questions</h2>
+          <FaqList items={valuationFaq.map(([question, answer]) => ({ question, answer: <p>{answer}</p> }))} />
 
           <ArticleNote id="checklist-heading" title="Is your business ready for a sale?">
             <p className="text-copy text-body">

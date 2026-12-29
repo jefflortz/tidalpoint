@@ -180,7 +180,11 @@ export default async function SellYourBusiness() {
               { question: sellFaq.fixFirst.question, answer: <p>{sellFaq.fixFirst.answer}</p> },
               {
                 question: sellFaq.worth.question,
-                answer: <p>{sellFaq.worth.answer}</p>,
+                answer: (
+                  <p>
+                    {sellFaq.worth.answer} <Link href="/resources/what-is-my-business-worth">Read our guide to what your business is worth</Link>.
+                  </p>
+                ),
               },
               {
                 question: sellFaq.later.question,
