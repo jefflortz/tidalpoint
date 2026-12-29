@@ -24,7 +24,7 @@ import { getInsightLinks } from '@/lib/insight-links'
 import { getFaqSchema } from '@/lib/faq-schema'
 import { sellFaq, sellFaqSchemaItems } from '@/lib/sell-faq'
 
-const description = 'Sell your business with a broker who finds the value levers buyers pay for, puts them in front of the right buyers and manages the sale through closing. Led by Jeff Lortz.'
+const description = 'Sell your business with a broker who finds the value levers buyers pay for, reaches the right buyers and manages the sale through closing.'
 export const metadata: Metadata = { title: { absolute: 'Sell Your Business | Business Broker in New England' }, description, alternates: { canonical: '/sell-your-business' }, openGraph: { title: 'Sell Your Business | Tidal Point Partners', description, url: '/sell-your-business', type: 'website', images: [shareImage] } }
 
 const faqSchema = getFaqSchema(sellFaqSchemaItems)

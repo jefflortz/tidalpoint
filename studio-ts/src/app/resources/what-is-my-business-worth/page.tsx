@@ -14,12 +14,13 @@ import {
   articleTextLink,
   snapshotAction,
 } from '@/components/site'
+import { fitTitle } from '@/app/schema'
 
 const description =
   'Learn how buyers evaluate earnings, owner dependence, customers, systems, risk and growth—and choose the right next step.'
 
 export const metadata: Metadata = {
-  title: 'What Is My Business Worth? Business Valuation Guide',
+  title: fitTitle('What Is My Business Worth? Business Valuation Guide'),
   description,
   alternates: { canonical: '/resources/what-is-my-business-worth' },
   openGraph: {

@@ -18,7 +18,7 @@ import {
   TwoColumnSplit,
 } from '@/components/site'
 
-const description = 'Get an instant snapshot report: a value range, what a buyer would notice and the levers most likely to raise your price. Free. Schedule an Exit Readiness Review when you want more.'
+const description = 'Get a free, instant snapshot report: a value range, what a buyer would notice and the levers most likely to raise your price.'
 export const metadata: Metadata = {
   title: { absolute: 'Free Business Value Snapshot | What Is Your Business Worth?' },
   description,

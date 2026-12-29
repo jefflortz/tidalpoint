@@ -23,6 +23,7 @@ import { getInsightLinks } from '@/lib/insight-links'
 import { levers as valueLevers } from '@/lib/levers'
 import { getRegion, regionCtaLead, sharedLevers, type RegionText } from '@/lib/regions'
 import { getLocationPage, getLocationSlugs } from '@/sanity/content'
+import { fitTitle } from '@/app/schema'
 
 const siteUrl = 'https://tidalpointpartners.com'
 
@@ -42,7 +43,7 @@ export async function generateMetadata({
   if (!region || !page) return {}
   const canonical = page.canonicalUrl ?? `/locations/${slug}`
   return {
-    title: region.seoTitle,
+    title: fitTitle(region.seoTitle),
     description: region.seoDescription,
     alternates: { canonical },
     // Only set when the page opts out; otherwise the layout's preview noindex applies.
@@ -81,6 +82,19 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       description: region.seoDescription,
       about: { '@id': `${siteUrl}/#organization` },
       inLanguage: 'en-US',
+    },
+    {
+      // Which service Tidal Point offers in this region, for search and AI answers (Jeff, December 29).
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: `Business brokerage in ${region.name}`,
+      serviceType: 'Business brokerage',
+      url,
+      provider: { '@id': `${siteUrl}/#organization` },
+      areaServed: towns.length > 0
+        ? towns.map((town) => ({ '@type': 'Place', name: town }))
+        : { '@type': 'Place', name: region.name },
     },
     {
       '@context': 'https://schema.org',

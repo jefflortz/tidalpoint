@@ -18,12 +18,13 @@ import {
 } from '@/components/site'
 import { regions } from '@/lib/regions'
 import { getIndexableLocationSummaries } from '@/sanity/content'
+import { fitTitle } from '@/app/schema'
 
 const description =
   'Tidal Point Partners is based in Plymouth and helps owners sell businesses across the South Coast, the South Shore, Cape Cod and Southeastern New England.'
 
 export const metadata: Metadata = {
-  title: 'Selling a Business in Southern New England',
+  title: fitTitle('Selling a Business in Southern New England'),
   description,
   alternates: { canonical: '/locations' },
   openGraph: {

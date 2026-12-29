@@ -26,8 +26,8 @@ import { getFaqSchema } from '@/lib/faq-schema'
 import { getInsightLinks } from '@/lib/insight-links'
 import { buyerLevers } from '@/lib/levers'
 
-const description = 'Selling in two to three years? Grow earnings, reduce how much the business depends on you and make it easier to buy, with a Tidal Point value creation advisor. Then we sell it.'
-export const metadata: Metadata = { title: 'Prepare Your Business for Sale | Planning Ahead', description, alternates: { canonical: '/build-business-value' }, openGraph: { title: 'Prepare Your Business for Sale | Tidal Point Partners', description, url: '/build-business-value', type: 'website', images: [shareImage] } }
+const description = 'Selling in two to three years? Grow earnings and make your business less dependent on you with a Tidal Point value creation advisor. Then we sell it.'
+export const metadata: Metadata = { title: 'Prepare Your Business for Sale', description, alternates: { canonical: '/build-business-value' }, openGraph: { title: 'Prepare Your Business for Sale | Tidal Point Partners', description, url: '/build-business-value', type: 'website', images: [shareImage] } }
 
 
 const lanes: Lane[] = [

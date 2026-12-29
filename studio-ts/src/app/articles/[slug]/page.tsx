@@ -23,6 +23,7 @@ import { readingMinutes } from '@/lib/reading-time'
 import { topicFor } from '@/lib/topics'
 import { getArticle, getArticleSlugs, getArticles, type ArticleDocument } from '@/sanity/content'
 import { articleEditorial } from '../editorial'
+import { fitTitle } from '@/app/schema'
 
 const siteUrl = 'https://tidalpointpartners.com'
 
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!article) return {}
   const canonical = article.canonicalUrl ?? `/articles/${slug}`
   return {
-    title: article.seoTitle ?? article.title,
+    title: fitTitle(article.seoTitle ?? article.title),
     description: article.metaDescription ?? article.description,
     alternates: { canonical },
     // Only set when the article opts out; otherwise the layout's preview noindex applies.

@@ -136,3 +136,12 @@ export function getPersonSchema() {
     sameAs: ['https://www.linkedin.com/in/saas-ceo'],
   }
 }
+
+/**
+ * Page titles get “ | Tidal Point Partners” added by the layout. Google shows about
+ * 60 characters, so a title that would run past that is shown on its own instead
+ * (Jeff, December 29). Google usually adds the site name itself.
+ */
+export function fitTitle(title: string): string | { absolute: string } {
+  return title.length + ' | Tidal Point Partners'.length <= 60 ? title : { absolute: title }
+}
